@@ -68,12 +68,20 @@ def ribbon():
 def logo(theme):
     t = THEMES[theme]
     # Long name: 64 px wordmark, close to ItemSemanticLab (68 px), instead of 94 px.
+    # The mark is kept small (about 104 px) so it does not compete with the
+    # wordmark, sits about 22 px from it and is centred on the two text lines;
+    # the whole logo is shifted left, as MokkenLab does with translate(-48 0).
+    # ES: El símbolo es pequeño (unos 104 px) para no competir con el título,
+    # queda a unos 22 px de él y centrado en las dos líneas de texto.
+    s = 0.58
+    tx, ty = 228 - 222 * s, 127 - 133 * s
     return (head(780, 230)
-            + '  <g transform="translate(22 19) scale(0.75)">' + "".join(mark(t["fill"])) + "</g>\n"
+            + '  <g transform="translate(-48 0)">\n'
+            + f'  <g transform="translate({tx:.1f} {ty:.1f}) scale({s})">' + "".join(mark(t["fill"])) + "</g>\n"
             + f'  <text x="250" y="128" font-family="{FONT}" font-size="64" font-weight="700" textLength="510" '
             f'lengthAdjust="spacing" fill="{t["text"]}" letter-spacing="-1"><tspan fill="{t["accent"]}">DataQuality</tspan>Lab</text>\n'
             f'  <text x="254" y="172" font-family="{FONT}" font-size="27" fill="{t["tagline"]}" textLength="514" '
-            f'lengthAdjust="spacing">{TAGLINE}</text>\n</svg>\n')
+            f'lengthAdjust="spacing">{TAGLINE}</text>\n  </g>\n</svg>\n')
 
 
 if __name__ == "__main__":
