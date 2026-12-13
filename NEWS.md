@@ -24,6 +24,8 @@ step.
   fit, and shows the analysis summary, the choices explained, the key
   findings and the reproducibility record. The tables of the screening
   blocks stay hidden until their phase is built.
+* Without dimensions declared, the analysis opens with *What DataQualityLab
+  does*: the four blocks, the review priority, and how to begin.
 * Spanish translation of the interface and of the report text written so
   far, following jamovi's language.
 * Logo (magnifying glass) in light and dark versions,

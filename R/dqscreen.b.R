@@ -122,7 +122,7 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             # ES: La introducción es el estado vacío: el primer ítem asignado
             # la reemplaza por resultados, así que nunca queda sobre ellos.
             if (length(spec$all) == 0) {
-                self$results$intro$setContent(.dq_html_block(NULL, txt("dqscreen", "intro")))
+                self$results$intro$setContent(.dq_html_block(txt("dqscreen", "intro_title"), txt("dqscreen", "intro")))
                 return()
             }
             self$results$intro$setVisible(FALSE)

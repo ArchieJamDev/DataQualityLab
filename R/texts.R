@@ -119,7 +119,12 @@
     ),
 
     dqscreen = list(
-        intro = .("Data Quality Screening checks questionnaire data before analysis, within each declared dimension: the integrity of the data file, careless-responding indices, person fit, and how many of these signals agree for each respondent. Declare at least one dimension with its items to begin; if the instrument measures a single dimension, declare only that one. Nothing is ever deleted from your data: the analysis flags, explains and, if you ask for it, saves columns you can use as a filter."),
+        intro_title = .("What DataQualityLab does"),
+        intro = c(
+            .("Data Quality Screening checks questionnaire data before you analyze them. Within each declared dimension it reviews four blocks: the integrity of the data file (missing values, out-of-range scores, suspicious codes, duplicates, items without variance), careless responding (longstring, response variability, even-odd consistency, psychometric synonyms and antonyms, Mahalanobis distance, attention checks), person fit (response patterns that do not fit how the rest of the sample answered) and the convergence of these signals."),
+            .("No single index proves that a respondent answered carelessly. The analysis counts how many families of signals agree for each respondent and proposes a review priority: none, low, medium or high. Nothing is ever deleted from your data: the analysis flags, explains and, if you ask for it, saves columns you can use as a filter."),
+            .("To begin, declare at least one dimension with its items, in questionnaire order; if the instrument measures a single dimension, declare only that one. Then list the negatively worded items, if any, and check the valid score range in Data.")
+        ),
         sum_cases = .("Respondents (rows)"),
         sum_scales = .("Dimensions"),
         sum_items = .("Items"),

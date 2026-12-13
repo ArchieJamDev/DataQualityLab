@@ -35,7 +35,8 @@ test_that("dqscreen shows the introduction until a scale has items", {
     # A respondent ID keeps one column in the data jamovi sends.
     # ES: Un ID de persona mantiene una columna en los datos que envía jamovi.
     a <- runAnalysis("dqscreen", data, idVar = "id")
-    expect_match(htmlText(a$results$intro), "Declare at least one dimension")
+    expect_match(htmlText(a$results$intro), "What DataQualityLab does")
+    expect_match(htmlText(a$results$intro), "declare at least one dimension")
     expect_length(a$results$summary$rowKeys, 0)
 })
 

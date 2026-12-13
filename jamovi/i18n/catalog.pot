@@ -149,7 +149,7 @@ msgid "Data Quality Screening"
 msgstr ""
 
 #: R/texts.R
-msgid "Data Quality Screening checks questionnaire data before analysis, within each declared dimension: the integrity of the data file, careless-responding indices, person fit, and how many of these signals agree for each respondent. Declare at least one dimension with its items to begin; if the instrument measures a single dimension, declare only that one. Nothing is ever deleted from your data: the analysis flags, explains and, if you ask for it, saves columns you can use as a filter."
+msgid "Data Quality Screening checks questionnaire data before you analyze them. Within each declared dimension it reviews four blocks: the integrity of the data file (missing values, out-of-range scores, suspicious codes, duplicates, items without variance), careless responding (longstring, response variability, even-odd consistency, psychometric synonyms and antonyms, Mahalanobis distance, attention checks), person fit (response patterns that do not fit how the rest of the sample answered) and the convergence of these signals."
 msgstr ""
 
 #: package.title
@@ -560,6 +560,10 @@ msgid "No points of uncertainty were detected."
 msgstr ""
 
 #: R/texts.R
+msgid "No single index proves that a respondent answered carelessly. The analysis counts how many families of signals agree for each respondent and proposes a review priority: none, low, medium or high. Nothing is ever deleted from your data: the analysis flags, explains and, if you ask for it, saves columns you can use as a filter."
+msgstr ""
+
+#: R/texts.R
 msgid "No warnings."
 msgstr ""
 
@@ -846,6 +850,10 @@ msgstr ""
 msgid "Threshold"
 msgstr ""
 
+#: R/texts.R
+msgid "To begin, declare at least one dimension with its items, in questionnaire order; if the instrument measures a single dimension, declare only that one. Then list the negatively worded items, if any, and check the valid score range in Data."
+msgstr ""
+
 #: dqscreen/options/plotLegend/top.title
 msgid "Top"
 msgstr ""
@@ -881,6 +889,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "Warnings"
+msgstr ""
+
+#: R/texts.R
+msgid "What DataQualityLab does"
 msgstr ""
 
 #: dqscreen/options/plotWidth.title
