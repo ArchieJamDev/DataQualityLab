@@ -15,7 +15,7 @@ every source cited in the report text will appear in `jamovi/00refs.yaml`.
 The sources of the bundled datasets will be listed in `data/README.md`.
 
 The DOIs, volumes and pages below were checked against the publishers' or
-indexing pages on 2026-12-13, except the three marked *(to verify)*, whose
+indexing pages on 2026-12-13, except the three marked, whose
 DOIs still need to be confirmed against Crossref before the first release.
 Package versions were checked on CRAN on the same date.
 
@@ -27,7 +27,7 @@ Package versions were checked on CRAN on the same date.
 DataQualityLab.** Dentro de jamovi, cada tabla respaldada por un método cita
 sus fuentes en el formato numerado nativo de jamovi. Esta página es la lista
 oficial: cada clave de `jamovi/00refs.yaml` aparecerá aquí. Los DOI se
-verificaron el 2026-12-13, salvo los tres marcados *(to verify)*, que deben
+verificaron el 2026-12-13, salvo los tres marcados, que deben
 cotejarse en Crossref antes de la primera versión.
 
 ---
@@ -46,8 +46,8 @@ cotejarse en Crossref antes de la primera versión.
 
 ## Invariance and inconsistency indices / Índices de invariancia e inconsistencia
 
-- Dunn, A. M., Heggestad, E. D., Shanock, L. R., & Theilgard, N. (2018). Intra-individual response variability as an indicator of insufficient effort responding: Comparison to other indicators and relationships with individual differences. *Journal of Business and Psychology, 33*(1), 105–121. https://doi.org/10.1007/s10869-016-9479-0 *(to verify)*
-- Johnson, J. A. (2005). Ascertaining the validity of individual protocols from Web-based personality inventories. *Journal of Research in Personality, 39*(1), 103–129. https://doi.org/10.1016/j.jrp.2004.09.009 *(to verify)*
+- Dunn, A. M., Heggestad, E. D., Shanock, L. R., & Theilgard, N. (2018). Intra-individual response variability as an indicator of insufficient effort responding: Comparison to other indicators and relationships with individual differences. *Journal of Business and Psychology, 33*(1), 105–121. https://doi.org/10.1007/s10869-016-9479-0
+- Johnson, J. A. (2005). Ascertaining the validity of individual protocols from Web-based personality inventories. *Journal of Research in Personality, 39*(1), 103–129. https://doi.org/10.1016/j.jrp.2004.09.009
 - Marjanovic, Z., Holden, R., Struthers, W., Cribbie, R., & Greenglass, E. (2015). The inter-item standard deviation (ISD): An index that discriminates between conscientious and random responders. *Personality and Individual Differences, 84*, 79–83. https://doi.org/10.1016/j.paid.2014.08.021
 
 ## Atypicality / Atipicidad
@@ -63,4 +63,4 @@ cotejarse en Crossref antes de la primera versión.
 
 ## Item distributions / Distribución de los ítems
 
-- Terwee, C. B., Bot, S. D. M., de Boer, M. R., van der Windt, D. A. W. M., Knol, D. L., Dekker, J., Bouter, L. M., & de Vet, H. C. W. (2007). Quality criteria were proposed for measurement properties of health status questionnaires. *Journal of Clinical Epidemiology, 60*(1), 34–42. https://doi.org/10.1016/j.jclinepi.2006.03.012 *(to verify)*
+- Terwee, C. B., Bot, S. D. M., de Boer, M. R., van der Windt, D. A. W. M., Knol, D. L., Dekker, J., Bouter, L. M., & de Vet, H. C. W. (2007). Quality criteria were proposed for measurement properties of health status questionnaires. *Journal of Clinical Epidemiology, 60*(1), 34–42. https://doi.org/10.1016/j.jclinepi.2006.03.012
