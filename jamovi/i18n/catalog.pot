@@ -1,0 +1,905 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2021-07-26 12:08:06+01000\n"
+"PO-Revision-Date: 2021-07-29 16:59:59+01000\n"
+"Language: c\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+
+#: dqscreen/options/missCodes.default
+msgid "-99, -9, 99, 999"
+msgstr ""
+
+#: dqscreen/options/mahalAlpha/a001.title
+msgid ".001"
+msgstr ""
+
+#: dqscreen/options/mahalAlpha/a01.title
+msgid ".01"
+msgstr ""
+
+#: dqscreen/options/mahalAlpha/a05.title
+msgid ".05"
+msgstr ""
+
+#: dqscreen/ui[3]/personMissPct.suffix
+#: dqscreen/ui[3]/rareCatPct.suffix
+#: dqscreen/ui[3]/floorCeilPct.suffix
+#: dqscreen/results/intPersons.columns.title
+#: dqscreen/results/ruleRates.columns.title
+#: dqscreen/results/combos.columns.title
+msgid "%"
+msgstr ""
+
+#: dqscreen/options/plotAxisAngle/a45.title
+msgid "45 degrees"
+msgstr ""
+
+#: R/texts.R
+msgid "A one-line summary of the results below, each line naming the section it comes from. Read the sections for the details and the reasons."
+msgstr ""
+
+#: R/texts.R
+#: dqscreen/options/showChoicesGuide.title
+#: dqscreen/results/choicesGuide.title
+msgid "About your choices"
+msgstr ""
+
+#: dqscreen/ui[0][3]/attnItems.addButton
+msgid "Add Attention Check"
+msgstr ""
+
+#: dqscreen/ui[0][0]/scales.addButton
+msgid "Add New Scale"
+msgstr ""
+
+#: dqscreen/options/showCaseTable/all.title
+msgid "All respondents"
+msgstr ""
+
+#: dqscreen/options/negCoding/recoded.title
+msgid "Already reversed"
+msgstr ""
+
+#: dqscreen/options/doIRVHigh.title
+msgid "Also flag high IRV"
+msgstr ""
+
+#: dqscreen/results/summary.title
+msgid "Analysis summary"
+msgstr ""
+
+#: R/texts.R
+msgid "Analysis summary: %d respondent(s), %d scale(s) and %d item(s) declared."
+msgstr ""
+
+#: R/texts.R
+#: dqscreen/results/interpretation.title
+msgid "Applied interpretation"
+msgstr ""
+
+#: R/texts.R
+#: dqscreen/options/attnItems.title
+msgid "Attention checks"
+msgstr ""
+
+#: dqscreen/ui[0][3].label
+msgid "Attention Checks (Optional)"
+msgstr ""
+
+#: R/texts.R
+msgid "Atypical does not mean invalid. DataQualityLab flags respondents for review; no single rule justifies excluding a case, and no case is ever deleted, imputed or recoded in your data."
+msgstr ""
+
+#: dqscreen/options/plotLegend/bottom.title
+msgid "Bottom"
+msgstr ""
+
+#: dqscreen/options/showCaseTable.title
+msgid "Cases listed"
+msgstr ""
+
+#: dqscreen/results/intItems.columns.title
+msgid "Ceiling (%)"
+msgstr ""
+
+#: R/texts.R
+#: dqscreen/options/missCodes.title
+msgid "Codes for missing values"
+msgstr ""
+
+#: R/texts.R
+msgid "Codes for missing values: %s."
+msgstr ""
+
+#: R/texts.R
+msgid "Completion time"
+msgstr ""
+
+#: dqscreen/ui[0][4].label
+msgid "Completion Time (Optional)"
+msgstr ""
+
+#: dqscreen/options/timeVar.title
+msgid "Completion time (seconds)"
+msgstr ""
+
+#: dqscreen/ui[0][3]/attnItems.template/attnCorrect.label
+msgid "Correct answer(s)"
+msgstr ""
+
+#: dqscreen/options/pfCutMethod.title
+#: dqscreen/results/pfDescr.columns.title
+msgid "Cut-off"
+msgstr ""
+
+#: dqscreen/results/pfDescr.columns.title
+msgid "Cut-off origin"
+msgstr ""
+
+#: dqscreen/ui[2].label
+msgid "Data"
+msgstr ""
+
+#: package/analyses/dqscreen.title
+#: package/analyses/dqscreen.menuTitle
+#: dqscreen/options.title
+#: dqscreen/options.menuTitle
+#: dqscreen/ui.title
+#: dqscreen/results.title
+msgid "Data Quality Screening"
+msgstr ""
+
+#: R/texts.R
+msgid "Data Quality Screening checks questionnaire data before analysis, within each declared scale: the integrity of the data file, careless-responding indices, person fit, and how many of these signals agree for each respondent. Declare at least one scale with its items to begin. Nothing is ever deleted from your data: the analysis flags, explains and, if you ask for it, saves columns you can use as a filter."
+msgstr ""
+
+#: package.title
+#: package/analyses/dqscreen.menuGroup
+#: dqscreen/options.menuGroup
+msgid "DataQuality Lab"
+msgstr ""
+
+#: R/shared-helpers.R
+msgid "DataQualityLab %s, careless %s, mirt %s, %s; run on %s."
+msgstr ""
+
+#: package.description
+msgid "DataQualityLab screens questionnaire data before analysis, with evidence-based guidance and interpretation for every result. It checks the integrity of the data file, computes careless-responding indices with the careless package and polytomous person fit within each declared scale, and counts how many families of signals agree for each respondent to propose a review priority. It never deletes a case: it flags, explains and saves columns that can be used as a filter. Full manual and worked examples: https://imetric.es/index.php/en/dataqualitylab"
+msgstr ""
+
+#: dqscreen/ui[6].label
+msgid "Decision"
+msgstr ""
+
+#: dqscreen/options/plotIndex.title
+#: dqscreen/results/plotIndexes.title
+msgid "Distribution of each index"
+msgstr ""
+
+#: dqscreen/ui[0][0]/scales.template/blockList.ghostText
+msgid "drag items here"
+msgstr ""
+
+#: dqscreen/ui[0][3]/attnItems.template/attnVar.ghostText
+msgid "drag the item here"
+msgstr ""
+
+#: dqscreen/results/intDuplicates.title
+msgid "Duplicated IDs and identical rows"
+msgstr ""
+
+#: R/texts.R
+msgid "Each decision below is explained for the option currently selected, with guidance on when an alternative would fit your data better."
+msgstr ""
+
+#: dqscreen/results/summary.columns.title
+msgid "Element"
+msgstr ""
+
+#: dqscreen/results/reproducibilityCode.title
+msgid "Equivalent R code"
+msgstr ""
+
+#: R/shared-helpers.R
+msgid "Equivalent R code (the same calls this analysis made, with its current options):"
+msgstr ""
+
+#: dqscreen/options/doEvenOdd.title
+msgid "Even-odd consistency"
+msgstr ""
+
+#: R/texts.R
+msgid "Every item is checked against this range: a score outside it is counted as out of range, and the reversal of negatively worded items uses it (lowest + highest - score). In version 1 every item shares one range; if your scales use different response formats, screen them in separate runs."
+msgstr ""
+
+#: dqscreen/results/ruleRates.columns.title
+msgid "Family"
+msgstr ""
+
+#: R/texts.R
+msgid "Fewer than 3 scales are declared, so even-odd consistency is not computed: the correlation between the even and odd halves needs at least 3 pairs of scale scores per person."
+msgstr ""
+
+#: R/texts.R
+msgid "Findings"
+msgstr ""
+
+#: dqscreen/options/pfCutMethod/fixed.title
+msgid "Fixed"
+msgstr ""
+
+#: dqscreen/results/intItems.columns.title
+msgid "Flag"
+msgstr ""
+
+#: dqscreen/options/personMissPct.title
+msgid "Flag a respondent above this % of missing items"
+msgstr ""
+
+#: dqscreen/options/antCut.title
+msgid "Flag antonym index above"
+msgstr ""
+
+#: dqscreen/options/eoCut.title
+msgid "Flag even-odd consistency below"
+msgstr ""
+
+#: dqscreen/options/irvLowCut.title
+msgid "Flag IRV at or below"
+msgstr ""
+
+#: dqscreen/options/timeCut.title
+msgid "Flag less than this many seconds per item"
+msgstr ""
+
+#: dqscreen/options/mahalAlpha.title
+msgid "Flag Mahalanobis D² with p below"
+msgstr ""
+
+#: dqscreen/options/synCut.title
+msgid "Flag synonym index below"
+msgstr ""
+
+#: dqscreen/results/cqDescr.columns.title
+#: dqscreen/results/pfDescr.columns.title
+msgid "Flagged (%)"
+msgstr ""
+
+#: dqscreen/options/showCaseTable/flagged.title
+msgid "Flagged respondents"
+msgstr ""
+
+#: dqscreen/results/intItems.columns.title
+msgid "Floor (%)"
+msgstr ""
+
+#: dqscreen/options/floorCeilPct.title
+msgid "Floor or ceiling above (%)"
+msgstr ""
+
+#: dqscreen/options/pfIRTModel/gpcm.title
+msgid "Generalized partial credit model"
+msgstr ""
+
+#: dqscreen/options/pfIRTModel/graded.title
+msgid "Graded response model"
+msgstr ""
+
+#: dqscreen/results/intDuplicates.columns.title
+msgid "Group"
+msgstr ""
+
+#: dqscreen/options/lsCut/auto.title
+msgid "Half of the scale's items"
+msgstr ""
+
+#: dqscreen/options/plotHeight.title
+msgid "Height (0 = automatic)"
+msgstr ""
+
+#: dqscreen/options/plotLegend/none.title
+msgid "Hidden"
+msgstr ""
+
+#: dqscreen/options/irvHighZ.title
+msgid "High IRV above z"
+msgstr ""
+
+#: dqscreen/options/prioHigh.title
+msgid "High priority from (families)"
+msgstr ""
+
+#: dqscreen/options/scoreMax.title
+msgid "Highest valid score"
+msgstr ""
+
+#: dqscreen/options/plotAxisAngle/a0.title
+msgid "Horizontal"
+msgstr ""
+
+#: dqscreen/results/convGuide.title
+msgid "How to read convergence"
+msgstr ""
+
+#: dqscreen/options/showGuides.title
+msgid "How to read each table"
+msgstr ""
+
+#: dqscreen/results/intGuide.title
+msgid "How to read integrity"
+msgstr ""
+
+#: dqscreen/results/pfGuide.title
+msgid "How to read person fit"
+msgstr ""
+
+#: dqscreen/results/cqGuide.title
+msgid "How to read response quality"
+msgstr ""
+
+#: dqscreen/results/cases.columns.title
+msgid "ID"
+msgstr ""
+
+#: dqscreen/options/negCoding.title
+msgid "In the data, these items are"
+msgstr ""
+
+#: dqscreen/results/cqDescr.columns.title
+msgid "Index"
+msgstr ""
+
+#: dqscreen/ui[3].label
+msgid "Integrity"
+msgstr ""
+
+#: dqscreen/results/intItems.title
+msgid "Integrity by item"
+msgstr ""
+
+#: dqscreen/options/doIRV.title
+msgid "Intra-individual response variability (IRV)"
+msgstr ""
+
+#: dqscreen/results/intro.title
+msgid "Introduction"
+msgstr ""
+
+#: dqscreen/options/pfIRTModel.title
+msgid "IRT model for lzp"
+msgstr ""
+
+#: dqscreen/results/intItems.columns.title
+#: dqscreen/results/intZeroVar.columns.title
+msgid "Item"
+msgstr ""
+
+#: dqscreen/results/cqSynPairs.columns.title
+msgid "Item 1"
+msgstr ""
+
+#: dqscreen/results/cqSynPairs.columns.title
+msgid "Item 2"
+msgstr ""
+
+#: R/texts.R
+msgid "Items"
+msgstr ""
+
+#: R/texts.R
+msgid "Items in %s"
+msgstr ""
+
+#: dqscreen/results/intZeroVar.title
+msgid "Items without variability"
+msgstr ""
+
+#: R/texts.R
+#: dqscreen/options/showKeySummary.title
+#: dqscreen/results/keySummary.title
+msgid "Key findings"
+msgstr ""
+
+#: dqscreen/options/plotLegend.title
+msgid "Legend"
+msgstr ""
+
+#: dqscreen/options/plotLineWidth.title
+msgid "Line width"
+msgstr ""
+
+#: dqscreen/options/doLongstring.title
+msgid "Longstring"
+msgstr ""
+
+#: dqscreen/options/lsCut.title
+msgid "Longstring cut-off"
+msgstr ""
+
+#: dqscreen/options/scoreMin.title
+msgid "Lowest valid score"
+msgstr ""
+
+#: dqscreen/options/pfStats/lzp.title
+msgid "lzp"
+msgstr ""
+
+#: dqscreen/options/doMahal.title
+msgid "Mahalanobis distance"
+msgstr ""
+
+#: dqscreen/results/plotMahalQQImg.title
+msgid "Mahalanobis distance (Q-Q plot)"
+msgstr ""
+
+#: dqscreen/options/plotMahalQQ.title
+msgid "Mahalanobis Q-Q plot"
+msgstr ""
+
+#: dqscreen/options/lsCut/manual.title
+msgid "Manual"
+msgstr ""
+
+#: dqscreen/results/cqDescr.columns.title
+msgid "Max"
+msgstr ""
+
+#: dqscreen/results/cqDescr.columns.title
+#: dqscreen/results/pfDescr.columns.title
+msgid "Mean"
+msgstr ""
+
+#: dqscreen/results/cqDescr.columns.title
+msgid "Median"
+msgstr ""
+
+#: dqscreen/options/prioMed.title
+msgid "Medium priority from (families)"
+msgstr ""
+
+#: dqscreen/options/showMethodText.title
+#: dqscreen/results/methodText.title
+msgid "Method paragraph"
+msgstr ""
+
+#: R/texts.R
+#: dqscreen/results/warnings.title
+msgid "Methodological warnings"
+msgstr ""
+
+#: dqscreen/results/cqDescr.columns.title
+msgid "Min"
+msgstr ""
+
+#: dqscreen/results/intItems.columns.title
+#: dqscreen/results/cases.columns.title
+msgid "Missing (%)"
+msgstr ""
+
+#: dqscreen/results/intPersons.columns.title
+msgid "Missing items"
+msgstr ""
+
+#: dqscreen/results/intPersons.title
+msgid "Missing items per respondent"
+msgstr ""
+
+#: dqscreen/results/intItems.columns.title
+msgid "Modal category (%)"
+msgstr ""
+
+#: dqscreen/results/combos.title
+msgid "Most frequent combinations of rules"
+msgstr ""
+
+#: dqscreen/results/intPersons.columns.title
+#: dqscreen/results/ruleRates.columns.title
+#: dqscreen/results/combos.columns.title
+msgid "N"
+msgstr ""
+
+#: dqscreen/results/pfDescr.columns.title
+msgid "N evaluable"
+msgstr ""
+
+#: R/texts.R
+#: dqscreen/options/negItems.title
+msgid "Negatively worded items"
+msgstr ""
+
+#: dqscreen/ui[0][1].label
+msgid "Negatively Worded Items"
+msgstr ""
+
+#: R/texts.R
+msgid "Negatively worded items: %s."
+msgstr ""
+
+#: R/texts.R
+msgid "No data are available."
+msgstr ""
+
+#: R/texts.R
+msgid "No findings to report."
+msgstr ""
+
+#: R/texts.R
+msgid "No item is declared as negatively worded. If any scale has reversed items, declare them: otherwise consistency, synonym, antonym and person-fit indices treat attentive respondents as inconsistent."
+msgstr ""
+
+#: R/texts.R
+msgid "No points of uncertainty were detected."
+msgstr ""
+
+#: R/texts.R
+msgid "No warnings."
+msgstr ""
+
+#: dqscreen/results/intItems.columns.title
+msgid "Non-integer"
+msgstr ""
+
+#: R/texts.R
+msgid "none"
+msgstr ""
+
+#: dqscreen/options/pfStats/Gp.title
+msgid "Normed Guttman errors (Gp)"
+msgstr ""
+
+#: R/texts.R
+msgid "Not computable"
+msgstr ""
+
+#: dqscreen/options/negCoding/raw.title
+msgid "Not reversed"
+msgstr ""
+
+#: dqscreen/results/intZeroVar.columns.title
+msgid "Only value"
+msgstr ""
+
+#: dqscreen/results/intItems.columns.title
+msgid "Out of range"
+msgstr ""
+
+#: dqscreen/options/plotOverlap.title
+#: dqscreen/results/overlap.title
+#: dqscreen/results/plotOverlapImg.title
+msgid "Overlap between rules"
+msgstr ""
+
+#: dqscreen/results/cqDescr.columns.title
+msgid "P5"
+msgstr ""
+
+#: dqscreen/results/cqDescr.columns.title
+msgid "P95"
+msgstr ""
+
+#: dqscreen/options/synCrit.title
+msgid "Pairs with r at or above"
+msgstr ""
+
+#: dqscreen/options/antCrit.title
+msgid "Pairs with r at or below"
+msgstr ""
+
+#: dqscreen/options/plotNcol.title
+msgid "Panels per row (0 = automatic)"
+msgstr ""
+
+#: dqscreen/options/pfIRTModel/Rasch.title
+msgid "Partial credit model"
+msgstr ""
+
+#: dqscreen/options/doPersonFit.title
+#: dqscreen/results/pfDescr.title
+msgid "Person fit"
+msgstr ""
+
+#: dqscreen/ui[5].label
+msgid "Person Fit"
+msgstr ""
+
+#: dqscreen/ui[8].label
+msgid "Plot Settings"
+msgstr ""
+
+#: dqscreen/ui[7].label
+msgid "Plots"
+msgstr ""
+
+#: dqscreen/options/plotPointSize.title
+msgid "Point size"
+msgstr ""
+
+#: R/texts.R
+msgid "Points of uncertainty"
+msgstr ""
+
+#: dqscreen/options/doAnt.title
+msgid "Psychometric antonyms"
+msgstr ""
+
+#: dqscreen/results/cqSynPairs.title
+msgid "Psychometric synonym and antonym pairs"
+msgstr ""
+
+#: dqscreen/options/doSyn.title
+msgid "Psychometric synonyms"
+msgstr ""
+
+#: dqscreen/results/cqSynPairs.columns.title
+msgid "r"
+msgstr ""
+
+#: dqscreen/results/intItems.columns.title
+msgid "Rare categories"
+msgstr ""
+
+#: dqscreen/options/rareCatPct.title
+msgid "Rare category below (%)"
+msgstr ""
+
+#: dqscreen/options/pfReps.title
+msgid "Replications"
+msgstr ""
+
+#: dqscreen/ui[1].label
+msgid "Report Content"
+msgstr ""
+
+#: R/shared-helpers.R
+#: dqscreen/results/reproducibility.title
+msgid "Reproducibility"
+msgstr ""
+
+#: dqscreen/options/showRepro.title
+msgid "Reproducibility record"
+msgstr ""
+
+#: R/texts.R
+#: dqscreen/options/idVar.title
+msgid "Respondent ID"
+msgstr ""
+
+#: dqscreen/ui[0][2].label
+msgid "Respondent ID (Optional)"
+msgstr ""
+
+#: R/texts.R
+msgid "Respondents (rows)"
+msgstr ""
+
+#: dqscreen/results/plotSignalsImg.title
+msgid "Respondents by number of signal families"
+msgstr ""
+
+#: dqscreen/options/plotSignals.title
+msgid "Respondents by number of signals"
+msgstr ""
+
+#: dqscreen/results/ruleRates.title
+msgid "Respondents flagged by each rule"
+msgstr ""
+
+#: dqscreen/results/cases.title
+msgid "Respondents to review"
+msgstr ""
+
+#: dqscreen/ui[4].label
+msgid "Response Quality"
+msgstr ""
+
+#: dqscreen/results/cqDescr.title
+msgid "Response-quality indices"
+msgstr ""
+
+#: dqscreen/results/cases.columns.title
+msgid "Review priority"
+msgstr ""
+
+#: dqscreen/options/plotLegend/right.title
+msgid "Right"
+msgstr ""
+
+#: dqscreen/results/cases.columns.title
+msgid "Row"
+msgstr ""
+
+#: dqscreen/results/intDuplicates.columns.title
+msgid "Rows"
+msgstr ""
+
+#: dqscreen/results/ruleRates.columns.title
+#: dqscreen/results/overlap.columns.title
+msgid "Rule"
+msgstr ""
+
+#: dqscreen/results/combos.columns.title
+msgid "Rules"
+msgstr ""
+
+#: dqscreen/results/cases.columns.title
+msgid "Rules triggered"
+msgstr ""
+
+#: dqscreen/options/lsCutVal.title
+msgid "Run length"
+msgstr ""
+
+#: dqscreen/results/intItems.columns.title
+#: dqscreen/results/intZeroVar.columns.title
+#: dqscreen/results/cqDescr.columns.title
+#: dqscreen/results/cqSynPairs.columns.title
+#: dqscreen/results/pfDescr.columns.title
+msgid "Scale"
+msgstr ""
+
+#: jamovi/js/dqscreen.events.js:23
+msgid "Scale {0}"
+msgstr ""
+
+#: dqscreen/options/scales.default[0].label
+msgid "Scale 1"
+msgstr ""
+
+#: R/texts.R
+#: dqscreen/options/scales.title
+#: dqscreen/ui[0][0].label
+msgid "Scales"
+msgstr ""
+
+#: R/texts.R
+msgid "Scales with fewer than 4 items are left out of even-odd consistency: %s."
+msgstr ""
+
+#: R/texts.R
+msgid "Scales with fewer than 6 items are left out of person fit, because its statistics are unstable with so few items: %s."
+msgstr ""
+
+#: package/analyses/dqscreen.menuSubgroup
+#: dqscreen/options.menuSubgroup
+msgid "Screening"
+msgstr ""
+
+#: package/analyses/dqscreen.description
+#: dqscreen/options.description.main
+msgid "Screens questionnaire data within each declared scale: integrity of the data file, careless-responding indices, polytomous person fit and the convergence of these signals into a review priority per respondent, with saved columns and plain-language interpretation. No case is ever deleted, imputed or recoded."
+msgstr ""
+
+#: dqscreen/results/intItems.columns.title
+#: dqscreen/results/cqDescr.columns.title
+#: dqscreen/results/pfDescr.columns.title
+msgid "SD"
+msgstr ""
+
+#: dqscreen/options/seed.title
+msgid "Seed"
+msgstr ""
+
+#: dqscreen/options/rcodeSelfContained.title
+msgid "Self-contained R code"
+msgstr ""
+
+#: dqscreen/results/cases.columns.title
+msgid "Signal families"
+msgstr ""
+
+#: dqscreen/options/pfCutMethod/bootstrap.title
+msgid "Simulated (bootstrap)"
+msgstr ""
+
+#: dqscreen/results/pfDescr.columns.title
+msgid "Statistic"
+msgstr ""
+
+#: dqscreen/options/pfStats.title
+#: dqscreen/ui[5]/doPersonFit[0].label
+msgid "Statistics"
+msgstr ""
+
+#: dqscreen/results/intItems.columns.title
+msgid "Suspicious codes"
+msgstr ""
+
+#: dqscreen/options/pfAlpha.title
+msgid "Tail level (α)"
+msgstr ""
+
+#: R/texts.R
+msgid "The codes for missing values could not be read: %s. Write numbers separated by commas, for example -99, -9, 99."
+msgstr ""
+
+#: R/texts.R
+msgid "The correct answer of the attention check %s could not be read: '%s'. Write one or more numbers separated by commas, for example 5 or 4, 5."
+msgstr ""
+
+#: R/texts.R
+msgid "The following items are declared in more than one scale: %s. Every index is computed within one construct, so each item must belong to exactly one scale. Remove the repeated items from all but one scale."
+msgstr ""
+
+#: R/texts.R
+msgid "The following negatively worded items do not belong to any declared scale: %s. Reversal only makes sense within a scale. Add them to their scale, or remove them from Negatively worded items."
+msgstr ""
+
+#: R/texts.R
+msgid "The lowest valid score (%s) must be below the highest valid score (%s). Correct the score range in Data."
+msgstr ""
+
+#: R/texts.R
+msgid "The scales were declared correctly: every item belongs to exactly one scale, and every negatively worded item belongs to a scale. The screening blocks will be computed within each of these scales."
+msgstr ""
+
+#: R/texts.R
+msgid "These codes are counted as suspicious and treated as missing in every index. They are never changed in your data. Leave the field empty if your data use only empty cells for missing values."
+msgstr ""
+
+#: R/texts.R
+msgid "These items are declared as already reversed in the data, so they are used as they are. If they are not, set the coding to Not reversed: unreversed items make consistent respondents look inconsistent."
+msgstr ""
+
+#: R/texts.R
+msgid "These items are reversed before computing consistency and person-fit indices, so that a high score means the same thing on every item of the scale. Longstring uses the raw responses, as the respondent saw them, because a run of identical answers is a property of the answer sheet, not of the construct."
+msgstr ""
+
+#: R/texts.R
+msgid "These scales have no items and are ignored: %s."
+msgstr ""
+
+#: R/texts.R
+msgid "This is a development version of DataQualityLab: the integrity, response-quality, person-fit and convergence blocks are added one at a time, so only the declaration of scales is checked for now."
+msgstr ""
+
+#: dqscreen/results/cqDescr.columns.title
+msgid "Threshold"
+msgstr ""
+
+#: dqscreen/options/plotLegend/top.title
+msgid "Top"
+msgstr ""
+
+#: dqscreen/results/intDuplicates.columns.title
+#: dqscreen/results/cqSynPairs.columns.title
+msgid "Type"
+msgstr ""
+
+#: dqscreen/options/pfStats/U3p.title
+msgid "U3p"
+msgstr ""
+
+#: R/texts.R
+msgid "Valid score range"
+msgstr ""
+
+#: R/texts.R
+msgid "Valid score range: %s to %s."
+msgstr ""
+
+#: dqscreen/results/summary.columns.title
+msgid "Value"
+msgstr ""
+
+#: dqscreen/options/plotValueLabels.title
+msgid "Value labels"
+msgstr ""
+
+#: dqscreen/options/plotAxisAngle/a90.title
+msgid "Vertical"
+msgstr ""
+
+#: R/texts.R
+msgid "Warnings"
+msgstr ""
+
+#: dqscreen/options/plotWidth.title
+msgid "Width (0 = automatic)"
+msgstr ""
+
+#: dqscreen/options/plotAxisAngle.title
+msgid "X-axis label angle"
+msgstr ""

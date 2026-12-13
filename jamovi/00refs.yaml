@@ -1,0 +1,169 @@
+# -----------------------------------------------------------------------------
+# DataQualityLab
+# A jamovi module for questionnaire data-quality screening and evidence-based
+# methodological decision support on careless responding and person fit.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of DataQualityLab.
+#
+# DataQualityLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# DataQualityLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with DataQualityLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# Native jamovi citations (refs:). Rendered only under Table results, in
+# jamovi's own numbered format (CODE_STYLE.md §21). The complete APA 7th
+# edition list lives in docs/Bibliography.md.
+# ES: Citas nativas de jamovi (refs:). Solo se muestran bajo resultados
+# Table, en el formato numerado propio de jamovi (CODE_STYLE.md §21). La
+# lista completa en APA 7.ª edición vive en docs/Bibliography.md.
+# -----------------------------------------------------------------------------
+---
+refs:
+    careless_pkg:
+        type: 'software'
+        author: 'Yentes, R. D., & Wilhelm, F.'
+        year: 2023
+        title: 'careless: Procedures for computing indices of careless responding (Version 1.2.2)'
+        publisher: '[R package]. Retrieved from https://CRAN.R-project.org/package=careless'
+        url: https://CRAN.R-project.org/package=careless
+
+    mirt_pkg:
+        type: 'article'
+        author: 'Chalmers, R. P.'
+        year: 2012
+        title: 'mirt: A multidimensional item response theory package for the R environment'
+        publisher: 'Journal of Statistical Software'
+        volume: '48'
+        issue: '6'
+        pages: '1-29'
+        url: https://doi.org/10.18637/jss.v048.i06
+
+    tendeiro_2016:
+        type: 'article'
+        author: 'Tendeiro, J. N., Meijer, R. R., & Niessen, A. S. M.'
+        year: 2016
+        title: 'PerFit: An R package for person-fit analysis in IRT'
+        publisher: 'Journal of Statistical Software'
+        volume: '74'
+        issue: '5'
+        pages: '1-27'
+        url: https://doi.org/10.18637/jss.v074.i05
+
+    curran_2016:
+        type: 'article'
+        author: 'Curran, P. G.'
+        year: 2016
+        title: 'Methods for the detection of carelessly invalid responses in survey data'
+        publisher: 'Journal of Experimental Social Psychology'
+        volume: '66'
+        pages: '4-19'
+        url: https://doi.org/10.1016/j.jesp.2015.07.006
+
+    meade_2012:
+        type: 'article'
+        author: 'Meade, A. W., & Craig, S. B.'
+        year: 2012
+        title: 'Identifying careless responses in survey data'
+        publisher: 'Psychological Methods'
+        volume: '17'
+        issue: '3'
+        pages: '437-455'
+        url: https://doi.org/10.1037/a0028085
+
+    huang_2012:
+        type: 'article'
+        author: 'Huang, J. L., Curran, P. G., Keeney, J., Poposki, E. M., & DeShon, R. P.'
+        year: 2012
+        title: 'Detecting and deterring insufficient effort responding to surveys'
+        publisher: 'Journal of Business and Psychology'
+        volume: '27'
+        issue: '1'
+        pages: '99-114'
+        url: https://doi.org/10.1007/s10869-011-9231-8
+
+    dunn_2018:
+        type: 'article'
+        author: 'Dunn, A. M., Heggestad, E. D., Shanock, L. R., & Theilgard, N.'
+        year: 2018
+        title: 'Intra-individual response variability as an indicator of insufficient effort responding: Comparison to other indicators and relationships with individual differences'
+        publisher: 'Journal of Business and Psychology'
+        volume: '33'
+        issue: '1'
+        pages: '105-121'
+        url: https://doi.org/10.1007/s10869-016-9479-0
+
+    johnson_2005:
+        type: 'article'
+        author: 'Johnson, J. A.'
+        year: 2005
+        title: 'Ascertaining the validity of individual protocols from Web-based personality inventories'
+        publisher: 'Journal of Research in Personality'
+        volume: '39'
+        issue: '1'
+        pages: '103-129'
+        url: https://doi.org/10.1016/j.jrp.2004.09.009
+
+    marjanovic_2015:
+        type: 'article'
+        author: 'Marjanovic, Z., Holden, R., Struthers, W., Cribbie, R., & Greenglass, E.'
+        year: 2015
+        title: 'The inter-item standard deviation (ISD): An index that discriminates between conscientious and random responders'
+        publisher: 'Personality and Individual Differences'
+        volume: '84'
+        pages: '79-83'
+        url: https://doi.org/10.1016/j.paid.2014.08.021
+
+    tabachnick_2019:
+        type: 'book'
+        author: 'Tabachnick, B. G., & Fidell, L. S.'
+        year: 2019
+        title: 'Using multivariate statistics (7th ed.)'
+        publisher: 'Pearson'
+
+    drasgow_1985:
+        type: 'article'
+        author: 'Drasgow, F., Levine, M. V., & Williams, E. A.'
+        year: 1985
+        title: 'Appropriateness measurement with polychotomous item response models and standardized indices'
+        publisher: 'British Journal of Mathematical and Statistical Psychology'
+        volume: '38'
+        issue: '1'
+        pages: '67-86'
+        url: https://doi.org/10.1111/j.2044-8317.1985.tb00817.x
+
+    emons_2008:
+        type: 'article'
+        author: 'Emons, W. H. M.'
+        year: 2008
+        title: 'Nonparametric person-fit analysis of polytomous item scores'
+        publisher: 'Applied Psychological Measurement'
+        volume: '32'
+        issue: '3'
+        pages: '224-247'
+        url: https://doi.org/10.1177/0146621607302479
+
+    terwee_2007:
+        type: 'article'
+        author: 'Terwee, C. B., Bot, S. D. M., de Boer, M. R., van der Windt, D. A. W. M., Knol, D. L., Dekker, J., Bouter, L. M., & de Vet, H. C. W.'
+        year: 2007
+        title: 'Quality criteria were proposed for measurement properties of health status questionnaires'
+        publisher: 'Journal of Clinical Epidemiology'
+        volume: '60'
+        issue: '1'
+        pages: '34-42'
+        url: https://doi.org/10.1016/j.jclinepi.2006.03.012
+
+...

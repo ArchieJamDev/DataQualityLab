@@ -1,0 +1,649 @@
+{
+    "code": "es",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "es",
+                "plural_forms": "nplurals=2; plural=(n != 1)"
+            },
+            "-99, -9, 99, 999": [
+                "-99, -9, 99, 999"
+            ],
+            ".001": [
+                ".001"
+            ],
+            ".01": [
+                ".01"
+            ],
+            ".05": [
+                ".05"
+            ],
+            "%": [
+                "%"
+            ],
+            "45 degrees": [
+                "45 grados"
+            ],
+            "A one-line summary of the results below, each line naming the section it comes from. Read the sections for the details and the reasons.": [
+                "Un resumen de una línea de los resultados de abajo; cada línea nombra la sección de la que proviene. Lea las secciones para ver los detalles y las razones."
+            ],
+            "About your choices": [
+                "Acerca de sus elecciones"
+            ],
+            "Add Attention Check": [
+                "Agregar ítem de atención"
+            ],
+            "Add New Scale": [
+                "Agregar escala"
+            ],
+            "All respondents": [
+                "Todas las personas"
+            ],
+            "Already reversed": [
+                "Ya invertidos"
+            ],
+            "Also flag high IRV": [
+                "Marcar también IRV alto"
+            ],
+            "Analysis summary": [
+                "Resumen del análisis"
+            ],
+            "Analysis summary: %d respondent(s), %d scale(s) and %d item(s) declared.": [
+                "Resumen del análisis: %d persona(s), %d escala(s) y %d ítem(s) declarados."
+            ],
+            "Applied interpretation": [
+                "Interpretación aplicada"
+            ],
+            "Attention checks": [
+                "Ítems de atención"
+            ],
+            "Attention Checks (Optional)": [
+                "Ítems de atención (opcional)"
+            ],
+            "Atypical does not mean invalid. DataQualityLab flags respondents for review; no single rule justifies excluding a case, and no case is ever deleted, imputed or recoded in your data.": [
+                "Atípico no significa inválido. DataQualityLab marca personas para revisar; ninguna regla sola justifica excluir un caso, y ningún caso se borra, imputa ni recodifica en sus datos."
+            ],
+            "Bottom": [
+                "Abajo"
+            ],
+            "Cases listed": [
+                "Casos listados"
+            ],
+            "Ceiling (%)": [
+                "Techo (%)"
+            ],
+            "Codes for missing values": [
+                "Códigos de valores perdidos"
+            ],
+            "Codes for missing values: %s.": [
+                "Códigos de valores perdidos: %s."
+            ],
+            "Completion time": [
+                "Tiempo de respuesta"
+            ],
+            "Completion Time (Optional)": [
+                "Tiempo de respuesta (opcional)"
+            ],
+            "Completion time (seconds)": [
+                "Tiempo de respuesta (segundos)"
+            ],
+            "Correct answer(s)": [
+                "Respuesta(s) correcta(s)"
+            ],
+            "Cut-off": [
+                "Corte"
+            ],
+            "Cut-off origin": [
+                "Origen del corte"
+            ],
+            "Data": [
+                "Datos"
+            ],
+            "Data Quality Screening": [
+                "Cribado de calidad de datos"
+            ],
+            "Data Quality Screening checks questionnaire data before analysis, within each declared scale: the integrity of the data file, careless-responding indices, person fit, and how many of these signals agree for each respondent. Declare at least one scale with its items to begin. Nothing is ever deleted from your data: the analysis flags, explains and, if you ask for it, saves columns you can use as a filter.": [
+                "El cribado de calidad de datos revisa los datos de un cuestionario antes del análisis, dentro de cada escala declarada: la integridad del archivo de datos, los índices de respuesta descuidada, el ajuste persona y cuántas de estas señales coinciden en cada persona. Declare al menos una escala con sus ítems para empezar. Nunca se borra nada de sus datos: el análisis marca, explica y, si usted lo pide, guarda columnas que puede usar como filtro."
+            ],
+            "DataQuality Lab": [
+                "DataQuality Lab"
+            ],
+            "DataQualityLab %s, careless %s, mirt %s, %s; run on %s.": [
+                "DataQualityLab %s, careless %s, mirt %s, %s; ejecutado el %s."
+            ],
+            "DataQualityLab screens questionnaire data before analysis, with evidence-based guidance and interpretation for every result. It checks the integrity of the data file, computes careless-responding indices with the careless package and polytomous person fit within each declared scale, and counts how many families of signals agree for each respondent to propose a review priority. It never deletes a case: it flags, explains and saves columns that can be used as a filter. Full manual and worked examples: https://imetric.es/index.php/en/dataqualitylab": [
+                "DataQualityLab revisa los datos de un cuestionario antes del análisis, con orientación basada en evidencia e interpretación para cada resultado. Comprueba la integridad del archivo de datos, calcula índices de respuesta descuidada con el paquete careless y el ajuste persona politómico dentro de cada escala declarada, y cuenta cuántas familias de señales coinciden en cada persona para proponer una prioridad de revisión. Nunca borra un caso: marca, explica y guarda columnas que pueden usarse como filtro. Manual completo y ejemplos: https://imetric.es/index.php/es/dataqualitylab"
+            ],
+            "Decision": [
+                "Decisión"
+            ],
+            "Distribution of each index": [
+                "Distribución de cada índice"
+            ],
+            "drag items here": [
+                "arrastre los ítems aquí"
+            ],
+            "drag the item here": [
+                "arrastre el ítem aquí"
+            ],
+            "Duplicated IDs and identical rows": [
+                "ID duplicados y filas idénticas"
+            ],
+            "Each decision below is explained for the option currently selected, with guidance on when an alternative would fit your data better.": [
+                "Cada decisión de abajo se explica para la opción seleccionada, con orientación sobre cuándo otra alternativa se ajustaría mejor a sus datos."
+            ],
+            "Element": [
+                "Elemento"
+            ],
+            "Equivalent R code": [
+                "Código R equivalente"
+            ],
+            "Equivalent R code (the same calls this analysis made, with its current options):": [
+                "Código R equivalente (las mismas llamadas que hizo este análisis, con sus opciones actuales):"
+            ],
+            "Even-odd consistency": [
+                "Consistencia par-impar"
+            ],
+            "Every item is checked against this range: a score outside it is counted as out of range, and the reversal of negatively worded items uses it (lowest + highest - score). In version 1 every item shares one range; if your scales use different response formats, screen them in separate runs.": [
+                "Cada ítem se compara con este rango: un puntaje fuera de él se cuenta como fuera de rango, y la inversión de los ítems redactados en negativo lo usa (mínimo + máximo - puntaje). En la versión 1 todos los ítems comparten un mismo rango; si sus escalas usan formatos de respuesta distintos, revíselas en ejecuciones separadas."
+            ],
+            "Family": [
+                "Familia"
+            ],
+            "Fewer than 3 scales are declared, so even-odd consistency is not computed: the correlation between the even and odd halves needs at least 3 pairs of scale scores per person.": [
+                "Hay menos de 3 escalas declaradas, así que la consistencia par-impar no se calcula: la correlación entre las mitades par e impar necesita al menos 3 pares de puntuaciones de escala por persona."
+            ],
+            "Findings": [
+                "Hallazgos"
+            ],
+            "Fixed": [
+                "Fijo"
+            ],
+            "Flag": [
+                "Marca"
+            ],
+            "Flag a respondent above this % of missing items": [
+                "Marcar a la persona por encima de este % de ítems perdidos"
+            ],
+            "Flag antonym index above": [
+                "Marcar índice de antónimos por encima de"
+            ],
+            "Flag even-odd consistency below": [
+                "Marcar consistencia par-impar por debajo de"
+            ],
+            "Flag IRV at or below": [
+                "Marcar IRV igual o menor que"
+            ],
+            "Flag less than this many seconds per item": [
+                "Marcar menos de estos segundos por ítem"
+            ],
+            "Flag Mahalanobis D² with p below": [
+                "Marcar D² de Mahalanobis con p menor que"
+            ],
+            "Flag synonym index below": [
+                "Marcar índice de sinónimos por debajo de"
+            ],
+            "Flagged (%)": [
+                "Marcados (%)"
+            ],
+            "Flagged respondents": [
+                "Personas marcadas"
+            ],
+            "Floor (%)": [
+                "Suelo (%)"
+            ],
+            "Floor or ceiling above (%)": [
+                "Suelo o techo por encima de (%)"
+            ],
+            "Generalized partial credit model": [
+                "Modelo de crédito parcial generalizado"
+            ],
+            "Graded response model": [
+                "Modelo de respuesta graduada"
+            ],
+            "Group": [
+                "Grupo"
+            ],
+            "Half of the scale's items": [
+                "La mitad de los ítems de la escala"
+            ],
+            "Height (0 = automatic)": [
+                "Alto (0 = automático)"
+            ],
+            "Hidden": [
+                "Oculta"
+            ],
+            "High IRV above z": [
+                "IRV alto por encima de z"
+            ],
+            "High priority from (families)": [
+                "Prioridad alta desde (familias)"
+            ],
+            "Highest valid score": [
+                "Puntaje válido más alto"
+            ],
+            "Horizontal": [
+                "Horizontal"
+            ],
+            "How to read convergence": [
+                "Cómo leer la convergencia"
+            ],
+            "How to read each table": [
+                "Cómo leer cada tabla"
+            ],
+            "How to read integrity": [
+                "Cómo leer la integridad"
+            ],
+            "How to read person fit": [
+                "Cómo leer el ajuste persona"
+            ],
+            "How to read response quality": [
+                "Cómo leer la calidad de respuesta"
+            ],
+            "ID": [
+                "ID"
+            ],
+            "In the data, these items are": [
+                "En los datos, estos ítems están"
+            ],
+            "Index": [
+                "Índice"
+            ],
+            "Integrity": [
+                "Integridad"
+            ],
+            "Integrity by item": [
+                "Integridad por ítem"
+            ],
+            "Intra-individual response variability (IRV)": [
+                "Variabilidad intraindividual de respuesta (IRV)"
+            ],
+            "Introduction": [
+                "Introducción"
+            ],
+            "IRT model for lzp": [
+                "Modelo TRI para lzp"
+            ],
+            "Item": [
+                "Ítem"
+            ],
+            "Item 1": [
+                "Ítem 1"
+            ],
+            "Item 2": [
+                "Ítem 2"
+            ],
+            "Items": [
+                "Ítems"
+            ],
+            "Items in %s": [
+                "Ítems en %s"
+            ],
+            "Items without variability": [
+                "Ítems sin variabilidad"
+            ],
+            "Key findings": [
+                "Hallazgos clave"
+            ],
+            "Legend": [
+                "Leyenda"
+            ],
+            "Line width": [
+                "Grosor de línea"
+            ],
+            "Longstring": [
+                "Longstring"
+            ],
+            "Longstring cut-off": [
+                "Corte de longstring"
+            ],
+            "Lowest valid score": [
+                "Puntaje válido más bajo"
+            ],
+            "lzp": [
+                "lzp"
+            ],
+            "Mahalanobis distance": [
+                "Distancia de Mahalanobis"
+            ],
+            "Mahalanobis distance (Q-Q plot)": [
+                "Distancia de Mahalanobis (gráfico Q-Q)"
+            ],
+            "Mahalanobis Q-Q plot": [
+                "Gráfico Q-Q de Mahalanobis"
+            ],
+            "Manual": [
+                "Manual"
+            ],
+            "Max": [
+                "Máx."
+            ],
+            "Mean": [
+                "Media"
+            ],
+            "Median": [
+                "Mediana"
+            ],
+            "Medium priority from (families)": [
+                "Prioridad media desde (familias)"
+            ],
+            "Method paragraph": [
+                "Párrafo de método"
+            ],
+            "Methodological warnings": [
+                "Avisos metodológicos"
+            ],
+            "Min": [
+                "Mín."
+            ],
+            "Missing (%)": [
+                "Perdidos (%)"
+            ],
+            "Missing items": [
+                "Ítems perdidos"
+            ],
+            "Missing items per respondent": [
+                "Ítems perdidos por persona"
+            ],
+            "Modal category (%)": [
+                "Categoría modal (%)"
+            ],
+            "Most frequent combinations of rules": [
+                "Combinaciones de reglas más frecuentes"
+            ],
+            "N": [
+                "N"
+            ],
+            "N evaluable": [
+                "N evaluable"
+            ],
+            "Negatively worded items": [
+                "Ítems redactados en negativo"
+            ],
+            "Negatively Worded Items": [
+                "Ítems redactados en negativo"
+            ],
+            "Negatively worded items: %s.": [
+                "Ítems redactados en negativo: %s."
+            ],
+            "No data are available.": [
+                "No hay datos disponibles."
+            ],
+            "No findings to report.": [
+                "No hay hallazgos que informar."
+            ],
+            "No item is declared as negatively worded. If any scale has reversed items, declare them: otherwise consistency, synonym, antonym and person-fit indices treat attentive respondents as inconsistent.": [
+                "No hay ítems declarados como redactados en negativo. Si alguna escala tiene ítems inversos, declárelos: de lo contrario, los índices de consistencia, sinónimos, antónimos y ajuste persona tratan como inconsistentes a personas atentas."
+            ],
+            "No points of uncertainty were detected.": [
+                "No se detectaron puntos de incertidumbre."
+            ],
+            "No warnings.": [
+                "No hay advertencias."
+            ],
+            "Non-integer": [
+                "No enteros"
+            ],
+            "none": [
+                "ninguno"
+            ],
+            "Normed Guttman errors (Gp)": [
+                "Errores de Guttman normalizados (Gp)"
+            ],
+            "Not computable": [
+                "No computable"
+            ],
+            "Not reversed": [
+                "Sin invertir"
+            ],
+            "Only value": [
+                "Único valor"
+            ],
+            "Out of range": [
+                "Fuera de rango"
+            ],
+            "Overlap between rules": [
+                "Solape entre reglas"
+            ],
+            "P5": [
+                "P5"
+            ],
+            "P95": [
+                "P95"
+            ],
+            "Pairs with r at or above": [
+                "Pares con r igual o mayor que"
+            ],
+            "Pairs with r at or below": [
+                "Pares con r igual o menor que"
+            ],
+            "Panels per row (0 = automatic)": [
+                "Paneles por fila (0 = automático)"
+            ],
+            "Partial credit model": [
+                "Modelo de crédito parcial"
+            ],
+            "Person fit": [
+                "Ajuste persona"
+            ],
+            "Person Fit": [
+                "Ajuste persona"
+            ],
+            "Plot Settings": [
+                "Ajustes de gráficos"
+            ],
+            "Plots": [
+                "Gráficos"
+            ],
+            "Point size": [
+                "Tamaño de punto"
+            ],
+            "Points of uncertainty": [
+                "Puntos de incertidumbre"
+            ],
+            "Psychometric antonyms": [
+                "Antónimos psicométricos"
+            ],
+            "Psychometric synonym and antonym pairs": [
+                "Pares de sinónimos y antónimos psicométricos"
+            ],
+            "Psychometric synonyms": [
+                "Sinónimos psicométricos"
+            ],
+            "r": [
+                "r"
+            ],
+            "Rare categories": [
+                "Categorías escasas"
+            ],
+            "Rare category below (%)": [
+                "Categoría escasa por debajo de (%)"
+            ],
+            "Replications": [
+                "Réplicas"
+            ],
+            "Report Content": [
+                "Contenido del informe"
+            ],
+            "Reproducibility": [
+                "Reproducibilidad"
+            ],
+            "Reproducibility record": [
+                "Registro de reproducibilidad"
+            ],
+            "Respondent ID": [
+                "ID de la persona"
+            ],
+            "Respondent ID (Optional)": [
+                "ID de la persona (opcional)"
+            ],
+            "Respondents (rows)": [
+                "Personas (filas)"
+            ],
+            "Respondents by number of signal families": [
+                "Personas por número de familias de señales"
+            ],
+            "Respondents by number of signals": [
+                "Personas por número de señales"
+            ],
+            "Respondents flagged by each rule": [
+                "Personas marcadas por cada regla"
+            ],
+            "Respondents to review": [
+                "Personas por revisar"
+            ],
+            "Response Quality": [
+                "Calidad de respuesta"
+            ],
+            "Response-quality indices": [
+                "Índices de calidad de respuesta"
+            ],
+            "Review priority": [
+                "Prioridad de revisión"
+            ],
+            "Right": [
+                "Derecha"
+            ],
+            "Row": [
+                "Fila"
+            ],
+            "Rows": [
+                "Filas"
+            ],
+            "Rule": [
+                "Regla"
+            ],
+            "Rules": [
+                "Reglas"
+            ],
+            "Rules triggered": [
+                "Reglas activadas"
+            ],
+            "Run length": [
+                "Longitud de la racha"
+            ],
+            "Scale": [
+                "Escala"
+            ],
+            "Scale {0}": [
+                "Escala {0}"
+            ],
+            "Scale 1": [
+                "Escala 1"
+            ],
+            "Scales": [
+                "Escalas"
+            ],
+            "Scales with fewer than 4 items are left out of even-odd consistency: %s.": [
+                "Las escalas con menos de 4 ítems quedan fuera de la consistencia par-impar: %s."
+            ],
+            "Scales with fewer than 6 items are left out of person fit, because its statistics are unstable with so few items: %s.": [
+                "Las escalas con menos de 6 ítems quedan fuera del ajuste persona, porque sus estadísticos son inestables con tan pocos ítems: %s."
+            ],
+            "Screening": [
+                "Cribado"
+            ],
+            "Screens questionnaire data within each declared scale: integrity of the data file, careless-responding indices, polytomous person fit and the convergence of these signals into a review priority per respondent, with saved columns and plain-language interpretation. No case is ever deleted, imputed or recoded.": [
+                "Revisa los datos de un cuestionario dentro de cada escala declarada: integridad del archivo de datos, índices de respuesta descuidada, ajuste persona politómico y la convergencia de estas señales en una prioridad de revisión por persona, con columnas guardadas e interpretación en lenguaje claro. Ningún caso se borra, imputa ni recodifica."
+            ],
+            "SD": [
+                "DE"
+            ],
+            "Seed": [
+                "Semilla"
+            ],
+            "Self-contained R code": [
+                "Código R autocontenido"
+            ],
+            "Signal families": [
+                "Familias de señales"
+            ],
+            "Simulated (bootstrap)": [
+                "Simulado (bootstrap)"
+            ],
+            "Statistic": [
+                "Estadístico"
+            ],
+            "Statistics": [
+                "Estadísticos"
+            ],
+            "Suspicious codes": [
+                "Códigos sospechosos"
+            ],
+            "Tail level (α)": [
+                "Nivel de la cola (α)"
+            ],
+            "The codes for missing values could not be read: %s. Write numbers separated by commas, for example -99, -9, 99.": [
+                "No se pudieron leer los códigos de valores perdidos: %s. Escriba números separados por comas, por ejemplo -99, -9, 99."
+            ],
+            "The correct answer of the attention check %s could not be read: '%s'. Write one or more numbers separated by commas, for example 5 or 4, 5.": [
+                "No se pudo leer la respuesta correcta del ítem de atención %s: '%s'. Escriba uno o más números separados por comas, por ejemplo 5 o 4, 5."
+            ],
+            "The following items are declared in more than one scale: %s. Every index is computed within one construct, so each item must belong to exactly one scale. Remove the repeated items from all but one scale.": [
+                "Los siguientes ítems están declarados en más de una escala: %s. Cada índice se calcula dentro de un constructo, así que cada ítem debe pertenecer a una sola escala. Quite los ítems repetidos de todas las escalas menos una."
+            ],
+            "The following negatively worded items do not belong to any declared scale: %s. Reversal only makes sense within a scale. Add them to their scale, or remove them from Negatively worded items.": [
+                "Los siguientes ítems redactados en negativo no pertenecen a ninguna escala declarada: %s. La inversión solo tiene sentido dentro de una escala. Agréguelos a su escala o quítelos de Ítems redactados en negativo."
+            ],
+            "The lowest valid score (%s) must be below the highest valid score (%s). Correct the score range in Data.": [
+                "El puntaje válido más bajo (%s) debe ser menor que el más alto (%s). Corrija el rango de puntajes en Datos."
+            ],
+            "The scales were declared correctly: every item belongs to exactly one scale, and every negatively worded item belongs to a scale. The screening blocks will be computed within each of these scales.": [
+                "Las escalas se declararon correctamente: cada ítem pertenece a una sola escala y cada ítem redactado en negativo pertenece a una escala. Los bloques de cribado se calcularán dentro de cada una de estas escalas."
+            ],
+            "These codes are counted as suspicious and treated as missing in every index. They are never changed in your data. Leave the field empty if your data use only empty cells for missing values.": [
+                "Estos códigos se cuentan como sospechosos y se tratan como perdidos en todos los índices. Nunca se modifican en sus datos. Deje el campo vacío si sus datos usan solo celdas vacías para los valores perdidos."
+            ],
+            "These items are declared as already reversed in the data, so they are used as they are. If they are not, set the coding to Not reversed: unreversed items make consistent respondents look inconsistent.": [
+                "Estos ítems están declarados como ya invertidos en los datos, así que se usan tal como están. Si no lo están, cambie la codificación a Sin invertir: los ítems sin invertir hacen que personas consistentes parezcan inconsistentes."
+            ],
+            "These items are reversed before computing consistency and person-fit indices, so that a high score means the same thing on every item of the scale. Longstring uses the raw responses, as the respondent saw them, because a run of identical answers is a property of the answer sheet, not of the construct.": [
+                "Estos ítems se invierten antes de calcular los índices de consistencia y de ajuste persona, para que un puntaje alto signifique lo mismo en todos los ítems de la escala. Longstring usa las respuestas en bruto, tal como las vio la persona, porque una racha de respuestas idénticas es una propiedad de la hoja de respuestas, no del constructo."
+            ],
+            "These scales have no items and are ignored: %s.": [
+                "Estas escalas no tienen ítems y se ignoran: %s."
+            ],
+            "This is a development version of DataQualityLab: the integrity, response-quality, person-fit and convergence blocks are added one at a time, so only the declaration of scales is checked for now.": [
+                "Esta es una versión en desarrollo de DataQualityLab: los bloques de integridad, calidad de respuesta, ajuste persona y convergencia se agregan uno a uno, así que por ahora solo se comprueba la declaración de escalas."
+            ],
+            "Threshold": [
+                "Umbral"
+            ],
+            "Top": [
+                "Arriba"
+            ],
+            "Type": [
+                "Tipo"
+            ],
+            "U3p": [
+                "U3p"
+            ],
+            "Valid score range": [
+                "Rango válido de puntajes"
+            ],
+            "Valid score range: %s to %s.": [
+                "Rango válido de puntajes: %s a %s."
+            ],
+            "Value": [
+                "Valor"
+            ],
+            "Value labels": [
+                "Etiquetas de valor"
+            ],
+            "Vertical": [
+                "Vertical"
+            ],
+            "Warnings": [
+                "Advertencias"
+            ],
+            "Width (0 = automatic)": [
+                "Ancho (0 = automático)"
+            ],
+            "X-axis label angle": [
+                "Ángulo de las etiquetas del eje X"
+            ]
+        }
+    }
+}

@@ -1,0 +1,1029 @@
+#
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2021-07-26 12:08:06+01000\n"
+"PO-Revision-Date: 2021-07-29 16:59:59+01000\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+
+#: dqscreen/options/missCodes.default
+msgid "-99, -9, 99, 999"
+msgstr "-99, -9, 99, 999"
+
+#: dqscreen/options/mahalAlpha/a001.title
+msgid ".001"
+msgstr ".001"
+
+#: dqscreen/options/mahalAlpha/a01.title
+msgid ".01"
+msgstr ".01"
+
+#: dqscreen/options/mahalAlpha/a05.title
+msgid ".05"
+msgstr ".05"
+
+#: dqscreen/ui[3]/personMissPct.suffix dqscreen/ui[3]/rareCatPct.suffix
+#: dqscreen/ui[3]/floorCeilPct.suffix
+#: dqscreen/results/intPersons.columns.title
+#: dqscreen/results/ruleRates.columns.title
+#: dqscreen/results/combos.columns.title
+msgid "%"
+msgstr "%"
+
+#: dqscreen/options/plotAxisAngle/a45.title
+msgid "45 degrees"
+msgstr "45 grados"
+
+#: R/texts.R
+msgid ""
+"A one-line summary of the results below, each line naming the section it "
+"comes from. Read the sections for the details and the reasons."
+msgstr ""
+"Un resumen de una línea de los resultados de abajo; cada línea nombra la "
+"sección de la que proviene. Lea las secciones para ver los detalles y las "
+"razones."
+
+#: R/texts.R dqscreen/options/showChoicesGuide.title
+#: dqscreen/results/choicesGuide.title
+msgid "About your choices"
+msgstr "Acerca de sus elecciones"
+
+#: dqscreen/ui[0][3]/attnItems.addButton
+msgid "Add Attention Check"
+msgstr "Agregar ítem de atención"
+
+#: dqscreen/ui[0][0]/scales.addButton
+msgid "Add New Scale"
+msgstr "Agregar escala"
+
+#: dqscreen/options/showCaseTable/all.title
+msgid "All respondents"
+msgstr "Todas las personas"
+
+#: dqscreen/options/negCoding/recoded.title
+msgid "Already reversed"
+msgstr "Ya invertidos"
+
+#: dqscreen/options/doIRVHigh.title
+msgid "Also flag high IRV"
+msgstr "Marcar también IRV alto"
+
+#: dqscreen/results/summary.title
+msgid "Analysis summary"
+msgstr "Resumen del análisis"
+
+#: R/texts.R
+msgid ""
+"Analysis summary: %d respondent(s), %d scale(s) and %d item(s) declared."
+msgstr ""
+"Resumen del análisis: %d persona(s), %d escala(s) y %d ítem(s) declarados."
+
+#: R/texts.R dqscreen/results/interpretation.title
+msgid "Applied interpretation"
+msgstr "Interpretación aplicada"
+
+#: R/texts.R dqscreen/options/attnItems.title
+msgid "Attention checks"
+msgstr "Ítems de atención"
+
+#: dqscreen/ui[0][3].label
+msgid "Attention Checks (Optional)"
+msgstr "Ítems de atención (opcional)"
+
+#: R/texts.R
+msgid ""
+"Atypical does not mean invalid. DataQualityLab flags respondents for review;"
+" no single rule justifies excluding a case, and no case is ever deleted, "
+"imputed or recoded in your data."
+msgstr ""
+"Atípico no significa inválido. DataQualityLab marca personas para revisar; "
+"ninguna regla sola justifica excluir un caso, y ningún caso se borra, imputa"
+" ni recodifica en sus datos."
+
+#: dqscreen/options/plotLegend/bottom.title
+msgid "Bottom"
+msgstr "Abajo"
+
+#: dqscreen/options/showCaseTable.title
+msgid "Cases listed"
+msgstr "Casos listados"
+
+#: dqscreen/results/intItems.columns.title
+msgid "Ceiling (%)"
+msgstr "Techo (%)"
+
+#: R/texts.R dqscreen/options/missCodes.title
+msgid "Codes for missing values"
+msgstr "Códigos de valores perdidos"
+
+#: R/texts.R
+msgid "Codes for missing values: %s."
+msgstr "Códigos de valores perdidos: %s."
+
+#: R/texts.R
+msgid "Completion time"
+msgstr "Tiempo de respuesta"
+
+#: dqscreen/ui[0][4].label
+msgid "Completion Time (Optional)"
+msgstr "Tiempo de respuesta (opcional)"
+
+#: dqscreen/options/timeVar.title
+msgid "Completion time (seconds)"
+msgstr "Tiempo de respuesta (segundos)"
+
+#: dqscreen/ui[0][3]/attnItems.template/attnCorrect.label
+msgid "Correct answer(s)"
+msgstr "Respuesta(s) correcta(s)"
+
+#: dqscreen/options/pfCutMethod.title dqscreen/results/pfDescr.columns.title
+msgid "Cut-off"
+msgstr "Corte"
+
+#: dqscreen/results/pfDescr.columns.title
+msgid "Cut-off origin"
+msgstr "Origen del corte"
+
+#: dqscreen/ui[2].label
+msgid "Data"
+msgstr "Datos"
+
+#: package/analyses/dqscreen.title package/analyses/dqscreen.menuTitle
+#: dqscreen/options.title dqscreen/options.menuTitle dqscreen/ui.title
+#: dqscreen/results.title
+msgid "Data Quality Screening"
+msgstr "Cribado de calidad de datos"
+
+#: R/texts.R
+msgid ""
+"Data Quality Screening checks questionnaire data before analysis, within "
+"each declared scale: the integrity of the data file, careless-responding "
+"indices, person fit, and how many of these signals agree for each "
+"respondent. Declare at least one scale with its items to begin. Nothing is "
+"ever deleted from your data: the analysis flags, explains and, if you ask "
+"for it, saves columns you can use as a filter."
+msgstr ""
+"El cribado de calidad de datos revisa los datos de un cuestionario antes del"
+" análisis, dentro de cada escala declarada: la integridad del archivo de "
+"datos, los índices de respuesta descuidada, el ajuste persona y cuántas de "
+"estas señales coinciden en cada persona. Declare al menos una escala con sus"
+" ítems para empezar. Nunca se borra nada de sus datos: el análisis marca, "
+"explica y, si usted lo pide, guarda columnas que puede usar como filtro."
+
+#: package.title package/analyses/dqscreen.menuGroup
+#: dqscreen/options.menuGroup
+msgid "DataQuality Lab"
+msgstr "DataQuality Lab"
+
+#: R/shared-helpers.R
+msgid "DataQualityLab %s, careless %s, mirt %s, %s; run on %s."
+msgstr "DataQualityLab %s, careless %s, mirt %s, %s; ejecutado el %s."
+
+#: package.description
+msgid ""
+"DataQualityLab screens questionnaire data before analysis, with evidence-"
+"based guidance and interpretation for every result. It checks the integrity "
+"of the data file, computes careless-responding indices with the careless "
+"package and polytomous person fit within each declared scale, and counts how"
+" many families of signals agree for each respondent to propose a review "
+"priority. It never deletes a case: it flags, explains and saves columns that"
+" can be used as a filter. Full manual and worked examples: "
+"https://imetric.es/index.php/en/dataqualitylab"
+msgstr ""
+"DataQualityLab revisa los datos de un cuestionario antes del análisis, con "
+"orientación basada en evidencia e interpretación para cada resultado. "
+"Comprueba la integridad del archivo de datos, calcula índices de respuesta "
+"descuidada con el paquete careless y el ajuste persona politómico dentro de "
+"cada escala declarada, y cuenta cuántas familias de señales coinciden en "
+"cada persona para proponer una prioridad de revisión. Nunca borra un caso: "
+"marca, explica y guarda columnas que pueden usarse como filtro. Manual "
+"completo y ejemplos: https://imetric.es/index.php/es/dataqualitylab"
+
+#: dqscreen/ui[6].label
+msgid "Decision"
+msgstr "Decisión"
+
+#: dqscreen/options/plotIndex.title dqscreen/results/plotIndexes.title
+msgid "Distribution of each index"
+msgstr "Distribución de cada índice"
+
+#: dqscreen/ui[0][0]/scales.template/blockList.ghostText
+msgid "drag items here"
+msgstr "arrastre los ítems aquí"
+
+#: dqscreen/ui[0][3]/attnItems.template/attnVar.ghostText
+msgid "drag the item here"
+msgstr "arrastre el ítem aquí"
+
+#: dqscreen/results/intDuplicates.title
+msgid "Duplicated IDs and identical rows"
+msgstr "ID duplicados y filas idénticas"
+
+#: R/texts.R
+msgid ""
+"Each decision below is explained for the option currently selected, with "
+"guidance on when an alternative would fit your data better."
+msgstr ""
+"Cada decisión de abajo se explica para la opción seleccionada, con "
+"orientación sobre cuándo otra alternativa se ajustaría mejor a sus datos."
+
+#: dqscreen/results/summary.columns.title
+msgid "Element"
+msgstr "Elemento"
+
+#: dqscreen/results/reproducibilityCode.title
+msgid "Equivalent R code"
+msgstr "Código R equivalente"
+
+#: R/shared-helpers.R
+msgid ""
+"Equivalent R code (the same calls this analysis made, with its current "
+"options):"
+msgstr ""
+"Código R equivalente (las mismas llamadas que hizo este análisis, con sus "
+"opciones actuales):"
+
+#: dqscreen/options/doEvenOdd.title
+msgid "Even-odd consistency"
+msgstr "Consistencia par-impar"
+
+#: R/texts.R
+msgid ""
+"Every item is checked against this range: a score outside it is counted as "
+"out of range, and the reversal of negatively worded items uses it (lowest + "
+"highest - score). In version 1 every item shares one range; if your scales "
+"use different response formats, screen them in separate runs."
+msgstr ""
+"Cada ítem se compara con este rango: un puntaje fuera de él se cuenta como "
+"fuera de rango, y la inversión de los ítems redactados en negativo lo usa "
+"(mínimo + máximo - puntaje). En la versión 1 todos los ítems comparten un "
+"mismo rango; si sus escalas usan formatos de respuesta distintos, revíselas "
+"en ejecuciones separadas."
+
+#: dqscreen/results/ruleRates.columns.title
+msgid "Family"
+msgstr "Familia"
+
+#: R/texts.R
+msgid ""
+"Fewer than 3 scales are declared, so even-odd consistency is not computed: "
+"the correlation between the even and odd halves needs at least 3 pairs of "
+"scale scores per person."
+msgstr ""
+"Hay menos de 3 escalas declaradas, así que la consistencia par-impar no se "
+"calcula: la correlación entre las mitades par e impar necesita al menos 3 "
+"pares de puntuaciones de escala por persona."
+
+#: R/texts.R
+msgid "Findings"
+msgstr "Hallazgos"
+
+#: dqscreen/options/pfCutMethod/fixed.title
+msgid "Fixed"
+msgstr "Fijo"
+
+#: dqscreen/results/intItems.columns.title
+msgid "Flag"
+msgstr "Marca"
+
+#: dqscreen/options/personMissPct.title
+msgid "Flag a respondent above this % of missing items"
+msgstr "Marcar a la persona por encima de este % de ítems perdidos"
+
+#: dqscreen/options/antCut.title
+msgid "Flag antonym index above"
+msgstr "Marcar índice de antónimos por encima de"
+
+#: dqscreen/options/eoCut.title
+msgid "Flag even-odd consistency below"
+msgstr "Marcar consistencia par-impar por debajo de"
+
+#: dqscreen/options/irvLowCut.title
+msgid "Flag IRV at or below"
+msgstr "Marcar IRV igual o menor que"
+
+#: dqscreen/options/timeCut.title
+msgid "Flag less than this many seconds per item"
+msgstr "Marcar menos de estos segundos por ítem"
+
+#: dqscreen/options/mahalAlpha.title
+msgid "Flag Mahalanobis D² with p below"
+msgstr "Marcar D² de Mahalanobis con p menor que"
+
+#: dqscreen/options/synCut.title
+msgid "Flag synonym index below"
+msgstr "Marcar índice de sinónimos por debajo de"
+
+#: dqscreen/results/cqDescr.columns.title
+#: dqscreen/results/pfDescr.columns.title
+msgid "Flagged (%)"
+msgstr "Marcados (%)"
+
+#: dqscreen/options/showCaseTable/flagged.title
+msgid "Flagged respondents"
+msgstr "Personas marcadas"
+
+#: dqscreen/results/intItems.columns.title
+msgid "Floor (%)"
+msgstr "Suelo (%)"
+
+#: dqscreen/options/floorCeilPct.title
+msgid "Floor or ceiling above (%)"
+msgstr "Suelo o techo por encima de (%)"
+
+#: dqscreen/options/pfIRTModel/gpcm.title
+msgid "Generalized partial credit model"
+msgstr "Modelo de crédito parcial generalizado"
+
+#: dqscreen/options/pfIRTModel/graded.title
+msgid "Graded response model"
+msgstr "Modelo de respuesta graduada"
+
+#: dqscreen/results/intDuplicates.columns.title
+msgid "Group"
+msgstr "Grupo"
+
+#: dqscreen/options/lsCut/auto.title
+msgid "Half of the scale's items"
+msgstr "La mitad de los ítems de la escala"
+
+#: dqscreen/options/plotHeight.title
+msgid "Height (0 = automatic)"
+msgstr "Alto (0 = automático)"
+
+#: dqscreen/options/plotLegend/none.title
+msgid "Hidden"
+msgstr "Oculta"
+
+#: dqscreen/options/irvHighZ.title
+msgid "High IRV above z"
+msgstr "IRV alto por encima de z"
+
+#: dqscreen/options/prioHigh.title
+msgid "High priority from (families)"
+msgstr "Prioridad alta desde (familias)"
+
+#: dqscreen/options/scoreMax.title
+msgid "Highest valid score"
+msgstr "Puntaje válido más alto"
+
+#: dqscreen/options/plotAxisAngle/a0.title
+msgid "Horizontal"
+msgstr "Horizontal"
+
+#: dqscreen/results/convGuide.title
+msgid "How to read convergence"
+msgstr "Cómo leer la convergencia"
+
+#: dqscreen/options/showGuides.title
+msgid "How to read each table"
+msgstr "Cómo leer cada tabla"
+
+#: dqscreen/results/intGuide.title
+msgid "How to read integrity"
+msgstr "Cómo leer la integridad"
+
+#: dqscreen/results/pfGuide.title
+msgid "How to read person fit"
+msgstr "Cómo leer el ajuste persona"
+
+#: dqscreen/results/cqGuide.title
+msgid "How to read response quality"
+msgstr "Cómo leer la calidad de respuesta"
+
+#: dqscreen/results/cases.columns.title
+msgid "ID"
+msgstr "ID"
+
+#: dqscreen/options/negCoding.title
+msgid "In the data, these items are"
+msgstr "En los datos, estos ítems están"
+
+#: dqscreen/results/cqDescr.columns.title
+msgid "Index"
+msgstr "Índice"
+
+#: dqscreen/ui[3].label
+msgid "Integrity"
+msgstr "Integridad"
+
+#: dqscreen/results/intItems.title
+msgid "Integrity by item"
+msgstr "Integridad por ítem"
+
+#: dqscreen/options/doIRV.title
+msgid "Intra-individual response variability (IRV)"
+msgstr "Variabilidad intraindividual de respuesta (IRV)"
+
+#: dqscreen/results/intro.title
+msgid "Introduction"
+msgstr "Introducción"
+
+#: dqscreen/options/pfIRTModel.title
+msgid "IRT model for lzp"
+msgstr "Modelo TRI para lzp"
+
+#: dqscreen/results/intItems.columns.title
+#: dqscreen/results/intZeroVar.columns.title
+msgid "Item"
+msgstr "Ítem"
+
+#: dqscreen/results/cqSynPairs.columns.title
+msgid "Item 1"
+msgstr "Ítem 1"
+
+#: dqscreen/results/cqSynPairs.columns.title
+msgid "Item 2"
+msgstr "Ítem 2"
+
+#: R/texts.R
+msgid "Items"
+msgstr "Ítems"
+
+#: R/texts.R
+msgid "Items in %s"
+msgstr "Ítems en %s"
+
+#: dqscreen/results/intZeroVar.title
+msgid "Items without variability"
+msgstr "Ítems sin variabilidad"
+
+#: R/texts.R dqscreen/options/showKeySummary.title
+#: dqscreen/results/keySummary.title
+msgid "Key findings"
+msgstr "Hallazgos clave"
+
+#: dqscreen/options/plotLegend.title
+msgid "Legend"
+msgstr "Leyenda"
+
+#: dqscreen/options/plotLineWidth.title
+msgid "Line width"
+msgstr "Grosor de línea"
+
+#: dqscreen/options/doLongstring.title
+msgid "Longstring"
+msgstr "Longstring"
+
+#: dqscreen/options/lsCut.title
+msgid "Longstring cut-off"
+msgstr "Corte de longstring"
+
+#: dqscreen/options/scoreMin.title
+msgid "Lowest valid score"
+msgstr "Puntaje válido más bajo"
+
+#: dqscreen/options/pfStats/lzp.title
+msgid "lzp"
+msgstr "lzp"
+
+#: dqscreen/options/doMahal.title
+msgid "Mahalanobis distance"
+msgstr "Distancia de Mahalanobis"
+
+#: dqscreen/results/plotMahalQQImg.title
+msgid "Mahalanobis distance (Q-Q plot)"
+msgstr "Distancia de Mahalanobis (gráfico Q-Q)"
+
+#: dqscreen/options/plotMahalQQ.title
+msgid "Mahalanobis Q-Q plot"
+msgstr "Gráfico Q-Q de Mahalanobis"
+
+#: dqscreen/options/lsCut/manual.title
+msgid "Manual"
+msgstr "Manual"
+
+#: dqscreen/results/cqDescr.columns.title
+msgid "Max"
+msgstr "Máx."
+
+#: dqscreen/results/cqDescr.columns.title
+#: dqscreen/results/pfDescr.columns.title
+msgid "Mean"
+msgstr "Media"
+
+#: dqscreen/results/cqDescr.columns.title
+msgid "Median"
+msgstr "Mediana"
+
+#: dqscreen/options/prioMed.title
+msgid "Medium priority from (families)"
+msgstr "Prioridad media desde (familias)"
+
+#: dqscreen/options/showMethodText.title dqscreen/results/methodText.title
+msgid "Method paragraph"
+msgstr "Párrafo de método"
+
+#: R/texts.R dqscreen/results/warnings.title
+msgid "Methodological warnings"
+msgstr "Avisos metodológicos"
+
+#: dqscreen/results/cqDescr.columns.title
+msgid "Min"
+msgstr "Mín."
+
+#: dqscreen/results/intItems.columns.title
+#: dqscreen/results/cases.columns.title
+msgid "Missing (%)"
+msgstr "Perdidos (%)"
+
+#: dqscreen/results/intPersons.columns.title
+msgid "Missing items"
+msgstr "Ítems perdidos"
+
+#: dqscreen/results/intPersons.title
+msgid "Missing items per respondent"
+msgstr "Ítems perdidos por persona"
+
+#: dqscreen/results/intItems.columns.title
+msgid "Modal category (%)"
+msgstr "Categoría modal (%)"
+
+#: dqscreen/results/combos.title
+msgid "Most frequent combinations of rules"
+msgstr "Combinaciones de reglas más frecuentes"
+
+#: dqscreen/results/intPersons.columns.title
+#: dqscreen/results/ruleRates.columns.title
+#: dqscreen/results/combos.columns.title
+msgid "N"
+msgstr "N"
+
+#: dqscreen/results/pfDescr.columns.title
+msgid "N evaluable"
+msgstr "N evaluable"
+
+#: R/texts.R dqscreen/options/negItems.title
+msgid "Negatively worded items"
+msgstr "Ítems redactados en negativo"
+
+#: dqscreen/ui[0][1].label
+msgid "Negatively Worded Items"
+msgstr "Ítems redactados en negativo"
+
+#: R/texts.R
+msgid "Negatively worded items: %s."
+msgstr "Ítems redactados en negativo: %s."
+
+#: R/texts.R
+msgid "No data are available."
+msgstr "No hay datos disponibles."
+
+#: R/texts.R
+msgid "No findings to report."
+msgstr "No hay hallazgos que informar."
+
+#: R/texts.R
+msgid ""
+"No item is declared as negatively worded. If any scale has reversed items, "
+"declare them: otherwise consistency, synonym, antonym and person-fit indices"
+" treat attentive respondents as inconsistent."
+msgstr ""
+"No hay ítems declarados como redactados en negativo. Si alguna escala tiene "
+"ítems inversos, declárelos: de lo contrario, los índices de consistencia, "
+"sinónimos, antónimos y ajuste persona tratan como inconsistentes a personas "
+"atentas."
+
+#: R/texts.R
+msgid "No points of uncertainty were detected."
+msgstr "No se detectaron puntos de incertidumbre."
+
+#: R/texts.R
+msgid "No warnings."
+msgstr "No hay advertencias."
+
+#: dqscreen/results/intItems.columns.title
+msgid "Non-integer"
+msgstr "No enteros"
+
+#: R/texts.R
+msgid "none"
+msgstr "ninguno"
+
+#: dqscreen/options/pfStats/Gp.title
+msgid "Normed Guttman errors (Gp)"
+msgstr "Errores de Guttman normalizados (Gp)"
+
+#: R/texts.R
+msgid "Not computable"
+msgstr "No computable"
+
+#: dqscreen/options/negCoding/raw.title
+msgid "Not reversed"
+msgstr "Sin invertir"
+
+#: dqscreen/results/intZeroVar.columns.title
+msgid "Only value"
+msgstr "Único valor"
+
+#: dqscreen/results/intItems.columns.title
+msgid "Out of range"
+msgstr "Fuera de rango"
+
+#: dqscreen/options/plotOverlap.title dqscreen/results/overlap.title
+#: dqscreen/results/plotOverlapImg.title
+msgid "Overlap between rules"
+msgstr "Solape entre reglas"
+
+#: dqscreen/results/cqDescr.columns.title
+msgid "P5"
+msgstr "P5"
+
+#: dqscreen/results/cqDescr.columns.title
+msgid "P95"
+msgstr "P95"
+
+#: dqscreen/options/synCrit.title
+msgid "Pairs with r at or above"
+msgstr "Pares con r igual o mayor que"
+
+#: dqscreen/options/antCrit.title
+msgid "Pairs with r at or below"
+msgstr "Pares con r igual o menor que"
+
+#: dqscreen/options/plotNcol.title
+msgid "Panels per row (0 = automatic)"
+msgstr "Paneles por fila (0 = automático)"
+
+#: dqscreen/options/pfIRTModel/Rasch.title
+msgid "Partial credit model"
+msgstr "Modelo de crédito parcial"
+
+#: dqscreen/options/doPersonFit.title dqscreen/results/pfDescr.title
+msgid "Person fit"
+msgstr "Ajuste persona"
+
+#: dqscreen/ui[5].label
+msgid "Person Fit"
+msgstr "Ajuste persona"
+
+#: dqscreen/ui[8].label
+msgid "Plot Settings"
+msgstr "Ajustes de gráficos"
+
+#: dqscreen/ui[7].label
+msgid "Plots"
+msgstr "Gráficos"
+
+#: dqscreen/options/plotPointSize.title
+msgid "Point size"
+msgstr "Tamaño de punto"
+
+#: R/texts.R
+msgid "Points of uncertainty"
+msgstr "Puntos de incertidumbre"
+
+#: dqscreen/options/doAnt.title
+msgid "Psychometric antonyms"
+msgstr "Antónimos psicométricos"
+
+#: dqscreen/results/cqSynPairs.title
+msgid "Psychometric synonym and antonym pairs"
+msgstr "Pares de sinónimos y antónimos psicométricos"
+
+#: dqscreen/options/doSyn.title
+msgid "Psychometric synonyms"
+msgstr "Sinónimos psicométricos"
+
+#: dqscreen/results/cqSynPairs.columns.title
+msgid "r"
+msgstr "r"
+
+#: dqscreen/results/intItems.columns.title
+msgid "Rare categories"
+msgstr "Categorías escasas"
+
+#: dqscreen/options/rareCatPct.title
+msgid "Rare category below (%)"
+msgstr "Categoría escasa por debajo de (%)"
+
+#: dqscreen/options/pfReps.title
+msgid "Replications"
+msgstr "Réplicas"
+
+#: dqscreen/ui[1].label
+msgid "Report Content"
+msgstr "Contenido del informe"
+
+#: R/shared-helpers.R dqscreen/results/reproducibility.title
+msgid "Reproducibility"
+msgstr "Reproducibilidad"
+
+#: dqscreen/options/showRepro.title
+msgid "Reproducibility record"
+msgstr "Registro de reproducibilidad"
+
+#: R/texts.R dqscreen/options/idVar.title
+msgid "Respondent ID"
+msgstr "ID de la persona"
+
+#: dqscreen/ui[0][2].label
+msgid "Respondent ID (Optional)"
+msgstr "ID de la persona (opcional)"
+
+#: R/texts.R
+msgid "Respondents (rows)"
+msgstr "Personas (filas)"
+
+#: dqscreen/results/plotSignalsImg.title
+msgid "Respondents by number of signal families"
+msgstr "Personas por número de familias de señales"
+
+#: dqscreen/options/plotSignals.title
+msgid "Respondents by number of signals"
+msgstr "Personas por número de señales"
+
+#: dqscreen/results/ruleRates.title
+msgid "Respondents flagged by each rule"
+msgstr "Personas marcadas por cada regla"
+
+#: dqscreen/results/cases.title
+msgid "Respondents to review"
+msgstr "Personas por revisar"
+
+#: dqscreen/ui[4].label
+msgid "Response Quality"
+msgstr "Calidad de respuesta"
+
+#: dqscreen/results/cqDescr.title
+msgid "Response-quality indices"
+msgstr "Índices de calidad de respuesta"
+
+#: dqscreen/results/cases.columns.title
+msgid "Review priority"
+msgstr "Prioridad de revisión"
+
+#: dqscreen/options/plotLegend/right.title
+msgid "Right"
+msgstr "Derecha"
+
+#: dqscreen/results/cases.columns.title
+msgid "Row"
+msgstr "Fila"
+
+#: dqscreen/results/intDuplicates.columns.title
+msgid "Rows"
+msgstr "Filas"
+
+#: dqscreen/results/ruleRates.columns.title
+#: dqscreen/results/overlap.columns.title
+msgid "Rule"
+msgstr "Regla"
+
+#: dqscreen/results/combos.columns.title
+msgid "Rules"
+msgstr "Reglas"
+
+#: dqscreen/results/cases.columns.title
+msgid "Rules triggered"
+msgstr "Reglas activadas"
+
+#: dqscreen/options/lsCutVal.title
+msgid "Run length"
+msgstr "Longitud de la racha"
+
+#: dqscreen/results/intItems.columns.title
+#: dqscreen/results/intZeroVar.columns.title
+#: dqscreen/results/cqDescr.columns.title
+#: dqscreen/results/cqSynPairs.columns.title
+#: dqscreen/results/pfDescr.columns.title
+msgid "Scale"
+msgstr "Escala"
+
+#: jamovi/js/dqscreen.events.js:23
+msgid "Scale {0}"
+msgstr "Escala {0}"
+
+#: dqscreen/options/scales.default[0].label
+msgid "Scale 1"
+msgstr "Escala 1"
+
+#: R/texts.R dqscreen/options/scales.title dqscreen/ui[0][0].label
+msgid "Scales"
+msgstr "Escalas"
+
+#: R/texts.R
+msgid ""
+"Scales with fewer than 4 items are left out of even-odd consistency: %s."
+msgstr ""
+"Las escalas con menos de 4 ítems quedan fuera de la consistencia par-impar: "
+"%s."
+
+#: R/texts.R
+msgid ""
+"Scales with fewer than 6 items are left out of person fit, because its "
+"statistics are unstable with so few items: %s."
+msgstr ""
+"Las escalas con menos de 6 ítems quedan fuera del ajuste persona, porque sus"
+" estadísticos son inestables con tan pocos ítems: %s."
+
+#: package/analyses/dqscreen.menuSubgroup dqscreen/options.menuSubgroup
+msgid "Screening"
+msgstr "Cribado"
+
+#: package/analyses/dqscreen.description dqscreen/options.description.main
+msgid ""
+"Screens questionnaire data within each declared scale: integrity of the data"
+" file, careless-responding indices, polytomous person fit and the "
+"convergence of these signals into a review priority per respondent, with "
+"saved columns and plain-language interpretation. No case is ever deleted, "
+"imputed or recoded."
+msgstr ""
+"Revisa los datos de un cuestionario dentro de cada escala declarada: "
+"integridad del archivo de datos, índices de respuesta descuidada, ajuste "
+"persona politómico y la convergencia de estas señales en una prioridad de "
+"revisión por persona, con columnas guardadas e interpretación en lenguaje "
+"claro. Ningún caso se borra, imputa ni recodifica."
+
+#: dqscreen/results/intItems.columns.title
+#: dqscreen/results/cqDescr.columns.title
+#: dqscreen/results/pfDescr.columns.title
+msgid "SD"
+msgstr "DE"
+
+#: dqscreen/options/seed.title
+msgid "Seed"
+msgstr "Semilla"
+
+#: dqscreen/options/rcodeSelfContained.title
+msgid "Self-contained R code"
+msgstr "Código R autocontenido"
+
+#: dqscreen/results/cases.columns.title
+msgid "Signal families"
+msgstr "Familias de señales"
+
+#: dqscreen/options/pfCutMethod/bootstrap.title
+msgid "Simulated (bootstrap)"
+msgstr "Simulado (bootstrap)"
+
+#: dqscreen/results/pfDescr.columns.title
+msgid "Statistic"
+msgstr "Estadístico"
+
+#: dqscreen/options/pfStats.title dqscreen/ui[5]/doPersonFit[0].label
+msgid "Statistics"
+msgstr "Estadísticos"
+
+#: dqscreen/results/intItems.columns.title
+msgid "Suspicious codes"
+msgstr "Códigos sospechosos"
+
+#: dqscreen/options/pfAlpha.title
+msgid "Tail level (α)"
+msgstr "Nivel de la cola (α)"
+
+#: R/texts.R
+msgid ""
+"The codes for missing values could not be read: %s. Write numbers separated "
+"by commas, for example -99, -9, 99."
+msgstr ""
+"No se pudieron leer los códigos de valores perdidos: %s. Escriba números "
+"separados por comas, por ejemplo -99, -9, 99."
+
+#: R/texts.R
+msgid ""
+"The correct answer of the attention check %s could not be read: '%s'. Write "
+"one or more numbers separated by commas, for example 5 or 4, 5."
+msgstr ""
+"No se pudo leer la respuesta correcta del ítem de atención %s: '%s'. Escriba"
+" uno o más números separados por comas, por ejemplo 5 o 4, 5."
+
+#: R/texts.R
+msgid ""
+"The following items are declared in more than one scale: %s. Every index is "
+"computed within one construct, so each item must belong to exactly one "
+"scale. Remove the repeated items from all but one scale."
+msgstr ""
+"Los siguientes ítems están declarados en más de una escala: %s. Cada índice "
+"se calcula dentro de un constructo, así que cada ítem debe pertenecer a una "
+"sola escala. Quite los ítems repetidos de todas las escalas menos una."
+
+#: R/texts.R
+msgid ""
+"The following negatively worded items do not belong to any declared scale: "
+"%s. Reversal only makes sense within a scale. Add them to their scale, or "
+"remove them from Negatively worded items."
+msgstr ""
+"Los siguientes ítems redactados en negativo no pertenecen a ninguna escala "
+"declarada: %s. La inversión solo tiene sentido dentro de una escala. "
+"Agréguelos a su escala o quítelos de Ítems redactados en negativo."
+
+#: R/texts.R
+msgid ""
+"The lowest valid score (%s) must be below the highest valid score (%s). "
+"Correct the score range in Data."
+msgstr ""
+"El puntaje válido más bajo (%s) debe ser menor que el más alto (%s). Corrija"
+" el rango de puntajes en Datos."
+
+#: R/texts.R
+msgid ""
+"The scales were declared correctly: every item belongs to exactly one scale,"
+" and every negatively worded item belongs to a scale. The screening blocks "
+"will be computed within each of these scales."
+msgstr ""
+"Las escalas se declararon correctamente: cada ítem pertenece a una sola "
+"escala y cada ítem redactado en negativo pertenece a una escala. Los bloques"
+" de cribado se calcularán dentro de cada una de estas escalas."
+
+#: R/texts.R
+msgid ""
+"These codes are counted as suspicious and treated as missing in every index."
+" They are never changed in your data. Leave the field empty if your data use"
+" only empty cells for missing values."
+msgstr ""
+"Estos códigos se cuentan como sospechosos y se tratan como perdidos en todos"
+" los índices. Nunca se modifican en sus datos. Deje el campo vacío si sus "
+"datos usan solo celdas vacías para los valores perdidos."
+
+#: R/texts.R
+msgid ""
+"These items are declared as already reversed in the data, so they are used "
+"as they are. If they are not, set the coding to Not reversed: unreversed "
+"items make consistent respondents look inconsistent."
+msgstr ""
+"Estos ítems están declarados como ya invertidos en los datos, así que se "
+"usan tal como están. Si no lo están, cambie la codificación a Sin invertir: "
+"los ítems sin invertir hacen que personas consistentes parezcan "
+"inconsistentes."
+
+#: R/texts.R
+msgid ""
+"These items are reversed before computing consistency and person-fit "
+"indices, so that a high score means the same thing on every item of the "
+"scale. Longstring uses the raw responses, as the respondent saw them, "
+"because a run of identical answers is a property of the answer sheet, not of"
+" the construct."
+msgstr ""
+"Estos ítems se invierten antes de calcular los índices de consistencia y de "
+"ajuste persona, para que un puntaje alto signifique lo mismo en todos los "
+"ítems de la escala. Longstring usa las respuestas en bruto, tal como las vio"
+" la persona, porque una racha de respuestas idénticas es una propiedad de la"
+" hoja de respuestas, no del constructo."
+
+#: R/texts.R
+msgid "These scales have no items and are ignored: %s."
+msgstr "Estas escalas no tienen ítems y se ignoran: %s."
+
+#: R/texts.R
+msgid ""
+"This is a development version of DataQualityLab: the integrity, response-"
+"quality, person-fit and convergence blocks are added one at a time, so only "
+"the declaration of scales is checked for now."
+msgstr ""
+"Esta es una versión en desarrollo de DataQualityLab: los bloques de "
+"integridad, calidad de respuesta, ajuste persona y convergencia se agregan "
+"uno a uno, así que por ahora solo se comprueba la declaración de escalas."
+
+#: dqscreen/results/cqDescr.columns.title
+msgid "Threshold"
+msgstr "Umbral"
+
+#: dqscreen/options/plotLegend/top.title
+msgid "Top"
+msgstr "Arriba"
+
+#: dqscreen/results/intDuplicates.columns.title
+#: dqscreen/results/cqSynPairs.columns.title
+msgid "Type"
+msgstr "Tipo"
+
+#: dqscreen/options/pfStats/U3p.title
+msgid "U3p"
+msgstr "U3p"
+
+#: R/texts.R
+msgid "Valid score range"
+msgstr "Rango válido de puntajes"
+
+#: R/texts.R
+msgid "Valid score range: %s to %s."
+msgstr "Rango válido de puntajes: %s a %s."
+
+#: dqscreen/results/summary.columns.title
+msgid "Value"
+msgstr "Valor"
+
+#: dqscreen/options/plotValueLabels.title
+msgid "Value labels"
+msgstr "Etiquetas de valor"
+
+#: dqscreen/options/plotAxisAngle/a90.title
+msgid "Vertical"
+msgstr "Vertical"
+
+#: R/texts.R
+msgid "Warnings"
+msgstr "Advertencias"
+
+#: dqscreen/options/plotWidth.title
+msgid "Width (0 = automatic)"
+msgstr "Ancho (0 = automático)"
+
+#: dqscreen/options/plotAxisAngle.title
+msgid "X-axis label angle"
+msgstr "Ángulo de las etiquetas del eje X"

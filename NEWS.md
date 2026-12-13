@@ -6,12 +6,43 @@ step.
 
 ## Changes visible to users
 
+* New analysis *DataQuality Lab › Screening › Data Quality Screening*
+  (`dqscreen`), installable as a .jmo. This first step lays out the whole
+  interface of version 1: scales declared as named groups of items,
+  negatively worded items and their coding, respondent ID, attention checks
+  with their correct answers, completion time, the common score range, the
+  codes for missing values, and the boxes Report Content, Data, Integrity,
+  Response Quality, Person Fit (off by default, because its simulated
+  cut-offs are the slow part), Decision, Plots and Plot Settings. For now the
+  analysis checks the declaration of scales (an item in two scales, a
+  reversed item outside every scale, an empty score range and unreadable
+  codes are rejected with a message that says how to fix them), warns about
+  scales too short for even-odd consistency or person fit, and shows the
+  analysis summary, the choices explained, the key findings and the
+  reproducibility record. The tables of the screening blocks stay hidden
+  until their phase is built.
+* Spanish translation of the interface and of the report text written so
+  far, following jamovi's language.
 * Logo (magnifying glass) in light and dark versions,
   and the ribbon icon of the *DataQuality Lab* menu in
   `jamovi/icons/dataqualitylab.svg`, in the visual system of the Lab suite.
 
 ## Internal changes
 
+* Skeleton of the module, prepared with the jamovi compiler: DESCRIPTION
+  (Imports: jmvcore, R6, rlang, careless, mirt, ggplot2; Suggests: PerFit,
+  testthat, withr), `jamovi/0000.yaml`, `dqscreen.a/u/r.yaml`, the
+  generated `R/dqscreen.h.R` and `R/00jmv.R`, `jamovi/00refs.yaml` with
+  every source of the specification, and the i18n catalog
+  (`jamovi/i18n/catalog.pot`, `es.po`, `inst/i18n/es.json`).
+* `R/shared-helpers.R` with the `.dq_` plumbing ported from MokkenLab 1.0.5
+  (translation, HTML, rows, capture, cache, plot settings, reproducibility
+  record), `R/texts.R` and `R/scale-helpers.R` (declaration of scales and
+  codes, without jmvcore).
+* Continuous integration: `jamovi-check.yml` (jmvtools::check() and the
+  edge-case test suite) and `build-jmo.yml` (the .jmo for Windows, by hand
+  from the Actions tab), with `.github/scripts/run-tests.R`; first tests of
+  the scale helpers and smoke tests of the analysis.
 * Governance documents adopted from MokkenLab 1.0.5, keeping every rule that
   came out of jamovi's official review of AssumptionsLab:
   ARCHITECTURE.md, DEVELOPER_GUIDE.md, CODE_STYLE.md and CONTRIBUTING.md.
