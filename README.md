@@ -242,6 +242,13 @@ jmvtools::install()   # from the repository root, with jamovi installed
 
 The **DataQuality Lab** menu then appears in jamovi's Analyses ribbon.
 
+### Development build (Windows)
+
+Every pull request that touches `build-jmo.yml`, and any run started by hand
+from the **Actions** tab (*Build the jamovi module (.jmo)* › *Run workflow*),
+attaches `DataQualityLab_<version>.jmo` to the run. Install it in jamovi
+from **⋮** › **Modules** › **Install from file**.
+
 ---
 
 ## Example Datasets
@@ -290,18 +297,21 @@ reference list is in [docs/Bibliography.md](docs/Bibliography.md).
 
 ## Roadmap
 
+The phases follow the [development plan](https://claude.ai/artifact/8Kt5FgbgBPEK7fV6Q8rb4S),
+one pull request per phase.
+
 | Phase | Content | Status |
 |---|---|---|
-| 0 | Technical specification of version 1 | ✅ Done |
-| 1 | Logo, ribbon icon (`jamovi/icons/dataqualitylab.svg`) and governance documents adopted from MokkenLab | ✅ Done |
-| 2 | Skeleton with jmvtools, CI workflows, i18n catalog, empty .a/.r/.u.yaml | 🔜 Next |
-| 3 | Integrity block with tests | 🔜 Planned |
-| 4 | Careless-responding block (careless wrappers) | 🔜 Planned |
-| 5 | Person fit: Gp normalized, U3p, lzp and simulated cut-offs, validated against PerFit | 🔜 Planned |
-| 6 | Convergence and saved columns | 🔜 Planned |
-| 7 | Plots | 🔜 Planned |
-| 8 | R code, guides in English and Spanish, method paragraph | 🔜 Planned |
-| 9 | First release, archived in Zenodo, and submission to the jamovi Library | 🔜 Planned |
+| — | Technical specification, logo, ribbon icon and governance documents adopted from MokkenLab | ✅ Done |
+| 0 | Open decisions of the specification (common score range, own Gp and U3p with mirt for lzp, person fit off by default, convergence by family, `keepOV` contract, one analysis) | ✅ Decided |
+| 1 | Skeleton: installable module with the whole interface, Category A checks of the declaration of scales, Spanish catalog, CI | 🚧 In review ([PR 5](https://github.com/ArchieJamDev/DataQualityLab/pull/5)) |
+| 2 | Integrity block with tests | 🔜 Next |
+| 3 | Response-quality block (careless wrappers) | 🔜 Planned |
+| 4 | Person fit: Gp normalized, U3p, lzp and simulated cut-offs, validated against PerFit | 🔜 Planned |
+| 5 | Convergence and saved columns | 🔜 Planned |
+| 6 | Plots | 🔜 Planned |
+| 7 | Teaching and reproducibility: guides in English and Spanish, method paragraph, R code, `validation/` | 🔜 Planned |
+| 8 | Release 1.0.0: example data, screenshots, .jmo for three systems, Zenodo, jamovi Library | 🔜 Planned |
 
 Later versions: missing-data mechanisms, response time as a full family,
 dichotomous person fit (lz, lz*, Ht, U3, ZU3, G normalized), full
