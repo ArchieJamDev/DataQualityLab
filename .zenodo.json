@@ -1,0 +1,15 @@
+{
+  "title": "DataQualityLab: A jamovi Module for Screening Questionnaire Data Quality",
+  "creators": [
+    {
+      "name": "Chacón Chacón, Arquímedes De León",
+      "orcid": "0000-0002-7014-7513",
+      "affiliation": "Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela"
+    }
+  ],
+  "description": "An open-source jamovi module that screens questionnaire data before analysis (data integrity, careless-responding indices from the careless R package, polytomous person fit with Gp normalized, U3p and lzp from mirt, and the convergence of these signals by family into a review priority for each respondent), flagging and saving cases without ever deleting, imputing or recoding them, and pairing every result with evidence-based methodological guidance, interpretation and reproducible R code in English and Spanish.",
+  "keywords": ["jamovi", "Data Quality", "Careless Responding", "Insufficient Effort Responding", "Person Fit", "Psychometrics", "Open Science"],
+  "license": "gpl-3.0",
+  "upload_type": "software",
+  "version": "0.1.0"
+}

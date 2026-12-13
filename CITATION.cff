@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: "DataQualityLab: A jamovi Module for Screening Questionnaire Data Quality"
+message: >
+  If you use DataQualityLab in your research, please cite the software using
+  the metadata below, and cite careless, mirt and the methods it implements
+  as listed in docs/Bibliography.md.
+type: software
+authors:
+  - family-names: "Chacón Chacón"
+    given-names: "Arquímedes De León"
+    affiliation: "Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela"
+    orcid: "https://orcid.org/0000-0002-7014-7513"
+repository-code: "https://github.com/ArchieJamDev/DataQualityLab"
+license: "GPL-3.0-or-later"
+version: "0.1.0"
+abstract: >
+  DataQualityLab is an open-source jamovi module that screens questionnaire
+  data before analysis: data integrity, careless responding, polytomous
+  person fit and the convergence of these signals into a review priority for
+  each respondent. It flags, explains and saves; it never deletes, imputes or
+  recodes cases. Every result comes with evidence-based methodological
+  guidance, interpretation and reproducible R code in English and Spanish.
+keywords:
+  - jamovi
+  - Data Quality
+  - Careless Responding
+  - Insufficient Effort Responding
+  - Person Fit
+  - Psychometrics
+  - Open Science
+language: en
