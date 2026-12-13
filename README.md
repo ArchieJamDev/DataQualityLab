@@ -312,7 +312,8 @@ combination profiles and report export.
 ## Citation
 
 If you use DataQualityLab in your research, please cite the module and the
-packages it relies on. Every release will be archived in Zenodo with a DOI.
+packages it relies on. The Zenodo DOI is pending: it will be assigned with
+the first release, and every release after it will be archived in Zenodo.
 
 > Chacón Chacón, A. D. L. (2026). *DataQualityLab: A jamovi module for
 > screening questionnaire data quality* [Computer software].

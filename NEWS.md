@@ -1,4 +1,4 @@
-# DataQualityLab 0.1.0 (development)
+# DataQualityLab 0.1.0 (development, DOI pending until the first release)
 
 First steps of the module. Nothing is released yet; the analysis itself is
 built in the order listed in DEVELOPER_GUIDE.md §18, one pull request per
