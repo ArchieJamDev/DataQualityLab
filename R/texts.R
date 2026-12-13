@@ -100,8 +100,7 @@
         range_body = .("Every item is checked against this range: a score outside it is counted as out of range, and the reversal of negatively worded items uses it (lowest + highest - score). In version 1 every item shares one range; if your scales use different response formats, screen them in separate runs."),
         h_neg = .("Negatively worded items: %s."),
         neg_raw = .("These items are reversed before computing consistency and person-fit indices, so that a high score means the same thing on every item of the scale. Longstring uses the raw responses, as the respondent saw them, because a run of identical answers is a property of the answer sheet, not of the construct."),
-        neg_recoded = .("These items are declared as already reversed in the data, so they are used as they are. If they are not, set the coding to Not reversed: unreversed items make consistent respondents look inconsistent."),
-        neg_none = .("No item is declared as negatively worded. If any scale has reversed items, declare them: otherwise consistency, synonym, antonym and person-fit indices treat attentive respondents as inconsistent."),
+        neg_none = .("No item is declared as negatively worded, so every item is treated as positively worded (a higher score means more of the construct). If any scale has negatively worded items, list them: otherwise consistency, synonym, antonym and person-fit indices treat attentive respondents as inconsistent."),
         h_codes = .("Codes for missing values: %s."),
         codes_body = .("These codes are counted as suspicious and treated as missing in every index. They are never changed in your data. Leave the field empty if your data use only empty cells for missing values.")
     ),
@@ -126,7 +125,7 @@
         sum_items = .("Items"),
         sum_scale_items = .("Items in %s"),
         sum_range = .("Valid score range"),
-        sum_neg = .("Negatively worded items"),
+        sum_neg = .("Negatively worded items (reversed)"),
         sum_codes = .("Codes for missing values"),
         sum_id = .("Respondent ID"),
         sum_attention = .("Attention checks"),

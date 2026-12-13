@@ -104,3 +104,11 @@ test_that("dqscreen accepts item names with special characters", {
     expect_true(a$results$summary$isFilled())
     expect_silent(parse(text = a$results$reproducibilityCode$content))
 })
+
+test_that("dqscreen treats every item as positively worded when none is listed", {
+    data <- edgeQuestionnaire()
+    a <- runAnalysis("dqscreen", data, scales = edgeScales(data))
+    df <- a$results$summary$asDF
+    expect_identical(df$value[df$element == "Negatively worded items (reversed)"], "none")
+    expect_match(htmlText(a$results$choicesGuide), "treated as positively worded")
+})

@@ -63,10 +63,6 @@ msgstr "Agregar escala"
 msgid "All respondents"
 msgstr "Todas las personas"
 
-#: dqscreen/options/negCoding/recoded.title
-msgid "Already reversed"
-msgstr "Ya invertidos"
-
 #: dqscreen/options/doIRVHigh.title
 msgid "Also flag high IRV"
 msgstr "Marcar también IRV alto"
@@ -398,10 +394,6 @@ msgstr "Cómo leer la calidad de respuesta"
 msgid "ID"
 msgstr "ID"
 
-#: dqscreen/options/negCoding.title
-msgid "In the data, these items are"
-msgstr "En los datos, estos ítems están"
-
 #: dqscreen/results/cqDescr.columns.title
 msgid "Index"
 msgstr "Índice"
@@ -556,13 +548,17 @@ msgstr "N"
 msgid "N evaluable"
 msgstr "N evaluable"
 
-#: R/texts.R dqscreen/options/negItems.title
+#: dqscreen/options/negItems.title
 msgid "Negatively worded items"
 msgstr "Ítems redactados en negativo"
 
+#: R/texts.R
+msgid "Negatively worded items (reversed)"
+msgstr "Ítems redactados en negativo (invertidos)"
+
 #: dqscreen/ui[0][1].label
-msgid "Negatively Worded Items"
-msgstr "Ítems redactados en negativo"
+msgid "Negatively Worded Items (Reversed)"
+msgstr "Ítems redactados en negativo (invertidos)"
 
 #: R/texts.R
 msgid "Negatively worded items: %s."
@@ -578,14 +574,16 @@ msgstr "No hay hallazgos que informar."
 
 #: R/texts.R
 msgid ""
-"No item is declared as negatively worded. If any scale has reversed items, "
-"declare them: otherwise consistency, synonym, antonym and person-fit indices"
-" treat attentive respondents as inconsistent."
+"No item is declared as negatively worded, so every item is treated as "
+"positively worded (a higher score means more of the construct). If any scale"
+" has negatively worded items, list them: otherwise consistency, synonym, "
+"antonym and person-fit indices treat attentive respondents as inconsistent."
 msgstr ""
-"No hay ítems declarados como redactados en negativo. Si alguna escala tiene "
-"ítems inversos, declárelos: de lo contrario, los índices de consistencia, "
-"sinónimos, antónimos y ajuste persona tratan como inconsistentes a personas "
-"atentas."
+"No hay ítems declarados como redactados en negativo, así que todos los ítems"
+" se tratan como positivos (un puntaje más alto significa más del "
+"constructo). Si alguna escala tiene ítems redactados en negativo, "
+"indíquelos: de lo contrario, los índices de consistencia, sinónimos, "
+"antónimos y ajuste persona tratan como inconsistentes a personas atentas."
 
 #: R/texts.R
 msgid "No points of uncertainty were detected."
@@ -610,10 +608,6 @@ msgstr "Errores de Guttman normalizados (Gp)"
 #: R/texts.R
 msgid "Not computable"
 msgstr "No computable"
-
-#: dqscreen/options/negCoding/raw.title
-msgid "Not reversed"
-msgstr "Sin invertir"
 
 #: dqscreen/results/intZeroVar.columns.title
 msgid "Only value"
@@ -939,17 +933,6 @@ msgstr ""
 "Estos códigos se cuentan como sospechosos y se tratan como perdidos en todos"
 " los índices. Nunca se modifican en sus datos. Deje el campo vacío si sus "
 "datos usan solo celdas vacías para los valores perdidos."
-
-#: R/texts.R
-msgid ""
-"These items are declared as already reversed in the data, so they are used "
-"as they are. If they are not, set the coding to Not reversed: unreversed "
-"items make consistent respondents look inconsistent."
-msgstr ""
-"Estos ítems están declarados como ya invertidos en los datos, así que se "
-"usan tal como están. Si no lo están, cambie la codificación a Sin invertir: "
-"los ítems sin invertir hacen que personas consistentes parezcan "
-"inconsistentes."
 
 #: R/texts.R
 msgid ""

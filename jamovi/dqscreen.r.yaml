@@ -42,7 +42,6 @@ items:
     clearWith:
       - scales
       - negItems
-      - negCoding
       - idVar
       - scoreMin
       - scoreMax
@@ -80,7 +79,6 @@ items:
     clearWith:
       - scales
       - negItems
-      - negCoding
       - idVar
       - scoreMin
       - scoreMax
@@ -143,7 +141,6 @@ items:
     clearWith:
       - scales
       - negItems
-      - negCoding
       - idVar
       - scoreMin
       - scoreMax
@@ -196,7 +193,6 @@ items:
     clearWith:
       - scales
       - negItems
-      - negCoding
       - idVar
       - scoreMin
       - scoreMax
@@ -222,7 +218,6 @@ items:
     clearWith:
       - scales
       - negItems
-      - negCoding
       - idVar
       - scoreMin
       - scoreMax
@@ -248,7 +243,6 @@ items:
     clearWith:
       - scales
       - negItems
-      - negCoding
       - idVar
       - scoreMin
       - scoreMax
@@ -292,7 +286,6 @@ items:
     clearWith:
       - scales
       - negItems
-      - negCoding
       - idVar
       - scoreMin
       - scoreMax
@@ -361,7 +354,6 @@ items:
     clearWith:
       - scales
       - negItems
-      - negCoding
       - idVar
       - scoreMin
       - scoreMax
@@ -425,7 +417,6 @@ items:
     clearWith:
       - scales
       - negItems
-      - negCoding
       - idVar
       - scoreMin
       - scoreMax
@@ -483,7 +474,6 @@ items:
     clearWith:
       - scales
       - negItems
-      - negCoding
       - idVar
       - scoreMin
       - scoreMax
@@ -548,7 +538,6 @@ items:
     clearWith:
       - scales
       - negItems
-      - negCoding
       - idVar
       - scoreMin
       - scoreMax
@@ -606,7 +595,6 @@ items:
     clearWith:
       - scales
       - negItems
-      - negCoding
       - idVar
       - scoreMin
       - scoreMax
@@ -655,7 +643,6 @@ items:
     clearWith:
       - scales
       - negItems
-      - negCoding
       - idVar
       - scoreMin
       - scoreMax
@@ -721,7 +708,6 @@ items:
       clearWith:
         - scales
         - negItems
-        - negCoding
         - idVar
         - scoreMin
         - scoreMax
@@ -748,7 +734,6 @@ items:
         - timeCut
         - scales
         - negItems
-        - negCoding
         - idVar
         - scoreMin
         - scoreMax
@@ -779,7 +764,6 @@ items:
     clearWith:
       - scales
       - negItems
-      - negCoding
       - idVar
       - scoreMin
       - scoreMax
@@ -835,7 +819,6 @@ items:
     clearWith:
       - scales
       - negItems
-      - negCoding
       - idVar
       - scoreMin
       - scoreMax
@@ -879,7 +862,6 @@ items:
     clearWith:
       - scales
       - negItems
-      - negCoding
       - idVar
       - scoreMin
       - scoreMax

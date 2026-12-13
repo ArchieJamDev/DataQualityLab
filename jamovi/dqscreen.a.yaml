@@ -72,15 +72,16 @@ options:
           permitted:
             - numeric
 
-  # Negatively worded items, which must belong to a scale, and how they are
-  # coded in the data (as in EGAnetLab). Consistency and person-fit indices
-  # use them reversed (scoreMin + scoreMax - score); longstring uses the raw
+  # Negatively worded items, which must belong to a scale (as in MokkenLab):
+  # the user lists them and the module reverses them (scoreMin + scoreMax -
+  # score) for the consistency and person-fit indices; with none listed,
+  # every item is treated as positively worded. Longstring uses the raw
   # responses, as the respondent saw them.
-  # ES: Ítems redactados en negativo, que deben pertenecer a una escala, y
-  # cómo están codificados en los datos (como en EGAnetLab). Los índices de
-  # consistencia y de ajuste los usan invertidos (scoreMin + scoreMax -
-  # puntaje); longstring usa las respuestas en bruto, tal como las vio la
-  # persona.
+  # ES: Ítems redactados en negativo, que deben pertenecer a una escala (como
+  # en MokkenLab): el usuario los indica y el módulo los invierte (scoreMin +
+  # scoreMax - puntaje) para los índices de consistencia y de ajuste persona;
+  # si no indica ninguno, todos los ítems se tratan como positivos.
+  # Longstring usa las respuestas en bruto, tal como las vio la persona.
   - name: negItems
     title: Negatively worded items
     type: Variables
@@ -90,16 +91,6 @@ options:
     permitted:
       - numeric
     default: []
-
-  - name: negCoding
-    title: In the data, these items are
-    type: List
-    options:
-      - title: Already reversed
-        name: recoded
-      - title: Not reversed
-        name: raw
-    default: raw
 
   # Optional respondent identifier: duplicated IDs and case labels.
   # ES: Identificador opcional de la persona: ID duplicados y etiquetas de

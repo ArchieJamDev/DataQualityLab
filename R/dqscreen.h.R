@@ -9,7 +9,6 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             scales = list(
                 list(label="Scale 1", vars=list())),
             negItems = list(),
-            negCoding = "raw",
             idVar = NULL,
             attnItems = list(),
             timeVar = NULL,
@@ -104,13 +103,6 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 permitted=list(
                     "numeric"),
                 default=list())
-            private$..negCoding <- jmvcore::OptionList$new(
-                "negCoding",
-                negCoding,
-                options=list(
-                    "recoded",
-                    "raw"),
-                default="raw")
             private$..idVar <- jmvcore::OptionVariable$new(
                 "idVar",
                 idVar,
@@ -425,7 +417,6 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 
             self$.addOption(private$..scales)
             self$.addOption(private$..negItems)
-            self$.addOption(private$..negCoding)
             self$.addOption(private$..idVar)
             self$.addOption(private$..attnItems)
             self$.addOption(private$..timeVar)
@@ -485,7 +476,6 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     active = list(
         scales = function() private$..scales$value,
         negItems = function() private$..negItems$value,
-        negCoding = function() private$..negCoding$value,
         idVar = function() private$..idVar$value,
         attnItems = function() private$..attnItems$value,
         timeVar = function() private$..timeVar$value,
@@ -544,7 +534,6 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     private = list(
         ..scales = NA,
         ..negItems = NA,
-        ..negCoding = NA,
         ..idVar = NA,
         ..attnItems = NA,
         ..timeVar = NA,
@@ -649,7 +638,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "scales",
                     "negItems",
-                    "negCoding",
                     "idVar",
                     "scoreMin",
                     "scoreMax",
@@ -683,7 +671,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "scales",
                     "negItems",
-                    "negCoding",
                     "idVar",
                     "scoreMin",
                     "scoreMax",
@@ -744,7 +731,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "scales",
                     "negItems",
-                    "negCoding",
                     "idVar",
                     "scoreMin",
                     "scoreMax",
@@ -809,7 +795,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "scales",
                     "negItems",
-                    "negCoding",
                     "idVar",
                     "scoreMin",
                     "scoreMax",
@@ -838,7 +823,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "scales",
                     "negItems",
-                    "negCoding",
                     "idVar",
                     "scoreMin",
                     "scoreMax",
@@ -867,7 +851,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "scales",
                     "negItems",
-                    "negCoding",
                     "idVar",
                     "scoreMin",
                     "scoreMax",
@@ -910,7 +893,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "scales",
                     "negItems",
-                    "negCoding",
                     "idVar",
                     "scoreMin",
                     "scoreMax",
@@ -990,7 +972,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "scales",
                     "negItems",
-                    "negCoding",
                     "idVar",
                     "scoreMin",
                     "scoreMax",
@@ -1055,7 +1036,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "scales",
                     "negItems",
-                    "negCoding",
                     "idVar",
                     "scoreMin",
                     "scoreMax",
@@ -1113,7 +1093,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "scales",
                     "negItems",
-                    "negCoding",
                     "idVar",
                     "scoreMin",
                     "scoreMax",
@@ -1184,7 +1163,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "scales",
                     "negItems",
-                    "negCoding",
                     "idVar",
                     "scoreMin",
                     "scoreMax",
@@ -1246,7 +1224,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "scales",
                     "negItems",
-                    "negCoding",
                     "idVar",
                     "scoreMin",
                     "scoreMax",
@@ -1296,7 +1273,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "scales",
                     "negItems",
-                    "negCoding",
                     "idVar",
                     "scoreMin",
                     "scoreMax",
@@ -1361,7 +1337,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     clearWith=list(
                         "scales",
                         "negItems",
-                        "negCoding",
                         "idVar",
                         "scoreMin",
                         "scoreMax",
@@ -1388,7 +1363,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         "timeCut",
                         "scales",
                         "negItems",
-                        "negCoding",
                         "idVar",
                         "scoreMin",
                         "scoreMax",
@@ -1419,7 +1393,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "scales",
                     "negItems",
-                    "negCoding",
                     "idVar",
                     "scoreMin",
                     "scoreMax",
@@ -1475,7 +1448,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "scales",
                     "negItems",
-                    "negCoding",
                     "idVar",
                     "scoreMin",
                     "scoreMax",
@@ -1519,7 +1491,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "scales",
                     "negItems",
-                    "negCoding",
                     "idVar",
                     "scoreMin",
                     "scoreMax",
@@ -1616,7 +1587,6 @@ dqscreenBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param data .
 #' @param scales .
 #' @param negItems .
-#' @param negCoding .
 #' @param idVar .
 #' @param attnItems .
 #' @param timeVar .
@@ -1717,7 +1687,6 @@ dqscreen <- function(
     scales = list(
                 list(label="Scale 1", vars=list())),
     negItems = list(),
-    negCoding = "raw",
     idVar = NULL,
     attnItems = list(),
     timeVar = NULL,
@@ -1794,7 +1763,6 @@ dqscreen <- function(
     options <- dqscreenOptions$new(
         scales = scales,
         negItems = negItems,
-        negCoding = negCoding,
         idVar = idVar,
         attnItems = attnItems,
         timeVar = timeVar,

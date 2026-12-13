@@ -41,9 +41,6 @@
             "All respondents": [
                 "Todas las personas"
             ],
-            "Already reversed": [
-                "Ya invertidos"
-            ],
             "Also flag high IRV": [
                 "Marcar también IRV alto"
             ],
@@ -245,9 +242,6 @@
             "ID": [
                 "ID"
             ],
-            "In the data, these items are": [
-                "En los datos, estos ítems están"
-            ],
             "Index": [
                 "Índice"
             ],
@@ -362,8 +356,11 @@
             "Negatively worded items": [
                 "Ítems redactados en negativo"
             ],
-            "Negatively Worded Items": [
-                "Ítems redactados en negativo"
+            "Negatively worded items (reversed)": [
+                "Ítems redactados en negativo (invertidos)"
+            ],
+            "Negatively Worded Items (Reversed)": [
+                "Ítems redactados en negativo (invertidos)"
             ],
             "Negatively worded items: %s.": [
                 "Ítems redactados en negativo: %s."
@@ -374,8 +371,8 @@
             "No findings to report.": [
                 "No hay hallazgos que informar."
             ],
-            "No item is declared as negatively worded. If any scale has reversed items, declare them: otherwise consistency, synonym, antonym and person-fit indices treat attentive respondents as inconsistent.": [
-                "No hay ítems declarados como redactados en negativo. Si alguna escala tiene ítems inversos, declárelos: de lo contrario, los índices de consistencia, sinónimos, antónimos y ajuste persona tratan como inconsistentes a personas atentas."
+            "No item is declared as negatively worded, so every item is treated as positively worded (a higher score means more of the construct). If any scale has negatively worded items, list them: otherwise consistency, synonym, antonym and person-fit indices treat attentive respondents as inconsistent.": [
+                "No hay ítems declarados como redactados en negativo, así que todos los ítems se tratan como positivos (un puntaje más alto significa más del constructo). Si alguna escala tiene ítems redactados en negativo, indíquelos: de lo contrario, los índices de consistencia, sinónimos, antónimos y ajuste persona tratan como inconsistentes a personas atentas."
             ],
             "No points of uncertainty were detected.": [
                 "No se detectaron puntos de incertidumbre."
@@ -394,9 +391,6 @@
             ],
             "Not computable": [
                 "No computable"
-            ],
-            "Not reversed": [
-                "Sin invertir"
             ],
             "Only value": [
                 "Único valor"
@@ -595,9 +589,6 @@
             ],
             "These codes are counted as suspicious and treated as missing in every index. They are never changed in your data. Leave the field empty if your data use only empty cells for missing values.": [
                 "Estos códigos se cuentan como sospechosos y se tratan como perdidos en todos los índices. Nunca se modifican en sus datos. Deje el campo vacío si sus datos usan solo celdas vacías para los valores perdidos."
-            ],
-            "These items are declared as already reversed in the data, so they are used as they are. If they are not, set the coding to Not reversed: unreversed items make consistent respondents look inconsistent.": [
-                "Estos ítems están declarados como ya invertidos en los datos, así que se usan tal como están. Si no lo están, cambie la codificación a Sin invertir: los ítems sin invertir hacen que personas consistentes parezcan inconsistentes."
             ],
             "These items are reversed before computing consistency and person-fit indices, so that a high score means the same thing on every item of the scale. Longstring uses the raw responses, as the respondent saw them, because a run of identical answers is a property of the answer sheet, not of the construct.": [
                 "Estos ítems se invierten antes de calcular los índices de consistencia y de ajuste persona, para que un puntaje alto signifique lo mismo en todos los ítems de la escala. Longstring usa las respuestas en bruto, tal como las vio la persona, porque una racha de respuestas idénticas es una propiedad de la hoja de respuestas, no del constructo."

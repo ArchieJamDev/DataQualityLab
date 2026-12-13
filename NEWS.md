@@ -9,7 +9,9 @@ step.
 * New analysis *DataQuality Lab › Screening › Data Quality Screening*
   (`dqscreen`), installable as a .jmo. This first step lays out the whole
   interface of version 1: scales declared as named groups of items,
-  negatively worded items and their coding, respondent ID, attention checks
+  negatively worded items (as in MokkenLab, the items listed are reversed;
+  with none listed, every item is treated as positively worded), respondent
+  ID, attention checks
   with their correct answers, completion time, the common score range, the
   codes for missing values, and the boxes Report Content, Data, Integrity,
   Response Quality, Person Fit (off by default, because its simulated

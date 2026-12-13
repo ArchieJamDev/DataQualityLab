@@ -65,7 +65,7 @@ children:
                   height: auto
                   ghostText: drag items here
       - type: TargetLayoutBox
-        label: Negatively Worded Items
+        label: Negatively Worded Items (Reversed)
         children:
           - type: VariablesListBox
             name: negItems
@@ -141,8 +141,6 @@ children:
       - type: TextBox
         name: scoreMax
         format: number
-      - type: ComboBox
-        name: negCoding
       - type: TextBox
         name: missCodes
         format: string

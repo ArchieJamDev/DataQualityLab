@@ -59,10 +59,6 @@ msgstr ""
 msgid "All respondents"
 msgstr ""
 
-#: dqscreen/options/negCoding/recoded.title
-msgid "Already reversed"
-msgstr ""
-
 #: dqscreen/options/doIRVHigh.title
 msgid "Also flag high IRV"
 msgstr ""
@@ -344,10 +340,6 @@ msgstr ""
 msgid "ID"
 msgstr ""
 
-#: dqscreen/options/negCoding.title
-msgid "In the data, these items are"
-msgstr ""
-
 #: dqscreen/results/cqDescr.columns.title
 msgid "Index"
 msgstr ""
@@ -505,13 +497,16 @@ msgstr ""
 msgid "N evaluable"
 msgstr ""
 
-#: R/texts.R
 #: dqscreen/options/negItems.title
 msgid "Negatively worded items"
 msgstr ""
 
+#: R/texts.R
+msgid "Negatively worded items (reversed)"
+msgstr ""
+
 #: dqscreen/ui[0][1].label
-msgid "Negatively Worded Items"
+msgid "Negatively Worded Items (Reversed)"
 msgstr ""
 
 #: R/texts.R
@@ -527,7 +522,7 @@ msgid "No findings to report."
 msgstr ""
 
 #: R/texts.R
-msgid "No item is declared as negatively worded. If any scale has reversed items, declare them: otherwise consistency, synonym, antonym and person-fit indices treat attentive respondents as inconsistent."
+msgid "No item is declared as negatively worded, so every item is treated as positively worded (a higher score means more of the construct). If any scale has negatively worded items, list them: otherwise consistency, synonym, antonym and person-fit indices treat attentive respondents as inconsistent."
 msgstr ""
 
 #: R/texts.R
@@ -552,10 +547,6 @@ msgstr ""
 
 #: R/texts.R
 msgid "Not computable"
-msgstr ""
-
-#: dqscreen/options/negCoding/raw.title
-msgid "Not reversed"
 msgstr ""
 
 #: dqscreen/results/intZeroVar.columns.title
@@ -837,10 +828,6 @@ msgstr ""
 
 #: R/texts.R
 msgid "These codes are counted as suspicious and treated as missing in every index. They are never changed in your data. Leave the field empty if your data use only empty cells for missing values."
-msgstr ""
-
-#: R/texts.R
-msgid "These items are declared as already reversed in the data, so they are used as they are. If they are not, set the coding to Not reversed: unreversed items make consistent respondents look inconsistent."
 msgstr ""
 
 #: R/texts.R

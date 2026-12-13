@@ -233,9 +233,7 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         .choices = function(lang, spec, codes) {
             txt <- function(key) .dq_text(lang, "choices", key)
             none <- .dq_text(lang, "common", "none")
-            neg_body <- if (length(spec$neg) == 0) txt("neg_none")
-                        else if (identical(self$options$negCoding, "recoded")) txt("neg_recoded")
-                        else txt("neg_raw")
+            neg_body <- if (length(spec$neg) == 0) txt("neg_none") else txt("neg_raw")
             .dq_choices_guide(lang, list(
                 c(sprintf(txt("h_range"), self$options$scoreMin, self$options$scoreMax), txt("range_body")),
                 c(sprintf(txt("h_neg"), if (length(spec$neg) == 0) none else paste(spec$neg, collapse = ", ")), neg_body),
