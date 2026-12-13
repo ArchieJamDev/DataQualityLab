@@ -85,7 +85,9 @@ children:
             name: attnItems
             height: normal
             addButton: Add Attention Check
-            templateName: dq-attention-template
+            events:
+              listItemAdded: './dqscreen.events::onAttentionChanged'
+            templateName: linreg-block-template
             template:
               type: LayoutBox
               margin: normal

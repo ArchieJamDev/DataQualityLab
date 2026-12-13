@@ -10,7 +10,8 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 list(label="Scale 1", vars=list())),
             negItems = list(),
             idVar = NULL,
-            attnItems = list(),
+            attnItems = list(
+                list(vars=list(), correct="")),
             timeVar = NULL,
             showKeySummary = TRUE,
             showChoicesGuide = TRUE,
@@ -114,7 +115,8 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..attnItems <- jmvcore::OptionArray$new(
                 "attnItems",
                 attnItems,
-                default=list(),
+                default=list(
+                    list(vars=list(), correct="")),
                 template=jmvcore::OptionGroup$new(
                     "attnItems",
                     NULL,
@@ -126,7 +128,8 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                 "numeric")),
                         jmvcore::OptionString$new(
                             "correct",
-                            NULL))))
+                            NULL,
+                            default=""))))
             private$..timeVar <- jmvcore::OptionVariable$new(
                 "timeVar",
                 timeVar,
@@ -1688,7 +1691,8 @@ dqscreen <- function(
                 list(label="Scale 1", vars=list())),
     negItems = list(),
     idVar = NULL,
-    attnItems = list(),
+    attnItems = list(
+                list(vars=list(), correct="")),
     timeVar = NULL,
     showKeySummary = TRUE,
     showChoicesGuide = TRUE,

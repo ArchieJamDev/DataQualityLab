@@ -22,6 +22,18 @@ const events = {
             if ( ! value || value.trim() === '')
                 item.controls[0].setValue(_('Scale {0}').replace('{0}', index + 1));
         });
+    },
+
+    // Attention checks: a new row gets an empty answer instead of a missing
+    // value, which a String option does not accept.
+    // ES: Ítems de atención: una fila nueva recibe una respuesta vacía en
+    // lugar de un valor ausente, que una opción String no acepta.
+    onAttentionChanged: function(ui) {
+        ui.attnItems.applyToItems(0, (item, index) => {
+            let value = item.controls[1].value();
+            if (value === null || value === undefined)
+                item.controls[1].setValue('');
+        });
     }
 };
 

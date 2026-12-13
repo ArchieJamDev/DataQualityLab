@@ -11,9 +11,9 @@ step.
   interface of version 1: scales declared as named groups of items,
   negatively worded items (as in MokkenLab, the items listed are reversed;
   with none listed, every item is treated as positively worded), respondent
-  ID, attention checks
-  with their correct answers, completion time, the common score range, the
-  codes for missing values, and the boxes Report Content, Data, Integrity,
+  ID, attention checks with their correct answers (a list that starts with
+  one empty row, as jmv's CFA starts with one factor), completion time, the
+  common score range, the codes for missing values, and the boxes Report Content, Data, Integrity,
   Response Quality, Person Fit (off by default, because its simulated
   cut-offs are the slow part), Decision, Plots and Plot Settings. For now the
   analysis checks the declaration of scales (an item in two scales, a

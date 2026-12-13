@@ -108,10 +108,19 @@ options:
   # separated by commas ("5" or "4, 5").
   # ES: Ítems de atención con su(s) respuesta(s) correcta(s), escritas como
   # números separados por comas ("5" o "4, 5").
+  # The list starts with one empty row, as jmv's CFA starts with one factor;
+  # rows without an item are ignored. The answer has an empty default, so a
+  # new row is never created with a missing value.
+  # ES: La lista empieza con una fila vacía, como el CFA de jmv empieza con
+  # un factor; las filas sin ítem se ignoran. La respuesta tiene un valor por
+  # defecto vacío, para que una fila nueva nunca se cree con un valor
+  # ausente.
   - name: attnItems
     title: Attention checks
     type: Array
-    default: []
+    default:
+      - vars: []
+        correct: ''
     template:
       type: Group
       elements:
@@ -121,6 +130,7 @@ options:
             - numeric
         - name: correct
           type: String
+          default: ''
 
   # Optional total completion time in seconds (simple flag, Huang et al.,
   # 2012).
