@@ -5,14 +5,14 @@ EGAnetLab, PLSsemLab): a 256 px rounded tile (#F4F7FB), white shapes with
 thick strokes in blue (#6B9DE8) and amber (#E6AC40), a grey handle (#9F9F9F)
 with round caps, and the wordmark with the method name in blue.
 
-The mark is a magnifying glass over four data cells: three are ordinary
-(blue) and one is flagged (amber), the screening the module does before any
+The mark is a magnifying glass over three data cells (the top-left one is
+left empty): two are ordinary (blue) and one is flagged (amber), the screening the module does before any
 analysis. Cases are flagged, never deleted.
 
 ES: Logo de DataQualityLab: genera el icono del módulo, el icono de la cinta
 de jamovi y los logos claro y oscuro del README con el sistema visual de la
-suite. El símbolo es una lupa sobre cuatro celdas de datos: tres normales
-(azul) y una señalada (ámbar).
+suite. El símbolo es una lupa sobre tres celdas de datos (la de arriba a la
+izquierda queda vacía): dos normales (azul) y una señalada (ámbar).
 
 Run: python3 docs/logo/build_logo.py   (writes the SVGs next to this file and
 jamovi/icons/dataqualitylab.svg)
@@ -37,7 +37,7 @@ def mark(fill, k=1.0):
     out = [f'<line x1="{cx + 50}" y1="{cy + 50}" x2="212" y2="212" stroke="{GREY}" '
            f'stroke-width="{20 * k:.1f}" stroke-linecap="round"/>',
            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{fill}" stroke="{BLUE}" stroke-width="{13 * k:.1f}"/>']
-    for (dx, dy), col in (((-19, -19), BLUE), ((19, -19), BLUE), ((-19, 19), BLUE), ((19, 19), AMBER)):
+    for (dx, dy), col in (((19, -19), BLUE), ((-19, 19), BLUE), ((19, 19), AMBER)):
         out.append(f'<rect x="{cx + dx - 12}" y="{cy + dy - 12}" width="24" height="24" fill="{fill}" '
                    f'stroke="{col}" stroke-width="{9 * k:.1f}"/>')
     return out
@@ -68,12 +68,20 @@ def ribbon():
 def logo(theme):
     t = THEMES[theme]
     # Long name: 64 px wordmark, close to ItemSemanticLab (68 px), instead of 94 px.
+    # The mark is kept small (about 104 px) so it does not compete with the
+    # wordmark, sits about 22 px from it and is centred on the two text lines;
+    # the whole logo is shifted left, as MokkenLab does with translate(-48 0).
+    # ES: El símbolo es pequeño (unos 104 px) para no competir con el título,
+    # queda a unos 22 px de él y centrado en las dos líneas de texto.
+    s = 0.58
+    tx, ty = 228 - 222 * s, 127 - 133 * s
     return (head(780, 230)
-            + '  <g transform="translate(22 19) scale(0.75)">' + "".join(mark(t["fill"])) + "</g>\n"
+            + '  <g transform="translate(-48 0)">\n'
+            + f'  <g transform="translate({tx:.1f} {ty:.1f}) scale({s})">' + "".join(mark(t["fill"])) + "</g>\n"
             + f'  <text x="250" y="128" font-family="{FONT}" font-size="64" font-weight="700" textLength="510" '
             f'lengthAdjust="spacing" fill="{t["text"]}" letter-spacing="-1"><tspan fill="{t["accent"]}">DataQuality</tspan>Lab</text>\n'
             f'  <text x="254" y="172" font-family="{FONT}" font-size="27" fill="{t["tagline"]}" textLength="514" '
-            f'lengthAdjust="spacing">{TAGLINE}</text>\n</svg>\n')
+            f'lengthAdjust="spacing">{TAGLINE}</text>\n  </g>\n</svg>\n')
 
 
 if __name__ == "__main__":
