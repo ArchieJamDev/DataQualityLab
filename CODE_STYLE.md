@@ -116,6 +116,45 @@ Implementation
 
 -------------------------------------------------------------------------------
 
+## 3.1 GPL Header
+
+Every source file (`.R`, `.yaml`, `.py`, workflow `.yml`) starts with this
+header, word for word, as in every module of the Lab suite. Only generated
+files (`R/*.h.R`, `R/00jmv.R`, `inst/i18n/es.json`) are exempt.
+
+ES: Todo archivo fuente (`.R`, `.yaml`, `.py`, `.yml` de los flujos de
+trabajo) empieza con esta cabecera, palabra por palabra, como en todos los
+módulos de la suite Lab. Solo los archivos generados (`R/*.h.R`,
+`R/00jmv.R`, `inst/i18n/es.json`) quedan exentos.
+
+```r
+# -----------------------------------------------------------------------------
+# DataQualityLab
+# A jamovi module for questionnaire data-quality screening and evidence-based
+# methodological decision support on careless responding and person fit.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of DataQualityLab.
+#
+# DataQualityLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# DataQualityLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with DataQualityLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+```
+
+-------------------------------------------------------------------------------
+
 # 4. File Description
 
 Every file must begin with a bilingual description.
