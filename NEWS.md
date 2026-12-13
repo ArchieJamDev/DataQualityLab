@@ -32,8 +32,10 @@ step.
 ## Internal changes
 
 * Skeleton of the module, prepared with the jamovi compiler: DESCRIPTION
-  (Imports: jmvcore, R6, rlang, careless, mirt, ggplot2; Suggests: PerFit,
-  testthat, withr), `jamovi/0000.yaml`, `dqscreen.a/u/r.yaml`, the
+  (Imports: jmvcore, R6, rlang, careless, mirt, ggplot2; Suggests:
+  testthat, withr). PerFit is not a dependency: jmvtools bundles every
+  non-jamovi package of DESCRIPTION into the .jmo, so the validation against
+  PerFit (phase 4) will install it only in CI, `jamovi/0000.yaml`, `dqscreen.a/u/r.yaml`, the
   generated `R/dqscreen.h.R` and `R/00jmv.R`, `jamovi/00refs.yaml` with
   every source of the specification, and the i18n catalog
   (`jamovi/i18n/catalog.pot`, `es.po`, `inst/i18n/es.json`).

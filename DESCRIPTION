@@ -28,7 +28,6 @@ Imports:
     stats,
     utils
 Suggests:
-    PerFit,
     testthat (>= 3.2.0),
     withr
 Encoding: UTF-8
