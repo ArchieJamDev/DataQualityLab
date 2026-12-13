@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="DataQualityLab">
+  <title>DataQualityLab</title>
+  <rect x="6" y="6" width="244" height="244" rx="52" fill="#F4F7FB" stroke="#D5DEEA" stroke-width="2"/>
+  <line x1="162" y1="162" x2="212" y2="212" stroke="#9F9F9F" stroke-width="20.0" stroke-linecap="round"/>
+  <circle cx="112" cy="112" r="62" fill="#FFFFFF" stroke="#6B9DE8" stroke-width="13.0"/>
+  <rect x="81" y="81" width="24" height="24" fill="#FFFFFF" stroke="#6B9DE8" stroke-width="9.0"/>
+  <rect x="119" y="81" width="24" height="24" fill="#FFFFFF" stroke="#6B9DE8" stroke-width="9.0"/>
+  <rect x="81" y="119" width="24" height="24" fill="#FFFFFF" stroke="#6B9DE8" stroke-width="9.0"/>
+  <rect x="119" y="119" width="24" height="24" fill="#FFFFFF" stroke="#E6AC40" stroke-width="9.0"/>
+</svg>
