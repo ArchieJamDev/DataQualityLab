@@ -14,8 +14,32 @@
             "%": [
                 "%"
             ],
+            "%d cell(s) hold text that is not a number and are treated as missing, in: %s.": [
+                "%d celda(s) contienen texto que no es un número y se tratan como perdidas, en: %s."
+            ],
+            "%d group(s) of rows have identical answers to every item.": [
+                "%d grupo(s) de filas tienen respuestas idénticas en todos los ítems."
+            ],
+            "%d non-integer score(s) in: %s. Likert items should hold whole numbers; check the data entry.": [
+                "%d puntuación(es) no entera(s) en: %s. Los ítems Likert deberían tener números enteros; revise la digitación."
+            ],
+            "%d out-of-range score(s), treated as missing, in: %s. Check the score range and the data entry.": [
+                "%d puntuación(es) fuera de rango, tratada(s) como perdida(s), en: %s. Revise el rango de puntuaciones y la digitación."
+            ],
+            "%d respondent ID(s) appear in more than one row.": [
+                "%d ID de persona aparecen en más de una fila."
+            ],
+            "%d respondent(s) (%s%%) are above %s%% of missing items.": [
+                "%d persona(s) (%s%%) superan el %s%% de ítems perdidos."
+            ],
             "45 degrees": [
                 "45 grados"
+            ],
+            "A category is rare below %s%% of usable answers.": [
+                "Una categoría es escasa por debajo del %s%% de las respuestas utilizables."
+            ],
+            "A missing item is any answer that cannot be used: an empty cell, a missing-value code, an out-of-range score or text. Above this share, the indices of a respondent rest on too few answers. This is an operational criterion of the suite, not a published cut-off: lower it for short instruments, raise it when skipping items was allowed.": [
+                "Un ítem perdido es toda respuesta que no se puede usar: una celda vacía, un código de perdido, una puntuación fuera de rango o texto. Por encima de esta proporción, los índices de una persona descansan en muy pocas respuestas. Es un criterio operativo de la suite, no un punto de corte publicado: bájelo en instrumentos cortos y súbalo cuando se permitía omitir ítems."
             ],
             "About your choices": [
                 "Acerca de sus elecciones"
@@ -52,6 +76,9 @@
             ],
             "Cases listed": [
                 "Casos listados"
+            ],
+            "ceiling": [
+                "techo"
             ],
             "Ceiling (%)": [
                 "Techo (%)"
@@ -185,14 +212,23 @@
             "Flagged respondents": [
                 "Personas marcadas"
             ],
-            "Flags respondents whose answers deserve a second look, within each dimension; atypical does not mean invalid, and no case is ever deleted. What the analysis does and how to read each table: jamovi's help panel. Development version: for now only the declaration of dimensions is checked.": [
-                "Marca, dentro de cada dimensión, a las personas cuyas respuestas merecen una segunda mirada; atípico no significa inválido, y ningún caso se borra nunca. Qué hace el análisis y cómo leer cada tabla: panel de ayuda de jamovi. Versión en desarrollo: por ahora solo se comprueba la declaración de dimensiones."
+            "Flags respondents whose answers deserve a second look, within each dimension; atypical does not mean invalid, and no case is ever deleted. What the analysis does and how to read each table: jamovi's help panel. Development version: for now the declaration of dimensions and the integrity of the data are checked.": [
+                "Señala a las personas cuyas respuestas merecen una segunda mirada, dentro de cada dimensión; atípico no significa inválido, y nunca se borra ningún caso. Qué hace el análisis y cómo leer cada tabla: panel de ayuda de jamovi. Versión en desarrollo: por ahora se revisan la declaración de dimensiones y la integridad de los datos."
+            ],
+            "floor": [
+                "suelo"
             ],
             "Floor (%)": [
                 "Suelo (%)"
             ],
+            "Floor and ceiling effects are flagged above %s%% of usable answers.": [
+                "Los efectos suelo y techo se señalan por encima del %s%% de las respuestas utilizables."
+            ],
             "Floor or ceiling above (%)": [
                 "Suelo o techo por encima de (%)"
+            ],
+            "Floor or ceiling effect (above %s%% at one end): %s.": [
+                "Efecto suelo o techo (más del %s%% en un extremo): %s."
             ],
             "Generalized partial credit model": [
                 "Modelo de crédito parcial generalizado"
@@ -202,6 +238,9 @@
             ],
             "Group": [
                 "Grupo"
+            ],
+            "Group %d": [
+                "Grupo %d"
             ],
             "Half of the dimension's items": [
                 "La mitad de los ítems de la dimensión"
@@ -226,6 +265,12 @@
             ],
             "ID": [
                 "ID"
+            ],
+            "Identical answers": [
+                "Respuestas idénticas"
+            ],
+            "Identical answers: rows with the same answer to every declared item (rows with no answer at all are left out). Declare a respondent ID to check repeated IDs as well.": [
+                "Respuestas idénticas: filas con la misma respuesta en todos los ítems declarados (se excluyen las filas sin ninguna respuesta). Declare un ID de persona para revisar también los ID repetidos."
             ],
             "Index": [
                 "Índice"
@@ -259,6 +304,9 @@
             ],
             "Items without variability": [
                 "Ítems sin variabilidad"
+            ],
+            "Items without variability: %s. They add nothing to any index of their dimension.": [
+                "Ítems sin variabilidad: %s. No aportan nada a ningún índice de su dimensión."
             ],
             "Key findings": [
                 "Hallazgos clave"
@@ -317,14 +365,29 @@
             "Missing (%)": [
                 "Perdidos (%)"
             ],
+            "Missing answers (%)": [
+                "Respuestas perdidas (%)"
+            ],
+            "Missing answers: %s%% of all item answers cannot be used.": [
+                "Respuestas perdidas: el %s%% de todas las respuestas a ítems no se puede usar."
+            ],
             "Missing items": [
                 "Ítems perdidos"
             ],
             "Missing items per respondent": [
                 "Ítems perdidos por persona"
             ],
+            "Missing: answers that cannot be used (empty cells, missing-value codes, out-of-range scores and text). Percentages of SD, modal category, floor and ceiling are over usable answers. Floor or ceiling flagged above %s%%; rare categories below %s%%, unused ones included.": [
+                "Perdidos: respuestas que no se pueden usar (celdas vacías, códigos de perdido, puntuaciones fuera de rango y texto). La DT y los porcentajes de categoría modal, suelo y techo son sobre las respuestas utilizables. Suelo o techo señalados por encima del %s%%; categorías escasas por debajo del %s%%, incluidas las no usadas."
+            ],
             "Modal category (%)": [
                 "Categoría modal (%)"
+            ],
+            "More than %s%% (flagged)": [
+                "Más del %s%% (señaladas)"
+            ],
+            "More than %s%%, up to %s%%": [
+                "Más del %s%%, hasta el %s%%"
             ],
             "Most frequent combinations of rules": [
                 "Combinaciones de reglas más frecuentes"
@@ -356,14 +419,32 @@
             "No points of uncertainty were detected.": [
                 "No se detectaron puntos de incertidumbre."
             ],
+            "No respondent is above %s%% of missing items.": [
+                "Ninguna persona supera el %s%% de ítems perdidos."
+            ],
+            "no usable answers": [
+                "sin respuestas utilizables"
+            ],
+            "no variability": [
+                "sin variabilidad"
+            ],
             "No warnings.": [
                 "No hay advertencias."
             ],
             "Non-integer": [
                 "No enteros"
             ],
+            "non-integer": [
+                "no entero"
+            ],
             "none": [
                 "ninguno"
+            ],
+            "None": [
+                "Ninguno"
+            ],
+            "None found": [
+                "No se encontraron"
             ],
             "Normed Guttman errors (Gp)": [
                 "Errores de Guttman normalizados (Gp)"
@@ -376,6 +457,9 @@
             ],
             "Out of range": [
                 "Fuera de rango"
+            ],
+            "out of range": [
+                "fuera de rango"
             ],
             "Overlap between rules": [
                 "Solape entre reglas"
@@ -428,8 +512,17 @@
             "Rare categories": [
                 "Categorías escasas"
             ],
+            "rare categories": [
+                "categorías escasas"
+            ],
             "Rare category below (%)": [
                 "Categoría escasa por debajo de (%)"
+            ],
+            "Repeated ID": [
+                "ID repetido"
+            ],
+            "Repeated ID: rows that share a respondent ID. Identical answers: rows with the same answer to every declared item (rows with no answer at all are left out). A duplicate may be a double submission or a data-entry error; check the rows before deciding.": [
+                "ID repetido: filas que comparten un ID de persona. Respuestas idénticas: filas con la misma respuesta en todos los ítems declarados (se excluyen las filas sin ninguna respuesta). Un duplicado puede ser un envío doble o un error de digitación; revise las filas antes de decidir."
             ],
             "Replications": [
                 "Réplicas"
@@ -451,6 +544,9 @@
             ],
             "Respondents (rows)": [
                 "Personas (filas)"
+            ],
+            "Respondents are flagged above %s%% of missing items.": [
+                "Se señala a las personas por encima del %s%% de ítems perdidos."
             ],
             "Respondents by number of signal families": [
                 "Personas por número de familias de señales"
@@ -481,6 +577,9 @@
             ],
             "Rows": [
                 "Filas"
+            ],
+            "Rows above %s%% of missing items: %s.": [
+                "Filas por encima del %s%% de ítems perdidos: %s."
             ],
             "Rule": [
                 "Regla"
@@ -527,11 +626,17 @@
             "Tail level (α)": [
                 "Nivel de la cola (α)"
             ],
+            "text": [
+                "texto"
+            ],
             "The codes for missing values could not be read: %s. Write numbers separated by commas, for example -99, -9, 99.": [
                 "No se pudieron leer los códigos de valores perdidos: %s. Escriba números separados por comas, por ejemplo -99, -9, 99."
             ],
             "The correct answer of the attention check %s could not be read: '%s'. Write one or more numbers separated by commas, for example 5 or 4, 5.": [
                 "No se pudo leer la respuesta correcta del ítem de atención %s: '%s'. Escriba uno o más números separados por comas, por ejemplo 5 o 4, 5."
+            ],
+            "The criterion of Terwee et al. (2007). An item with many answers at the lowest or highest score separates respondents poorly at that end; it is a property of the item, not of the respondents, and it does not count as a signal against anyone.": [
+                "Es el criterio de Terwee et al. (2007). Un ítem con muchas respuestas en la puntuación más baja o más alta distingue mal a las personas en ese extremo; es una propiedad del ítem, no de las personas, y no cuenta como señal contra nadie."
             ],
             "The dimensions were declared correctly: every item belongs to exactly one dimension, and every negatively worded item belongs to a dimension. The screening blocks will be computed within each of these dimensions.": [
                 "Las dimensiones se declararon correctamente: cada ítem pertenece a una sola dimensión y cada ítem redactado en negativo pertenece a una dimensión. Los bloques de cribado se calcularán dentro de cada una de estas dimensiones."
@@ -554,6 +659,12 @@
             "These items are reversed before computing consistency and person-fit indices, so that a high score means the same thing on every item of the dimension. Longstring uses the raw responses, as the respondent saw them, because a run of identical answers is a property of the answer sheet, not of the construct.": [
                 "Estos ítems se invierten antes de calcular los índices de consistencia y de ajuste persona, para que un puntaje alto signifique lo mismo en todos los ítems de la dimensión. Longstring usa las respuestas en bruto, tal como las vio la persona, porque una racha de respuestas idénticas es una propiedad de la hoja de respuestas, no del constructo."
             ],
+            "These items have no usable answer, so every index leaves them out: %s.": [
+                "Estos ítems no tienen ninguna respuesta utilizable, así que todos los índices los dejan fuera: %s."
+            ],
+            "These items hold text instead of numbers, so they cannot be scored: %s. Set them as numeric variables in jamovi's data view, or recode the labels into numbers.": [
+                "Estos ítems contienen texto en lugar de números, así que no se pueden puntuar: %s. Defínalos como variables numéricas en la vista de datos de jamovi o recodifique las etiquetas a números."
+            ],
             "Threshold": [
                 "Umbral"
             ],
@@ -565,6 +676,12 @@
             ],
             "U3p": [
                 "U3p"
+            ],
+            "Unused categories count as rare. Rare categories make polytomous person-fit models and category-based indices unstable; consider whether adjacent categories should be merged in later analyses. This is an operational criterion.": [
+                "Las categorías no usadas cuentan como escasas. Las categorías escasas vuelven inestables los modelos politómicos de ajuste persona y los índices basados en categorías; valore si conviene unir categorías adyacentes en análisis posteriores. Es un criterio operativo."
+            ],
+            "Up to %s%%": [
+                "Hasta el %s%%"
             ],
             "Valid score range": [
                 "Rango válido de puntajes"

@@ -176,14 +176,45 @@ dimensión demasiado corta para un índice, muy pocas dimensiones para la
 consistencia par-impar, muy pocas personas para Mahalanobis o muy pocos pares
 de sinónimos.
 
-### Integridad *(llega en una próxima versión de desarrollo)*
+### Integridad
 
-Una fila por ítem con sus perdidos, puntajes fuera de rango, no enteros y
-sospechosos, desviación típica, categoría modal, categorías escasas y
-porcentajes de suelo y techo; la distribución de ítems perdidos por persona;
-ID duplicados y filas idénticas; e ítems sin variabilidad. Un ítem sin
-varianza no puede ordenar a las personas y suele ser un error de
-codificación.
+**Integridad por ítem.** Una fila por ítem. *Perdidos (%)* cuenta toda
+respuesta que no se puede usar: celdas vacías, códigos de perdido, puntajes
+fuera de rango y texto que no es un número. *Fuera de rango* y *Códigos
+sospechosos* desglosan ese conteo, para distinguir un error de digitación (un
+7 en una escala de 1 a 5) de un código declarado (-99). *No enteros* cuenta
+puntajes como 2.5, que un ítem Likert no debería tener; se conservan como
+respuestas. *DT*, *Categoría modal*, *Suelo* y *Techo* se calculan solo sobre
+las respuestas utilizables. *Categorías escasas* lista las categorías que
+eligió menos del 5 % de las personas, incluidas las no usadas (solo en rangos
+de hasta 11 categorías). *Marca* nombra lo que merece una mirada.
+
+Cómo leerla: un suelo o techo por encima del 15 % (Terwee et al., 2007)
+significa que el ítem distingue mal a las personas en ese extremo; describe
+al ítem, no a las personas, y nunca es una señal contra nadie. Las categorías
+escasas vuelven inestables los modelos politómicos de ajuste persona. Los
+puntajes fuera de rango y el texto casi siempre son problemas de digitación:
+corríjalos en los datos antes de leer los demás bloques. Lectura errónea
+frecuente: un porcentaje modal alto no es un error por sí mismo; puede
+reflejar un constructo en el que casi todos coinciden.
+
+**Ítems perdidos por persona.** Cuántas personas no pierden ningún ítem,
+cuántas hasta la mitad del umbral, hasta el umbral y por encima del umbral
+(20 % por defecto, señaladas). La nota al pie lista las filas señaladas. Sus
+índices en los bloques siguientes descansan en menos respuestas; léalos con
+cuidado.
+
+**ID duplicados y filas idénticas.** Filas que comparten un ID de persona
+(si se declaró uno) y grupos de filas con la misma respuesta en todos los
+ítems declarados. Se excluyen las filas sin ninguna respuesta, porque ya
+cuentan como perdidas. Un duplicado puede ser un envío doble, una fila de
+prueba o un error de digitación; la tabla solo señala las filas, y la
+decisión es suya.
+
+**Ítems sin variabilidad.** Aparece solo si algún ítem tiene un único valor
+entre sus respuestas utilizables. Ese ítem no puede ordenar a las personas,
+no aporta nada a ningún índice de su dimensión y suele indicar un error de
+codificación o de exportación.
 
 ### Calidad de respuesta *(llega en una próxima versión de desarrollo)*
 

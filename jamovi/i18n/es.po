@@ -21,9 +21,64 @@ msgstr "-99, -9, 99, 999"
 msgid "%"
 msgstr "%"
 
+#: R/texts.R
+msgid ""
+"%d cell(s) hold text that is not a number and are treated as missing, in: "
+"%s."
+msgstr ""
+"%d celda(s) contienen texto que no es un número y se tratan como perdidas, "
+"en: %s."
+
+#: R/texts.R
+msgid "%d group(s) of rows have identical answers to every item."
+msgstr "%d grupo(s) de filas tienen respuestas idénticas en todos los ítems."
+
+#: R/texts.R
+msgid ""
+"%d non-integer score(s) in: %s. Likert items should hold whole numbers; "
+"check the data entry."
+msgstr ""
+"%d puntuación(es) no entera(s) en: %s. Los ítems Likert deberían tener "
+"números enteros; revise la digitación."
+
+#: R/texts.R
+msgid ""
+"%d out-of-range score(s), treated as missing, in: %s. Check the score range "
+"and the data entry."
+msgstr ""
+"%d puntuación(es) fuera de rango, tratada(s) como perdida(s), en: %s. Revise"
+" el rango de puntuaciones y la digitación."
+
+#: R/texts.R
+msgid "%d respondent ID(s) appear in more than one row."
+msgstr "%d ID de persona aparecen en más de una fila."
+
+#: R/texts.R
+msgid "%d respondent(s) (%s%%) are above %s%% of missing items."
+msgstr "%d persona(s) (%s%%) superan el %s%% de ítems perdidos."
+
 #: dqscreen/options/plotAxisAngle/a45.title
 msgid "45 degrees"
 msgstr "45 grados"
+
+#: R/texts.R
+msgid "A category is rare below %s%% of usable answers."
+msgstr ""
+"Una categoría es escasa por debajo del %s%% de las respuestas utilizables."
+
+#: R/texts.R
+msgid ""
+"A missing item is any answer that cannot be used: an empty cell, a missing-"
+"value code, an out-of-range score or text. Above this share, the indices of "
+"a respondent rest on too few answers. This is an operational criterion of "
+"the suite, not a published cut-off: lower it for short instruments, raise it"
+" when skipping items was allowed."
+msgstr ""
+"Un ítem perdido es toda respuesta que no se puede usar: una celda vacía, un "
+"código de perdido, una puntuación fuera de rango o texto. Por encima de esta"
+" proporción, los índices de una persona descansan en muy pocas respuestas. "
+"Es un criterio operativo de la suite, no un punto de corte publicado: bájelo"
+" en instrumentos cortos y súbalo cuando se permitía omitir ítems."
 
 #: dqscreen/options/showChoicesGuide.title dqscreen/results/choicesGuide.title
 msgid "About your choices"
@@ -75,6 +130,10 @@ msgstr "Abajo"
 #: dqscreen/options/showCaseTable.title
 msgid "Cases listed"
 msgstr "Casos listados"
+
+#: R/texts.R
+msgid "ceiling"
+msgstr "techo"
 
 #: dqscreen/results/intItems.columns.title
 msgid "Ceiling (%)"
@@ -307,21 +366,36 @@ msgid ""
 "Flags respondents whose answers deserve a second look, within each "
 "dimension; atypical does not mean invalid, and no case is ever deleted. What"
 " the analysis does and how to read each table: jamovi's help panel. "
-"Development version: for now only the declaration of dimensions is checked."
+"Development version: for now the declaration of dimensions and the integrity"
+" of the data are checked."
 msgstr ""
-"Marca, dentro de cada dimensión, a las personas cuyas respuestas merecen una"
-" segunda mirada; atípico no significa inválido, y ningún caso se borra "
-"nunca. Qué hace el análisis y cómo leer cada tabla: panel de ayuda de "
-"jamovi. Versión en desarrollo: por ahora solo se comprueba la declaración de"
-" dimensiones."
+"Señala a las personas cuyas respuestas merecen una segunda mirada, dentro de"
+" cada dimensión; atípico no significa inválido, y nunca se borra ningún "
+"caso. Qué hace el análisis y cómo leer cada tabla: panel de ayuda de jamovi."
+" Versión en desarrollo: por ahora se revisan la declaración de dimensiones y"
+" la integridad de los datos."
+
+#: R/texts.R
+msgid "floor"
+msgstr "suelo"
 
 #: dqscreen/results/intItems.columns.title
 msgid "Floor (%)"
 msgstr "Suelo (%)"
 
+#: R/texts.R
+msgid "Floor and ceiling effects are flagged above %s%% of usable answers."
+msgstr ""
+"Los efectos suelo y techo se señalan por encima del %s%% de las respuestas "
+"utilizables."
+
 #: dqscreen/options/floorCeilPct.title
 msgid "Floor or ceiling above (%)"
 msgstr "Suelo o techo por encima de (%)"
+
+#: R/texts.R
+msgid "Floor or ceiling effect (above %s%% at one end): %s."
+msgstr "Efecto suelo o techo (más del %s%% en un extremo): %s."
 
 #: dqscreen/options/pfIRTModel/gpcm.title
 msgid "Generalized partial credit model"
@@ -334,6 +408,10 @@ msgstr "Modelo de respuesta graduada"
 #: dqscreen/results/intDuplicates.columns.title
 msgid "Group"
 msgstr "Grupo"
+
+#: R/texts.R
+msgid "Group %d"
+msgstr "Grupo %d"
 
 #: dqscreen/options/lsCut/auto.title
 msgid "Half of the dimension's items"
@@ -366,6 +444,20 @@ msgstr "Horizontal"
 #: dqscreen/results/cases.columns.title
 msgid "ID"
 msgstr "ID"
+
+#: R/texts.R
+msgid "Identical answers"
+msgstr "Respuestas idénticas"
+
+#: R/texts.R
+msgid ""
+"Identical answers: rows with the same answer to every declared item (rows "
+"with no answer at all are left out). Declare a respondent ID to check "
+"repeated IDs as well."
+msgstr ""
+"Respuestas idénticas: filas con la misma respuesta en todos los ítems "
+"declarados (se excluyen las filas sin ninguna respuesta). Declare un ID de "
+"persona para revisar también los ID repetidos."
 
 #: dqscreen/results/cqDescr.columns.title
 msgid "Index"
@@ -411,6 +503,13 @@ msgstr "Ítems en %s"
 #: dqscreen/results/intZeroVar.title
 msgid "Items without variability"
 msgstr "Ítems sin variabilidad"
+
+#: R/texts.R
+msgid ""
+"Items without variability: %s. They add nothing to any index of their "
+"dimension."
+msgstr ""
+"Ítems sin variabilidad: %s. No aportan nada a ningún índice de su dimensión."
 
 #: dqscreen/options/showKeySummary.title dqscreen/results/keySummary.title
 msgid "Key findings"
@@ -490,6 +589,16 @@ msgstr "Mín."
 msgid "Missing (%)"
 msgstr "Perdidos (%)"
 
+#: R/texts.R
+msgid "Missing answers (%)"
+msgstr "Respuestas perdidas (%)"
+
+#: R/texts.R
+msgid "Missing answers: %s%% of all item answers cannot be used."
+msgstr ""
+"Respuestas perdidas: el %s%% de todas las respuestas a ítems no se puede "
+"usar."
+
 #: dqscreen/results/intPersons.columns.title
 msgid "Missing items"
 msgstr "Ítems perdidos"
@@ -498,9 +607,30 @@ msgstr "Ítems perdidos"
 msgid "Missing items per respondent"
 msgstr "Ítems perdidos por persona"
 
+#: R/texts.R
+msgid ""
+"Missing: answers that cannot be used (empty cells, missing-value codes, out-"
+"of-range scores and text). Percentages of SD, modal category, floor and "
+"ceiling are over usable answers. Floor or ceiling flagged above %s%%; rare "
+"categories below %s%%, unused ones included."
+msgstr ""
+"Perdidos: respuestas que no se pueden usar (celdas vacías, códigos de "
+"perdido, puntuaciones fuera de rango y texto). La DT y los porcentajes de "
+"categoría modal, suelo y techo son sobre las respuestas utilizables. Suelo o"
+" techo señalados por encima del %s%%; categorías escasas por debajo del "
+"%s%%, incluidas las no usadas."
+
 #: dqscreen/results/intItems.columns.title
 msgid "Modal category (%)"
 msgstr "Categoría modal (%)"
+
+#: R/texts.R
+msgid "More than %s%% (flagged)"
+msgstr "Más del %s%% (señaladas)"
+
+#: R/texts.R
+msgid "More than %s%%, up to %s%%"
+msgstr "Más del %s%%, hasta el %s%%"
 
 #: dqscreen/results/combos.title
 msgid "Most frequent combinations of rules"
@@ -553,6 +683,18 @@ msgid "No points of uncertainty were detected."
 msgstr "No se detectaron puntos de incertidumbre."
 
 #: R/texts.R
+msgid "No respondent is above %s%% of missing items."
+msgstr "Ninguna persona supera el %s%% de ítems perdidos."
+
+#: R/texts.R
+msgid "no usable answers"
+msgstr "sin respuestas utilizables"
+
+#: R/texts.R
+msgid "no variability"
+msgstr "sin variabilidad"
+
+#: R/texts.R
 msgid "No warnings."
 msgstr "No hay advertencias."
 
@@ -561,8 +703,20 @@ msgid "Non-integer"
 msgstr "No enteros"
 
 #: R/texts.R
+msgid "non-integer"
+msgstr "no entero"
+
+#: R/texts.R
 msgid "none"
 msgstr "ninguno"
+
+#: R/texts.R
+msgid "None"
+msgstr "Ninguno"
+
+#: R/texts.R
+msgid "None found"
+msgstr "No se encontraron"
 
 #: dqscreen/options/pfStats/Gp.title
 msgid "Normed Guttman errors (Gp)"
@@ -579,6 +733,10 @@ msgstr "Único valor"
 #: dqscreen/results/intItems.columns.title
 msgid "Out of range"
 msgstr "Fuera de rango"
+
+#: R/texts.R
+msgid "out of range"
+msgstr "fuera de rango"
 
 #: dqscreen/options/plotOverlap.title dqscreen/results/overlap.title
 #: dqscreen/results/plotOverlapImg.title
@@ -649,9 +807,29 @@ msgstr "Sinónimos psicométricos"
 msgid "Rare categories"
 msgstr "Categorías escasas"
 
+#: R/texts.R
+msgid "rare categories"
+msgstr "categorías escasas"
+
 #: dqscreen/options/rareCatPct.title
 msgid "Rare category below (%)"
 msgstr "Categoría escasa por debajo de (%)"
+
+#: R/texts.R
+msgid "Repeated ID"
+msgstr "ID repetido"
+
+#: R/texts.R
+msgid ""
+"Repeated ID: rows that share a respondent ID. Identical answers: rows with "
+"the same answer to every declared item (rows with no answer at all are left "
+"out). A duplicate may be a double submission or a data-entry error; check "
+"the rows before deciding."
+msgstr ""
+"ID repetido: filas que comparten un ID de persona. Respuestas idénticas: "
+"filas con la misma respuesta en todos los ítems declarados (se excluyen las "
+"filas sin ninguna respuesta). Un duplicado puede ser un envío doble o un "
+"error de digitación; revise las filas antes de decidir."
 
 #: dqscreen/options/pfReps.title
 msgid "Replications"
@@ -680,6 +858,10 @@ msgstr "ID de la persona (opcional)"
 #: R/texts.R
 msgid "Respondents (rows)"
 msgstr "Personas (filas)"
+
+#: R/texts.R
+msgid "Respondents are flagged above %s%% of missing items."
+msgstr "Se señala a las personas por encima del %s%% de ítems perdidos."
 
 #: dqscreen/results/plotSignalsImg.title
 msgid "Respondents by number of signal families"
@@ -720,6 +902,10 @@ msgstr "Fila"
 #: dqscreen/results/intDuplicates.columns.title
 msgid "Rows"
 msgstr "Filas"
+
+#: R/texts.R
+msgid "Rows above %s%% of missing items: %s."
+msgstr "Filas por encima del %s%% de ítems perdidos: %s."
 
 #: dqscreen/results/ruleRates.columns.title
 #: dqscreen/results/overlap.columns.title
@@ -795,6 +981,10 @@ msgid "Tail level (α)"
 msgstr "Nivel de la cola (α)"
 
 #: R/texts.R
+msgid "text"
+msgstr "texto"
+
+#: R/texts.R
 msgid ""
 "The codes for missing values could not be read: %s. Write numbers separated "
 "by commas, for example -99, -9, 99."
@@ -809,6 +999,18 @@ msgid ""
 msgstr ""
 "No se pudo leer la respuesta correcta del ítem de atención %s: '%s'. Escriba"
 " uno o más números separados por comas, por ejemplo 5 o 4, 5."
+
+#: R/texts.R
+msgid ""
+"The criterion of Terwee et al. (2007). An item with many answers at the "
+"lowest or highest score separates respondents poorly at that end; it is a "
+"property of the item, not of the respondents, and it does not count as a "
+"signal against anyone."
+msgstr ""
+"Es el criterio de Terwee et al. (2007). Un ítem con muchas respuestas en la "
+"puntuación más baja o más alta distingue mal a las personas en ese extremo; "
+"es una propiedad del ítem, no de las personas, y no cuenta como señal contra"
+" nadie."
 
 #: R/texts.R
 msgid ""
@@ -878,6 +1080,22 @@ msgstr ""
 "vio la persona, porque una racha de respuestas idénticas es una propiedad de"
 " la hoja de respuestas, no del constructo."
 
+#: R/texts.R
+msgid "These items have no usable answer, so every index leaves them out: %s."
+msgstr ""
+"Estos ítems no tienen ninguna respuesta utilizable, así que todos los "
+"índices los dejan fuera: %s."
+
+#: R/texts.R
+msgid ""
+"These items hold text instead of numbers, so they cannot be scored: %s. Set "
+"them as numeric variables in jamovi's data view, or recode the labels into "
+"numbers."
+msgstr ""
+"Estos ítems contienen texto en lugar de números, así que no se pueden "
+"puntuar: %s. Defínalos como variables numéricas en la vista de datos de "
+"jamovi o recodifique las etiquetas a números."
+
 #: dqscreen/results/cqDescr.columns.title
 msgid "Threshold"
 msgstr "Umbral"
@@ -894,6 +1112,22 @@ msgstr "Tipo"
 #: dqscreen/options/pfStats/U3p.title
 msgid "U3p"
 msgstr "U3p"
+
+#: R/texts.R
+msgid ""
+"Unused categories count as rare. Rare categories make polytomous person-fit "
+"models and category-based indices unstable; consider whether adjacent "
+"categories should be merged in later analyses. This is an operational "
+"criterion."
+msgstr ""
+"Las categorías no usadas cuentan como escasas. Las categorías escasas "
+"vuelven inestables los modelos politómicos de ajuste persona y los índices "
+"basados en categorías; valore si conviene unir categorías adyacentes en "
+"análisis posteriores. Es un criterio operativo."
+
+#: R/texts.R
+msgid "Up to %s%%"
+msgstr "Hasta el %s%%"
 
 #: R/texts.R
 msgid "Valid score range"

@@ -305,7 +305,7 @@ one pull request per phase.
 | — | Technical specification, logo, ribbon icon and governance documents adopted from MokkenLab | ✅ Done |
 | 0 | Open decisions of the specification (common score range, own Gp and U3p with mirt for lzp, person fit off by default, convergence by family, `keepOV` contract, one analysis) | ✅ Decided |
 | 1 | Skeleton: installable module with the whole interface, Category A checks of the declaration of scales, Spanish catalog, CI | 🚧 In review ([PR 5](https://github.com/ArchieJamDev/DataQualityLab/pull/5)) |
-| 2 | Integrity block with tests | 🔜 Next |
+| 2 | Integrity block: missing answers by item and respondent, out-of-range, non-integer and code values, duplicates, zero variance, rare categories, floor and ceiling, with tests | 🚧 In progress (branch `claude/fase-2-integridad`, stacked on PR 5) |
 | 3 | Response-quality block (careless wrappers) | 🔜 Planned |
 | 4 | Person fit: Gp normalized, U3p, lzp and simulated cut-offs, validated against PerFit | 🔜 Planned |
 | 5 | Convergence and saved columns | 🔜 Planned |

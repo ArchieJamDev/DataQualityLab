@@ -71,6 +71,7 @@
         bad_range = .("The lowest valid score (%s) must be below the highest valid score (%s). Correct the score range in Data."),
         bad_codes = .("The codes for missing values could not be read: %s. Write numbers separated by commas, for example -99, -9, 99."),
         bad_attention = .("The correct answer of the attention check %s could not be read: '%s'. Write one or more numbers separated by commas, for example 5 or 4, 5."),
+        text_items = .("These items hold text instead of numbers, so they cannot be scored: %s. Set them as numeric variables in jamovi's data view, or recode the labels into numbers."),
         none = .("none")
     ),
 
@@ -96,7 +97,13 @@
         neg_raw = .("These items are reversed before computing consistency and person-fit indices, so that a high score means the same thing on every item of the dimension. Longstring uses the raw responses, as the respondent saw them, because a run of identical answers is a property of the answer sheet, not of the construct."),
         neg_none = .("No item is declared as negatively worded, so every item is treated as positively worded (a higher score means more of the construct). If any dimension has negatively worded items, list them: otherwise consistency, synonym, antonym and person-fit indices treat attentive respondents as inconsistent."),
         h_codes = .("Codes for missing values: %s."),
-        codes_body = .("These codes are counted as suspicious and treated as missing in every index. They are never changed in your data. Leave the field empty if your data use only empty cells for missing values.")
+        codes_body = .("These codes are counted as suspicious and treated as missing in every index. They are never changed in your data. Leave the field empty if your data use only empty cells for missing values."),
+        h_person_miss = .("Respondents are flagged above %s%% of missing items."),
+        person_miss_body = .("A missing item is any answer that cannot be used: an empty cell, a missing-value code, an out-of-range score or text. Above this share, the indices of a respondent rest on too few answers. This is an operational criterion of the suite, not a published cut-off: lower it for short instruments, raise it when skipping items was allowed."),
+        h_floor_ceiling = .("Floor and ceiling effects are flagged above %s%% of usable answers."),
+        floor_ceiling_body = .("The criterion of Terwee et al. (2007). An item with many answers at the lowest or highest score separates respondents poorly at that end; it is a property of the item, not of the respondents, and it does not count as a signal against anyone."),
+        h_rare = .("A category is rare below %s%% of usable answers."),
+        rare_body = .("Unused categories count as rare. Rare categories make polytomous person-fit models and category-based indices unstable; consider whether adjacent categories should be merged in later analyses. This is an operational criterion.")
     ),
 
     # Methodological warnings shown above every result, only when they apply
@@ -108,11 +115,46 @@
         eo_short = .("Dimensions with fewer than 4 items are left out of even-odd consistency: %s."),
         eo_few_scales = .("Fewer than 3 dimensions are declared, so even-odd consistency is not computed: the correlation between the even and odd halves needs at least 3 pairs of dimension scores per person."),
         pf_short = .("Dimensions with fewer than 6 items are left out of person fit, because its statistics are unstable with so few items: %s."),
-        empty_scales = .("These dimensions have no items and are ignored: %s.")
+        empty_scales = .("These dimensions have no items and are ignored: %s."),
+        no_usable = .("These items have no usable answer, so every index leaves them out: %s."),
+        text_cells = .("%d cell(s) hold text that is not a number and are treated as missing, in: %s.")
+    ),
+
+    integrity = list(
+        flag_no_usable = .("no usable answers"),
+        flag_zero_var = .("no variability"),
+        flag_out_range = .("out of range"),
+        flag_non_int = .("non-integer"),
+        flag_text = .("text"),
+        flag_floor = .("floor"),
+        flag_ceiling = .("ceiling"),
+        flag_rare = .("rare categories"),
+        note_items = .("Missing: answers that cannot be used (empty cells, missing-value codes, out-of-range scores and text). Percentages of SD, modal category, floor and ceiling are over usable answers. Floor or ceiling flagged above %s%%; rare categories below %s%%, unused ones included."),
+        band_none = .("None"),
+        band_low = .("Up to %s%%"),
+        band_mid = .("More than %s%%, up to %s%%"),
+        band_high = .("More than %s%% (flagged)"),
+        note_persons = .("Rows above %s%% of missing items: %s."),
+        note_persons_none = .("No respondent is above %s%% of missing items."),
+        dup_id = .("Repeated ID"),
+        dup_rows = .("Identical answers"),
+        dup_group = .("Group %d"),
+        dup_none = .("None found"),
+        note_dup = .("Repeated ID: rows that share a respondent ID. Identical answers: rows with the same answer to every declared item (rows with no answer at all are left out). A duplicate may be a double submission or a data-entry error; check the rows before deciding."),
+        note_dup_noid = .("Identical answers: rows with the same answer to every declared item (rows with no answer at all are left out). Declare a respondent ID to check repeated IDs as well."),
+        key_missing = .("Missing answers: %s%% of all item answers cannot be used."),
+        key_persons = .("%d respondent(s) (%s%%) are above %s%% of missing items."),
+        key_persons_none = .("No respondent is above %s%% of missing items."),
+        key_dup_id = .("%d respondent ID(s) appear in more than one row."),
+        key_dup_rows = .("%d group(s) of rows have identical answers to every item."),
+        key_floor_ceiling = .("Floor or ceiling effect (above %s%% at one end): %s."),
+        key_zero_var = .("Items without variability: %s. They add nothing to any index of their dimension."),
+        key_out_range = .("%d out-of-range score(s), treated as missing, in: %s. Check the score range and the data entry."),
+        key_non_int = .("%d non-integer score(s) in: %s. Likert items should hold whole numbers; check the data entry.")
     ),
 
     dqscreen = list(
-        intro_line = .("Flags respondents whose answers deserve a second look, within each dimension; atypical does not mean invalid, and no case is ever deleted. What the analysis does and how to read each table: jamovi's help panel. Development version: for now only the declaration of dimensions is checked."),
+        intro_line = .("Flags respondents whose answers deserve a second look, within each dimension; atypical does not mean invalid, and no case is ever deleted. What the analysis does and how to read each table: jamovi's help panel. Development version: for now the declaration of dimensions and the integrity of the data are checked."),
         sum_cases = .("Respondents (rows)"),
         sum_scales = .("Dimensions"),
         sum_items = .("Items"),
@@ -123,6 +165,7 @@
         sum_id = .("Respondent ID"),
         sum_attention = .("Attention checks"),
         sum_time = .("Completion time"),
+        sum_missing = .("Missing answers (%)"),
         key_declared = .("Analysis summary: %d respondent(s), %d dimension(s) and %d item(s) declared."),
         interp_declared = .("The dimensions were declared correctly: every item belongs to exactly one dimension, and every negatively worded item belongs to a dimension. The screening blocks will be computed within each of these dimensions.")
     )

@@ -61,7 +61,7 @@ test_that("dqscreen fills the summary, warnings and record for a clean questionn
 test_that("dqscreen keeps the tables of later phases hidden", {
     data <- edgeQuestionnaire()
     a <- runAnalysis("dqscreen", data, scales = edgeScales(data))
-    for (name in c("intItems", "cqDescr", "pfDescr", "cases", "plotSignalsImg"))
+    for (name in c("cqDescr", "pfDescr", "cases", "plotSignalsImg"))
         expect_false(a$results$get(name)$visible)
 })
 
@@ -114,4 +114,62 @@ test_that("dqscreen treats every item as positively worded when none is listed",
     df <- a$results$summary$asDF
     expect_identical(df$value[df$element == "Negatively worded items (reversed)"], "none")
     expect_match(htmlText(a$results$choicesGuide), "treated as positively worded")
+})
+
+# -----------------------------------------------------------------------------
+# Block 1. Integrity (phase 2).
+# ES: Bloque 1. Integridad (fase 2).
+# -----------------------------------------------------------------------------
+
+test_that("dqscreen fills the integrity tables for a clean questionnaire", {
+    data <- edgeQuestionnaire()
+    data$id <- seq_len(nrow(data))
+    a <- runAnalysis("dqscreen", data, scales = edgeScales(data), negItems = edgeNegItems(), idVar = "id")
+    items <- a$results$intItems$asDF
+    expect_identical(nrow(items), 18L)
+    expect_true(all(items$missPct == 0))
+    persons <- a$results$intPersons$asDF
+    expect_identical(persons$n[1], 200L)
+    expect_true(a$results$intDuplicates$visible)
+    expect_identical(a$results$intDuplicates$asDF$type, "None found")
+    expect_false(a$results$intZeroVar$visible)
+    expect_match(htmlText(a$results$keySummary), "No respondent is above 20% of missing items")
+    expect_silent(parse(text = a$results$reproducibilityCode$content))
+})
+
+test_that("dqscreen reports missing codes, out-of-range scores, duplicates and zero variance", {
+    data <- edgeQuestionnaire()
+    data$id <- seq_len(nrow(data))
+    data$id[2] <- 1
+    data[5, 1:6] <- data[4, 1:6]
+    data[5, 7:18] <- data[4, 7:18]
+    data$s1_i1[10] <- -99
+    data$s1_i2[11] <- 8
+    data[12, 1:6] <- NA
+    data$s2_i1 <- 3
+    a <- runAnalysis("dqscreen", data, scales = edgeScales(data), idVar = "id")
+    items <- a$results$intItems$asDF
+    expect_identical(items$suspicious[items$item == "s1_i1"], 1L)
+    expect_identical(items$outRange[items$item == "s1_i2"], 1L)
+    expect_match(items$flag[items$item == "s2_i1"], "no variability")
+    dup <- a$results$intDuplicates$asDF
+    expect_true(all(c("Repeated ID", "Identical answers") %in% dup$type))
+    expect_identical(dup$rows[dup$type == "Repeated ID"], "1, 2")
+    expect_identical(dup$rows[dup$type == "Identical answers"], "4, 5")
+    expect_true(a$results$intZeroVar$visible)
+    # Row 12 misses 6 of 18 items (33%): above 20%.
+    # ES: La fila 12 pierde 6 de 18 ítems (33 %): supera el 20 %.
+    expect_match(a$results$intPersons$notes$rows$note, "12")
+    key <- htmlText(a$results$keySummary)
+    expect_match(key, "out-of-range")
+    expect_match(key, "Items without variability: s2\\_i1", fixed = TRUE)
+})
+
+test_that("dqscreen reads items stored as factors and rejects text-only items", {
+    data <- edgeQuestionnaire(scales = 1)
+    data$s1_i1 <- factor(data$s1_i1)
+    a <- runAnalysis("dqscreen", data, scales = edgeScales(data, scales = 1))
+    expect_identical(a$results$intItems$asDF$missPct[1], 0)
+    data$s1_i2 <- factor(rep(c("low", "high"), length.out = nrow(data)))
+    expect_error(runAnalysis("dqscreen", data, scales = edgeScales(data, scales = 1)), "s1_i2")
 })

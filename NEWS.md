@@ -6,6 +6,21 @@ step.
 
 ## Changes visible to users
 
+* Integrity block (phase 2), computed on the raw answers of every declared
+  item. *Integrity by item*: missing answers (empty cells, missing-value
+  codes, out-of-range scores and text), out-of-range, non-integer and
+  missing-code counts, SD, modal category, rare categories (unused ones
+  included) and floor and ceiling percentages (Terwee et al., 2007), with a
+  flag column. *Missing items per respondent*: four bands around the
+  threshold (20 % by default), with the flagged rows in a footnote.
+  *Duplicated IDs and identical rows*: repeated respondent IDs and groups of
+  rows with the same answer to every item. *Items without variability*:
+  shown only when one exists. The summary adds the overall % of missing
+  answers; the key findings, the applied interpretation, "About your
+  choices" and the reproducibility code cover the block. Items stored as
+  factors are read through their labels; an item that holds only text is
+  rejected with a message (Category A), and scattered text cells are counted
+  as missing with a warning.
 * New analysis *DataQuality Lab › Screening › Data Quality Screening*
   (`dqscreen`), installable as a .jmo. This first step lays out the whole
   interface of version 1: dimensions (subscales) declared as named groups of
@@ -50,6 +65,9 @@ step.
   generated `R/dqscreen.h.R` and `R/00jmv.R`, `jamovi/00refs.yaml` with
   every source of the specification, and the i18n catalog
   (`jamovi/i18n/catalog.pot`, `es.po`, `inst/i18n/es.json`).
+* `R/integrity-helpers.R`: `.dq_integrity()` and its formatters, pure
+  functions without jmvcore, with tests on pathological inputs
+  (`tests/testthat/test-integrity-helpers.R`).
 * `R/shared-helpers.R` with the `.dq_` plumbing ported from MokkenLab 1.0.5
   (translation, markdown for Text results, rows, capture, cache, plot settings, reproducibility
   record), `R/texts.R` and `R/scale-helpers.R` (declaration of scales and

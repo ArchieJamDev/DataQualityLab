@@ -21,8 +21,49 @@ msgstr ""
 msgid "%"
 msgstr ""
 
+#: R/texts.R
+msgid "%d cell(s) hold text that is not a number and are treated as missing, in: %s."
+msgstr ""
+
+#: R/texts.R
+msgid "%d group(s) of rows have identical answers to every item."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"%d non-integer score(s) in: %s. Likert items should hold whole numbers; "
+"check the data entry."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"%d out-of-range score(s), treated as missing, in: %s. Check the score range "
+"and the data entry."
+msgstr ""
+
+#: R/texts.R
+msgid "%d respondent ID(s) appear in more than one row."
+msgstr ""
+
+#: R/texts.R
+msgid "%d respondent(s) (%s%%) are above %s%% of missing items."
+msgstr ""
+
 #: dqscreen/options/plotAxisAngle/a45.title
 msgid "45 degrees"
+msgstr ""
+
+#: R/texts.R
+msgid "A category is rare below %s%% of usable answers."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"A missing item is any answer that cannot be used: an empty cell, a "
+"missing-value code, an out-of-range score or text. Above this share, the "
+"indices of a respondent rest on too few answers. This is an operational "
+"criterion of the suite, not a published cut-off: lower it for short "
+"instruments, raise it when skipping items was allowed."
 msgstr ""
 
 #: dqscreen/options/showChoicesGuide.title
@@ -73,6 +114,10 @@ msgstr ""
 
 #: dqscreen/options/showCaseTable.title
 msgid "Cases listed"
+msgstr ""
+
+#: R/texts.R
+msgid "ceiling"
 msgstr ""
 
 #: dqscreen/results/intItems.columns.title
@@ -292,15 +337,28 @@ msgid ""
 "Flags respondents whose answers deserve a second look, within each "
 "dimension; atypical does not mean invalid, and no case is ever deleted. What "
 "the analysis does and how to read each table: jamovi's help panel. "
-"Development version: for now only the declaration of dimensions is checked."
+"Development version: for now the declaration of dimensions and the integrity "
+"of the data are checked."
+msgstr ""
+
+#: R/texts.R
+msgid "floor"
 msgstr ""
 
 #: dqscreen/results/intItems.columns.title
 msgid "Floor (%)"
 msgstr ""
 
+#: R/texts.R
+msgid "Floor and ceiling effects are flagged above %s%% of usable answers."
+msgstr ""
+
 #: dqscreen/options/floorCeilPct.title
 msgid "Floor or ceiling above (%)"
+msgstr ""
+
+#: R/texts.R
+msgid "Floor or ceiling effect (above %s%% at one end): %s."
 msgstr ""
 
 #: dqscreen/options/pfIRTModel/gpcm.title
@@ -313,6 +371,10 @@ msgstr ""
 
 #: dqscreen/results/intDuplicates.columns.title
 msgid "Group"
+msgstr ""
+
+#: R/texts.R
+msgid "Group %d"
 msgstr ""
 
 #: dqscreen/options/lsCut/auto.title
@@ -345,6 +407,17 @@ msgstr ""
 
 #: dqscreen/results/cases.columns.title
 msgid "ID"
+msgstr ""
+
+#: R/texts.R
+msgid "Identical answers"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Identical answers: rows with the same answer to every declared item (rows "
+"with no answer at all are left out). Declare a respondent ID to check "
+"repeated IDs as well."
 msgstr ""
 
 #: dqscreen/results/cqDescr.columns.title
@@ -390,6 +463,12 @@ msgstr ""
 
 #: dqscreen/results/intZeroVar.title
 msgid "Items without variability"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Items without variability: %s. They add nothing to any index of their "
+"dimension."
 msgstr ""
 
 #: dqscreen/options/showKeySummary.title
@@ -472,6 +551,14 @@ msgstr ""
 msgid "Missing (%)"
 msgstr ""
 
+#: R/texts.R
+msgid "Missing answers (%)"
+msgstr ""
+
+#: R/texts.R
+msgid "Missing answers: %s%% of all item answers cannot be used."
+msgstr ""
+
 #: dqscreen/results/intPersons.columns.title
 msgid "Missing items"
 msgstr ""
@@ -480,8 +567,24 @@ msgstr ""
 msgid "Missing items per respondent"
 msgstr ""
 
+#: R/texts.R
+msgid ""
+"Missing: answers that cannot be used (empty cells, missing-value codes, "
+"out-of-range scores and text). Percentages of SD, modal category, floor and "
+"ceiling are over usable answers. Floor or ceiling flagged above %s%%; rare "
+"categories below %s%%, unused ones included."
+msgstr ""
+
 #: dqscreen/results/intItems.columns.title
 msgid "Modal category (%)"
+msgstr ""
+
+#: R/texts.R
+msgid "More than %s%% (flagged)"
+msgstr ""
+
+#: R/texts.R
+msgid "More than %s%%, up to %s%%"
 msgstr ""
 
 #: dqscreen/results/combos.title
@@ -530,6 +633,18 @@ msgid "No points of uncertainty were detected."
 msgstr ""
 
 #: R/texts.R
+msgid "No respondent is above %s%% of missing items."
+msgstr ""
+
+#: R/texts.R
+msgid "no usable answers"
+msgstr ""
+
+#: R/texts.R
+msgid "no variability"
+msgstr ""
+
+#: R/texts.R
 msgid "No warnings."
 msgstr ""
 
@@ -538,7 +653,19 @@ msgid "Non-integer"
 msgstr ""
 
 #: R/texts.R
+msgid "non-integer"
+msgstr ""
+
+#: R/texts.R
 msgid "none"
+msgstr ""
+
+#: R/texts.R
+msgid "None"
+msgstr ""
+
+#: R/texts.R
+msgid "None found"
 msgstr ""
 
 #: dqscreen/options/pfStats/Gp.title
@@ -555,6 +682,10 @@ msgstr ""
 
 #: dqscreen/results/intItems.columns.title
 msgid "Out of range"
+msgstr ""
+
+#: R/texts.R
+msgid "out of range"
 msgstr ""
 
 #: dqscreen/options/plotOverlap.title
@@ -628,8 +759,24 @@ msgstr ""
 msgid "Rare categories"
 msgstr ""
 
+#: R/texts.R
+msgid "rare categories"
+msgstr ""
+
 #: dqscreen/options/rareCatPct.title
 msgid "Rare category below (%)"
+msgstr ""
+
+#: R/texts.R
+msgid "Repeated ID"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Repeated ID: rows that share a respondent ID. Identical answers: rows with "
+"the same answer to every declared item (rows with no answer at all are left "
+"out). A duplicate may be a double submission or a data-entry error; check "
+"the rows before deciding."
 msgstr ""
 
 #: dqscreen/options/pfReps.title
@@ -659,6 +806,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "Respondents (rows)"
+msgstr ""
+
+#: R/texts.R
+msgid "Respondents are flagged above %s%% of missing items."
 msgstr ""
 
 #: dqscreen/results/plotSignalsImg.title
@@ -699,6 +850,10 @@ msgstr ""
 
 #: dqscreen/results/intDuplicates.columns.title
 msgid "Rows"
+msgstr ""
+
+#: R/texts.R
+msgid "Rows above %s%% of missing items: %s."
 msgstr ""
 
 #: dqscreen/results/ruleRates.columns.title
@@ -773,6 +928,10 @@ msgid "Tail level (α)"
 msgstr ""
 
 #: R/texts.R
+msgid "text"
+msgstr ""
+
+#: R/texts.R
 msgid ""
 "The codes for missing values could not be read: %s. Write numbers separated "
 "by commas, for example -99, -9, 99."
@@ -782,6 +941,14 @@ msgstr ""
 msgid ""
 "The correct answer of the attention check %s could not be read: '%s'. Write "
 "one or more numbers separated by commas, for example 5 or 4, 5."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"The criterion of Terwee et al. (2007). An item with many answers at the "
+"lowest or highest score separates respondents poorly at that end; it is a "
+"property of the item, not of the respondents, and it does not count as a "
+"signal against anyone."
 msgstr ""
 
 #: R/texts.R
@@ -831,6 +998,17 @@ msgid ""
 "the construct."
 msgstr ""
 
+#: R/texts.R
+msgid "These items have no usable answer, so every index leaves them out: %s."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"These items hold text instead of numbers, so they cannot be scored: %s. Set "
+"them as numeric variables in jamovi's data view, or recode the labels into "
+"numbers."
+msgstr ""
+
 #: dqscreen/results/cqDescr.columns.title
 msgid "Threshold"
 msgstr ""
@@ -846,6 +1024,18 @@ msgstr ""
 
 #: dqscreen/options/pfStats/U3p.title
 msgid "U3p"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Unused categories count as rare. Rare categories make polytomous person-fit "
+"models and category-based indices unstable; consider whether adjacent "
+"categories should be merged in later analyses. This is an operational "
+"criterion."
+msgstr ""
+
+#: R/texts.R
+msgid "Up to %s%%"
 msgstr ""
 
 #: R/texts.R
