@@ -632,18 +632,24 @@ verde.
 
 # 11. Methodological Library
 
-Teaching lives inside the analysis rather than in a separate library
-analysis: each table is preceded by a "How to read" block (option "How to
-read each table" in the Report Content box, off by default so the output
-stays compact) that says what the index measures, how it works, what values
-to expect and the most common misreading; an "About your choices" block
-explains every threshold and decision currently selected and when an
-alternative fits better; and the interpretation answers the four questions
-of §9. A methodological warnings block, shown only when it applies, sits at
-the top of the output, and one warning is always visible: atypical does not
-mean invalid, and no single rule justifies excluding a case. All of this is
-text in `texts.R` (sections `guide`, `choices`, `key`, `warn` and one per
-block), wrapped in `.()` and translated through jamovi's catalog (§12).
+Teaching is split by whether the text depends on the data (decision of
+2026-12-13, following jamovi's help panel, jamovi/jamovi PR 1932, and the
+review of ItemSemanticLab 1.0.4). Fixed text, the same for every dataset
+("How to read" each table, foundations, "Before you start", the long
+introduction), lives in the help panel: `jamovi/docs/index.md` and
+`jamovi/docs/dqscreen.md` (English, shown by jamovi 29), mirrored in
+`docs/ayuda/ayuda-es.md` and `docs/ayuda/ayuda-en.md`. The report keeps only
+dynamic text, as `Text` results (jamovi >= 28.11, hence `minApp: 28.14.0`),
+brief and switchable in the Report Content box: one line under the title,
+the key findings, "About your choices" (the thresholds and decisions
+currently selected), the warnings that apply to these data, the applied
+interpretation that answers the four questions of §9, and the method
+paragraph. One warning is always visible: atypical does not mean invalid,
+and no single rule justifies excluding a case. All report text is in
+`texts.R` (sections `key`, `choices`, `warnings` and one per analysis),
+wrapped in `.()` and translated through jamovi's catalog (§12); the help
+documents are translated by hand. The build workflow adds `jamovi/icons/`
+and `jamovi/docs/` to the .jmo, because jmvtools does not copy them.
 
 Every default threshold states its source: a published criterion where the
 literature fixes one, or an operational criterion declared as such where it

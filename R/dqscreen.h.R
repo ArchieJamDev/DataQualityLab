@@ -15,7 +15,6 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             timeVar = NULL,
             showKeySummary = TRUE,
             showChoicesGuide = TRUE,
-            showGuides = FALSE,
             showMethodText = TRUE,
             showRepro = TRUE,
             rcodeSelfContained = TRUE,
@@ -146,10 +145,6 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "showChoicesGuide",
                 showChoicesGuide,
                 default=TRUE)
-            private$..showGuides <- jmvcore::OptionBool$new(
-                "showGuides",
-                showGuides,
-                default=FALSE)
             private$..showMethodText <- jmvcore::OptionBool$new(
                 "showMethodText",
                 showMethodText,
@@ -425,7 +420,6 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..timeVar)
             self$.addOption(private$..showKeySummary)
             self$.addOption(private$..showChoicesGuide)
-            self$.addOption(private$..showGuides)
             self$.addOption(private$..showMethodText)
             self$.addOption(private$..showRepro)
             self$.addOption(private$..rcodeSelfContained)
@@ -484,7 +478,6 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         timeVar = function() private$..timeVar$value,
         showKeySummary = function() private$..showKeySummary$value,
         showChoicesGuide = function() private$..showChoicesGuide$value,
-        showGuides = function() private$..showGuides$value,
         showMethodText = function() private$..showMethodText$value,
         showRepro = function() private$..showRepro$value,
         rcodeSelfContained = function() private$..rcodeSelfContained$value,
@@ -542,7 +535,6 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..timeVar = NA,
         ..showKeySummary = NA,
         ..showChoicesGuide = NA,
-        ..showGuides = NA,
         ..showMethodText = NA,
         ..showRepro = NA,
         ..rcodeSelfContained = NA,
@@ -604,17 +596,13 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         keySummary = function() private$.items[["keySummary"]],
         choicesGuide = function() private$.items[["choicesGuide"]],
         summary = function() private$.items[["summary"]],
-        intGuide = function() private$.items[["intGuide"]],
         intItems = function() private$.items[["intItems"]],
         intPersons = function() private$.items[["intPersons"]],
         intDuplicates = function() private$.items[["intDuplicates"]],
         intZeroVar = function() private$.items[["intZeroVar"]],
-        cqGuide = function() private$.items[["cqGuide"]],
         cqDescr = function() private$.items[["cqDescr"]],
         cqSynPairs = function() private$.items[["cqSynPairs"]],
-        pfGuide = function() private$.items[["pfGuide"]],
         pfDescr = function() private$.items[["pfDescr"]],
-        convGuide = function() private$.items[["convGuide"]],
         cases = function() private$.items[["cases"]],
         ruleRates = function() private$.items[["ruleRates"]],
         overlap = function() private$.items[["overlap"]],
@@ -645,20 +633,19 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "scoreMin",
                     "scoreMax",
                     "missCodes")))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
-                name="intro",
-                title="Introduction"))
-            self$add(jmvcore::Html$new(
+                name="intro"))
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="warnings",
                 title="Methodological warnings"))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="keySummary",
                 title="Key findings",
                 visible="(showKeySummary)"))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="choicesGuide",
                 title="About your choices",
@@ -719,11 +706,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="value", 
                         `title`="Value", 
                         `type`="text"))))
-            self$add(jmvcore::Html$new(
-                options=options,
-                name="intGuide",
-                title="How to read integrity",
-                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="intItems",
@@ -874,11 +856,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="value", 
                         `title`="Only value", 
                         `type`="number"))))
-            self$add(jmvcore::Html$new(
-                options=options,
-                name="cqGuide",
-                title="How to read response quality",
-                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="cqDescr",
@@ -1020,11 +997,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="r", 
                         `title`="r", 
                         `type`="number"))))
-            self$add(jmvcore::Html$new(
-                options=options,
-                name="pfGuide",
-                title="How to read person fit",
-                visible="(showGuides && doPersonFit)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="pfDescr",
@@ -1083,11 +1055,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="flagPct", 
                         `title`="Flagged (%)", 
                         `type`="number"))))
-            self$add(jmvcore::Html$new(
-                options=options,
-                name="convGuide",
-                title="How to read convergence",
-                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="cases",
@@ -1538,16 +1505,16 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "plotLegend",
                     "plotAxisAngle",
                     "plotValueLabels")))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="interpretation",
                 title="Applied interpretation"))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="methodText",
                 title="Method paragraph",
                 visible="(showMethodText)"))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="reproducibility",
                 title="Reproducibility",
@@ -1595,7 +1562,6 @@ dqscreenBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param timeVar .
 #' @param showKeySummary .
 #' @param showChoicesGuide .
-#' @param showGuides .
 #' @param showMethodText .
 #' @param showRepro .
 #' @param rcodeSelfContained .
@@ -1648,22 +1614,18 @@ dqscreenBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$cacheStore} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$intro} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$warnings} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$keySummary} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$intro} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$warnings} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$keySummary} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$summary} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$intGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$intItems} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$intPersons} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$intDuplicates} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$intZeroVar} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$cqGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$cqDescr} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$cqSynPairs} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$pfGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$pfDescr} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$convGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$cases} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$ruleRates} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$overlap} \tab \tab \tab \tab \tab a table \cr
@@ -1672,9 +1634,9 @@ dqscreenBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$plotSignalsImg} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$plotMahalQQImg} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$plotOverlapImg} \tab \tab \tab \tab \tab an image \cr
-#'   \code{results$interpretation} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$methodText} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$reproducibility} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$interpretation} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$methodText} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$reproducibility} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a preformatted \cr
 #' }
 #'
@@ -1696,7 +1658,6 @@ dqscreen <- function(
     timeVar = NULL,
     showKeySummary = TRUE,
     showChoicesGuide = TRUE,
-    showGuides = FALSE,
     showMethodText = TRUE,
     showRepro = TRUE,
     rcodeSelfContained = TRUE,
@@ -1772,7 +1733,6 @@ dqscreen <- function(
         timeVar = timeVar,
         showKeySummary = showKeySummary,
         showChoicesGuide = showChoicesGuide,
-        showGuides = showGuides,
         showMethodText = showMethodText,
         showRepro = showRepro,
         rcodeSelfContained = rcodeSelfContained,

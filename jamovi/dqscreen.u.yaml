@@ -124,8 +124,6 @@ children:
       - type: CheckBox
         name: showChoicesGuide
       - type: CheckBox
-        name: showGuides
-      - type: CheckBox
         name: showMethodText
       - type: CheckBox
         name: showRepro

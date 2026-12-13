@@ -72,6 +72,43 @@ jobs:
           Get-ChildItem *.jmo
           if (-not (Get-ChildItem DataQualityLab_*.jmo)) { throw 'no .jmo was built' }
 
+      # jmvtools does not copy jamovi/icons or jamovi/docs into the .jmo,
+      # but jamovi reads the ribbon icon from <module>/icons/ (menuIcons in
+      # 0000.yaml, server.py module_menu_icon) and the help panel from
+      # <module>/docs/*.md (jamovi 29, jamovi/jamovi PR 1932). Without this
+      # step the menu shows no icon (seen by Archie on 2026-12-13); modules
+      # installed from the jamovi Library get both from the Library's build.
+      # ES: jmvtools no copia jamovi/icons ni jamovi/docs al .jmo, pero
+      # jamovi lee el icono de la cinta de <módulo>/icons/ y el panel de
+      # ayuda de <módulo>/docs/*.md. Sin este paso el menú no muestra el
+      # icono (lo vio Archie el 2026-12-13); los módulos instalados desde la
+      # biblioteca de jamovi reciben ambos de la compilación de la biblioteca.
+      - name: Add the ribbon icon and the help documents to the .jmo
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.IO.Compression
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $jmo = (Get-ChildItem DataQualityLab_*.jmo | Select-Object -First 1).FullName
+          $zip = [System.IO.Compression.ZipFile]::Open($jmo, 'Update')
+          try {
+            foreach ($dir in @('icons', 'docs')) {
+              foreach ($file in Get-ChildItem "jamovi/$dir" -File) {
+                $entry = "DataQualityLab/$dir/$($file.Name)"
+                $old = $zip.GetEntry($entry)
+                if ($old) { $old.Delete() }
+                [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $file.FullName, $entry) | Out-Null
+                Write-Host "added $entry"
+              }
+            }
+          } finally {
+            $zip.Dispose()
+          }
+          $zip = [System.IO.Compression.ZipFile]::OpenRead($jmo)
+          $names = $zip.Entries | ForEach-Object { $_.FullName }
+          $zip.Dispose()
+          if (-not ($names -contains 'DataQualityLab/icons/dataqualitylab.svg')) { throw 'the ribbon icon is not in the .jmo' }
+          if (-not ($names -contains 'DataQualityLab/docs/dqscreen.md')) { throw 'the help document is not in the .jmo' }
+
       - name: Upload the .jmo
         uses: actions/upload-artifact@v4
         with:

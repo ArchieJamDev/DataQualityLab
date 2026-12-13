@@ -16,7 +16,7 @@ description: >
   a filter. Full manual and worked examples:
   https://imetric.es/index.php/en/dataqualitylab
 usesNative: false
-minApp: 1.0.8
+minApp: 28.14.0
 menuIcons:
   DataQuality Lab: icons/dataqualitylab.svg
 analyses:

@@ -11,23 +11,11 @@
             "-99, -9, 99, 999": [
                 "-99, -9, 99, 999"
             ],
-            ".001": [
-                ".001"
-            ],
-            ".01": [
-                ".01"
-            ],
-            ".05": [
-                ".05"
-            ],
             "%": [
                 "%"
             ],
             "45 degrees": [
                 "45 grados"
-            ],
-            "A one-line summary of the results below, each line naming the section it comes from. Read the sections for the details and the reasons.": [
-                "Un resumen de una línea de los resultados de abajo; cada línea nombra la sección de la que proviene. Lea las secciones para ver los detalles y las razones."
             ],
             "About your choices": [
                 "Acerca de sus elecciones"
@@ -58,9 +46,6 @@
             ],
             "Attention Checks (Optional)": [
                 "Ítems de atención (opcional)"
-            ],
-            "Atypical does not mean invalid. DataQualityLab flags respondents for review; no single rule justifies excluding a case, and no case is ever deleted, imputed or recoded in your data.": [
-                "Atípico no significa inválido. DataQualityLab marca personas para revisar; ninguna regla sola justifica excluir un caso, y ningún caso se borra, imputa ni recodifica en sus datos."
             ],
             "Bottom": [
                 "Abajo"
@@ -100,9 +85,6 @@
             ],
             "Data Quality Screening": [
                 "Cribado de calidad de datos"
-            ],
-            "Data Quality Screening checks questionnaire data before you analyze them. Within each declared dimension it reviews four blocks: the integrity of the data file (missing values, out-of-range scores, suspicious codes, duplicates, items without variance), careless responding (longstring, response variability, even-odd consistency, psychometric synonyms and antonyms, Mahalanobis distance, attention checks), person fit (response patterns that do not fit how the rest of the sample answered) and the convergence of these signals.": [
-                "El cribado de calidad de datos revisa los datos de un cuestionario antes de analizarlos. Dentro de cada dimensión declarada revisa cuatro bloques: la integridad del archivo de datos (valores perdidos, puntajes fuera de rango, códigos sospechosos, duplicados, ítems sin varianza), la respuesta descuidada (longstring, variabilidad de respuesta, consistencia par-impar, sinónimos y antónimos psicométricos, distancia de Mahalanobis, ítems de atención), el ajuste persona (patrones de respuesta que no encajan con cómo respondió el resto de la muestra) y la convergencia de estas señales."
             ],
             "DataQuality Lab": [
                 "DataQuality Lab"
@@ -145,9 +127,6 @@
             ],
             "Duplicated IDs and identical rows": [
                 "ID duplicados y filas idénticas"
-            ],
-            "Each decision below is explained for the option currently selected, with guidance on when an alternative would fit your data better.": [
-                "Cada decisión de abajo se explica para la opción seleccionada, con orientación sobre cuándo otra alternativa se ajustaría mejor a sus datos."
             ],
             "Element": [
                 "Elemento"
@@ -206,6 +185,9 @@
             "Flagged respondents": [
                 "Personas marcadas"
             ],
+            "Flags respondents whose answers deserve a second look, within each dimension; atypical does not mean invalid, and no case is ever deleted. What the analysis does and how to read each table: jamovi's help panel. Development version: for now only the declaration of dimensions is checked.": [
+                "Marca, dentro de cada dimensión, a las personas cuyas respuestas merecen una segunda mirada; atípico no significa inválido, y ningún caso se borra nunca. Qué hace el análisis y cómo leer cada tabla: panel de ayuda de jamovi. Versión en desarrollo: por ahora solo se comprueba la declaración de dimensiones."
+            ],
             "Floor (%)": [
                 "Suelo (%)"
             ],
@@ -242,21 +224,6 @@
             "Horizontal": [
                 "Horizontal"
             ],
-            "How to read convergence": [
-                "Cómo leer la convergencia"
-            ],
-            "How to read each table": [
-                "Cómo leer cada tabla"
-            ],
-            "How to read integrity": [
-                "Cómo leer la integridad"
-            ],
-            "How to read person fit": [
-                "Cómo leer el ajuste persona"
-            ],
-            "How to read response quality": [
-                "Cómo leer la calidad de respuesta"
-            ],
             "ID": [
                 "ID"
             ],
@@ -271,9 +238,6 @@
             ],
             "Intra-individual response variability (IRV)": [
                 "Variabilidad intraindividual de respuesta (IRV)"
-            ],
-            "Introduction": [
-                "Introducción"
             ],
             "IRT model for lzp": [
                 "Modelo TRI para lzp"
@@ -365,9 +329,6 @@
             "Most frequent combinations of rules": [
                 "Combinaciones de reglas más frecuentes"
             ],
-            "N": [
-                "N"
-            ],
             "N evaluable": [
                 "N evaluable"
             ],
@@ -394,9 +355,6 @@
             ],
             "No points of uncertainty were detected.": [
                 "No se detectaron puntos de incertidumbre."
-            ],
-            "No single index proves that a respondent answered carelessly. The analysis counts how many families of signals agree for each respondent and proposes a review priority: none, low, medium or high. Nothing is ever deleted from your data: the analysis flags, explains and, if you ask for it, saves columns you can use as a filter.": [
-                "Ningún índice por sí solo prueba que una persona respondió sin cuidado. El análisis cuenta cuántas familias de señales coinciden en cada persona y propone una prioridad de revisión: ninguna, baja, media o alta. Nunca se borra nada de sus datos: el análisis marca, explica y, si usted lo pide, guarda columnas que puede usar como filtro."
             ],
             "No warnings.": [
                 "No hay advertencias."
@@ -466,9 +424,6 @@
             ],
             "Psychometric synonyms": [
                 "Sinónimos psicométricos"
-            ],
-            "r": [
-                "r"
             ],
             "Rare categories": [
                 "Categorías escasas"
@@ -599,14 +554,8 @@
             "These items are reversed before computing consistency and person-fit indices, so that a high score means the same thing on every item of the dimension. Longstring uses the raw responses, as the respondent saw them, because a run of identical answers is a property of the answer sheet, not of the construct.": [
                 "Estos ítems se invierten antes de calcular los índices de consistencia y de ajuste persona, para que un puntaje alto signifique lo mismo en todos los ítems de la dimensión. Longstring usa las respuestas en bruto, tal como las vio la persona, porque una racha de respuestas idénticas es una propiedad de la hoja de respuestas, no del constructo."
             ],
-            "This is a development version of DataQualityLab: the integrity, response-quality, person-fit and convergence blocks are added one at a time, so only the declaration of dimensions is checked for now.": [
-                "Esta es una versión en desarrollo de DataQualityLab: los bloques de integridad, calidad de respuesta, ajuste persona y convergencia se agregan uno a uno, así que por ahora solo se comprueba la declaración de dimensiones."
-            ],
             "Threshold": [
                 "Umbral"
-            ],
-            "To begin, declare at least one dimension with its items, in questionnaire order; if the instrument measures a single dimension, declare only that one. Then list the negatively worded items, if any, and check the valid score range in Data.": [
-                "Para empezar, declare al menos una dimensión con sus ítems, en el orden del cuestionario; si el instrumento mide una sola dimensión, declare solo esa. Luego indique los ítems redactados en negativo, si los hay, y revise el rango válido de puntajes en Datos."
             ],
             "Top": [
                 "Arriba"
@@ -634,9 +583,6 @@
             ],
             "Warnings": [
                 "Advertencias"
-            ],
-            "What DataQualityLab does": [
-                "Qué hace DataQualityLab"
             ],
             "Width (0 = automatic)": [
                 "Ancho (0 = automático)"

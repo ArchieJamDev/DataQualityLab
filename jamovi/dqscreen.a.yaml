@@ -158,15 +158,13 @@ options:
     type: Bool
     default: true
 
-  # Teaching blocks before each table; off by default to keep the output
-  # short.
-  # ES: Bloques didácticos antes de cada tabla; apagados por defecto para que
-  # la salida sea breve.
-  - name: showGuides
-    title: How to read each table
-    type: Bool
-    default: false
-
+  # The fixed teaching text ("How to read" each table, the foundations of
+  # every index) lives in the help panel, jamovi/docs/dqscreen.md, not in the
+  # results, so there is no showGuides option (decision of 2026-12-13).
+  # ES: El texto didáctico fijo ("Cómo leer" cada tabla, los fundamentos de
+  # cada índice) vive en el panel de ayuda, jamovi/docs/dqscreen.md, no en
+  # los resultados, así que no hay opción showGuides (decisión del
+  # 2026-12-13).
   - name: showMethodText
     title: Method paragraph
     type: Bool

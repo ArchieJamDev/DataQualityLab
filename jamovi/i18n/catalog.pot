@@ -12,18 +12,6 @@ msgstr ""
 msgid "-99, -9, 99, 999"
 msgstr ""
 
-#: dqscreen/options/mahalAlpha/a001.title
-msgid ".001"
-msgstr ""
-
-#: dqscreen/options/mahalAlpha/a01.title
-msgid ".01"
-msgstr ""
-
-#: dqscreen/options/mahalAlpha/a05.title
-msgid ".05"
-msgstr ""
-
 #: dqscreen/ui[3]/personMissPct.suffix
 #: dqscreen/ui[3]/rareCatPct.suffix
 #: dqscreen/ui[3]/floorCeilPct.suffix
@@ -37,11 +25,6 @@ msgstr ""
 msgid "45 degrees"
 msgstr ""
 
-#: R/texts.R
-msgid "A one-line summary of the results below, each line naming the section it comes from. Read the sections for the details and the reasons."
-msgstr ""
-
-#: R/texts.R
 #: dqscreen/options/showChoicesGuide.title
 #: dqscreen/results/choicesGuide.title
 msgid "About your choices"
@@ -71,7 +54,6 @@ msgstr ""
 msgid "Analysis summary: %d respondent(s), %d dimension(s) and %d item(s) declared."
 msgstr ""
 
-#: R/texts.R
 #: dqscreen/results/interpretation.title
 msgid "Applied interpretation"
 msgstr ""
@@ -83,10 +65,6 @@ msgstr ""
 
 #: dqscreen/ui[0][3].label
 msgid "Attention Checks (Optional)"
-msgstr ""
-
-#: R/texts.R
-msgid "Atypical does not mean invalid. DataQualityLab flags respondents for review; no single rule justifies excluding a case, and no case is ever deleted, imputed or recoded in your data."
 msgstr ""
 
 #: dqscreen/options/plotLegend/bottom.title
@@ -148,10 +126,6 @@ msgstr ""
 msgid "Data Quality Screening"
 msgstr ""
 
-#: R/texts.R
-msgid "Data Quality Screening checks questionnaire data before you analyze them. Within each declared dimension it reviews four blocks: the integrity of the data file (missing values, out-of-range scores, suspicious codes, duplicates, items without variance), careless responding (longstring, response variability, even-odd consistency, psychometric synonyms and antonyms, Mahalanobis distance, attention checks), person fit (response patterns that do not fit how the rest of the sample answered) and the convergence of these signals."
-msgstr ""
-
 #: package.title
 #: package/analyses/dqscreen.menuGroup
 #: dqscreen/options.menuGroup
@@ -163,7 +137,15 @@ msgid "DataQualityLab %s, careless %s, mirt %s, %s; run on %s."
 msgstr ""
 
 #: package.description
-msgid "DataQualityLab screens questionnaire data before analysis, with evidence-based guidance and interpretation for every result. It checks the integrity of the data file, computes careless-responding indices with the careless package and polytomous person fit within each declared dimension, and counts how many families of signals agree for each respondent to propose a review priority. It never deletes a case: it flags, explains and saves columns that can be used as a filter. Full manual and worked examples: https://imetric.es/index.php/en/dataqualitylab"
+msgid ""
+"DataQualityLab screens questionnaire data before analysis, with "
+"evidence-based guidance and interpretation for every result. It checks the "
+"integrity of the data file, computes careless-responding indices with the "
+"careless package and polytomous person fit within each declared dimension, "
+"and counts how many families of signals agree for each respondent to propose "
+"a review priority. It never deletes a case: it flags, explains and saves "
+"columns that can be used as a filter. Full manual and worked examples: "
+"https://imetric.es/index.php/en/dataqualitylab"
 msgstr ""
 
 #: dqscreen/ui[6].label
@@ -197,7 +179,9 @@ msgid "Dimensions with fewer than 4 items are left out of even-odd consistency: 
 msgstr ""
 
 #: R/texts.R
-msgid "Dimensions with fewer than 6 items are left out of person fit, because its statistics are unstable with so few items: %s."
+msgid ""
+"Dimensions with fewer than 6 items are left out of person fit, because its "
+"statistics are unstable with so few items: %s."
 msgstr ""
 
 #: dqscreen/options/plotIndex.title
@@ -217,10 +201,6 @@ msgstr ""
 msgid "Duplicated IDs and identical rows"
 msgstr ""
 
-#: R/texts.R
-msgid "Each decision below is explained for the option currently selected, with guidance on when an alternative would fit your data better."
-msgstr ""
-
 #: dqscreen/results/summary.columns.title
 msgid "Element"
 msgstr ""
@@ -230,7 +210,9 @@ msgid "Equivalent R code"
 msgstr ""
 
 #: R/shared-helpers.R
-msgid "Equivalent R code (the same calls this analysis made, with its current options):"
+msgid ""
+"Equivalent R code (the same calls this analysis made, with its current "
+"options):"
 msgstr ""
 
 #: dqscreen/options/doEvenOdd.title
@@ -238,7 +220,11 @@ msgid "Even-odd consistency"
 msgstr ""
 
 #: R/texts.R
-msgid "Every item is checked against this range: a score outside it is counted as out of range, and the reversal of negatively worded items uses it (lowest + highest - score). In version 1 every item shares one range; if your dimensions use different response formats, screen them in separate runs."
+msgid ""
+"Every item is checked against this range: a score outside it is counted as "
+"out of range, and the reversal of negatively worded items uses it (lowest + "
+"highest - score). In version 1 every item shares one range; if your "
+"dimensions use different response formats, screen them in separate runs."
 msgstr ""
 
 #: dqscreen/results/ruleRates.columns.title
@@ -246,7 +232,10 @@ msgid "Family"
 msgstr ""
 
 #: R/texts.R
-msgid "Fewer than 3 dimensions are declared, so even-odd consistency is not computed: the correlation between the even and odd halves needs at least 3 pairs of dimension scores per person."
+msgid ""
+"Fewer than 3 dimensions are declared, so even-odd consistency is not "
+"computed: the correlation between the even and odd halves needs at least 3 "
+"pairs of dimension scores per person."
 msgstr ""
 
 #: R/texts.R
@@ -298,6 +287,14 @@ msgstr ""
 msgid "Flagged respondents"
 msgstr ""
 
+#: R/texts.R
+msgid ""
+"Flags respondents whose answers deserve a second look, within each "
+"dimension; atypical does not mean invalid, and no case is ever deleted. What "
+"the analysis does and how to read each table: jamovi's help panel. "
+"Development version: for now only the declaration of dimensions is checked."
+msgstr ""
+
 #: dqscreen/results/intItems.columns.title
 msgid "Floor (%)"
 msgstr ""
@@ -346,26 +343,6 @@ msgstr ""
 msgid "Horizontal"
 msgstr ""
 
-#: dqscreen/results/convGuide.title
-msgid "How to read convergence"
-msgstr ""
-
-#: dqscreen/options/showGuides.title
-msgid "How to read each table"
-msgstr ""
-
-#: dqscreen/results/intGuide.title
-msgid "How to read integrity"
-msgstr ""
-
-#: dqscreen/results/pfGuide.title
-msgid "How to read person fit"
-msgstr ""
-
-#: dqscreen/results/cqGuide.title
-msgid "How to read response quality"
-msgstr ""
-
 #: dqscreen/results/cases.columns.title
 msgid "ID"
 msgstr ""
@@ -384,10 +361,6 @@ msgstr ""
 
 #: dqscreen/options/doIRV.title
 msgid "Intra-individual response variability (IRV)"
-msgstr ""
-
-#: dqscreen/results/intro.title
-msgid "Introduction"
 msgstr ""
 
 #: dqscreen/options/pfIRTModel.title
@@ -419,7 +392,6 @@ msgstr ""
 msgid "Items without variability"
 msgstr ""
 
-#: R/texts.R
 #: dqscreen/options/showKeySummary.title
 #: dqscreen/results/keySummary.title
 msgid "Key findings"
@@ -487,7 +459,6 @@ msgstr ""
 msgid "Method paragraph"
 msgstr ""
 
-#: R/texts.R
 #: dqscreen/results/warnings.title
 msgid "Methodological warnings"
 msgstr ""
@@ -515,12 +486,6 @@ msgstr ""
 
 #: dqscreen/results/combos.title
 msgid "Most frequent combinations of rules"
-msgstr ""
-
-#: dqscreen/results/intPersons.columns.title
-#: dqscreen/results/ruleRates.columns.title
-#: dqscreen/results/combos.columns.title
-msgid "N"
 msgstr ""
 
 #: dqscreen/results/pfDescr.columns.title
@@ -552,15 +517,16 @@ msgid "No findings to report."
 msgstr ""
 
 #: R/texts.R
-msgid "No item is declared as negatively worded, so every item is treated as positively worded (a higher score means more of the construct). If any dimension has negatively worded items, list them: otherwise consistency, synonym, antonym and person-fit indices treat attentive respondents as inconsistent."
+msgid ""
+"No item is declared as negatively worded, so every item is treated as "
+"positively worded (a higher score means more of the construct). If any "
+"dimension has negatively worded items, list them: otherwise consistency, "
+"synonym, antonym and person-fit indices treat attentive respondents as "
+"inconsistent."
 msgstr ""
 
 #: R/texts.R
 msgid "No points of uncertainty were detected."
-msgstr ""
-
-#: R/texts.R
-msgid "No single index proves that a respondent answered carelessly. The analysis counts how many families of signals agree for each respondent and proposes a review priority: none, low, medium or high. Nothing is ever deleted from your data: the analysis flags, explains and, if you ask for it, saves columns you can use as a filter."
 msgstr ""
 
 #: R/texts.R
@@ -658,10 +624,6 @@ msgstr ""
 msgid "Psychometric synonyms"
 msgstr ""
 
-#: dqscreen/results/cqSynPairs.columns.title
-msgid "r"
-msgstr ""
-
 #: dqscreen/results/intItems.columns.title
 msgid "Rare categories"
 msgstr ""
@@ -678,7 +640,6 @@ msgstr ""
 msgid "Report Content"
 msgstr ""
 
-#: R/shared-helpers.R
 #: dqscreen/results/reproducibility.title
 msgid "Reproducibility"
 msgstr ""
@@ -764,7 +725,12 @@ msgstr ""
 
 #: package/analyses/dqscreen.description
 #: dqscreen/options.description.main
-msgid "Screens questionnaire data within each declared dimension: integrity of the data file, careless-responding indices, polytomous person fit and the convergence of these signals into a review priority per respondent, with saved columns and plain-language interpretation. No case is ever deleted, imputed or recoded."
+msgid ""
+"Screens questionnaire data within each declared dimension: integrity of the "
+"data file, careless-responding indices, polytomous person fit and the "
+"convergence of these signals into a review priority per respondent, with "
+"saved columns and plain-language interpretation. No case is ever deleted, "
+"imputed or recoded."
 msgstr ""
 
 #: dqscreen/results/intItems.columns.title
@@ -807,31 +773,49 @@ msgid "Tail level (α)"
 msgstr ""
 
 #: R/texts.R
-msgid "The codes for missing values could not be read: %s. Write numbers separated by commas, for example -99, -9, 99."
+msgid ""
+"The codes for missing values could not be read: %s. Write numbers separated "
+"by commas, for example -99, -9, 99."
 msgstr ""
 
 #: R/texts.R
-msgid "The correct answer of the attention check %s could not be read: '%s'. Write one or more numbers separated by commas, for example 5 or 4, 5."
+msgid ""
+"The correct answer of the attention check %s could not be read: '%s'. Write "
+"one or more numbers separated by commas, for example 5 or 4, 5."
 msgstr ""
 
 #: R/texts.R
-msgid "The dimensions were declared correctly: every item belongs to exactly one dimension, and every negatively worded item belongs to a dimension. The screening blocks will be computed within each of these dimensions."
+msgid ""
+"The dimensions were declared correctly: every item belongs to exactly one "
+"dimension, and every negatively worded item belongs to a dimension. The "
+"screening blocks will be computed within each of these dimensions."
 msgstr ""
 
 #: R/texts.R
-msgid "The following items are declared in more than one dimension: %s. Every index is computed within one construct, so each item must belong to exactly one dimension. Remove the repeated items from all but one dimension."
+msgid ""
+"The following items are declared in more than one dimension: %s. Every index "
+"is computed within one construct, so each item must belong to exactly one "
+"dimension. Remove the repeated items from all but one dimension."
 msgstr ""
 
 #: R/texts.R
-msgid "The following negatively worded items do not belong to any declared dimension: %s. Reversal only makes sense within a dimension. Add them to their dimension, or remove them from Negatively worded items."
+msgid ""
+"The following negatively worded items do not belong to any declared "
+"dimension: %s. Reversal only makes sense within a dimension. Add them to "
+"their dimension, or remove them from Negatively worded items."
 msgstr ""
 
 #: R/texts.R
-msgid "The lowest valid score (%s) must be below the highest valid score (%s). Correct the score range in Data."
+msgid ""
+"The lowest valid score (%s) must be below the highest valid score (%s). "
+"Correct the score range in Data."
 msgstr ""
 
 #: R/texts.R
-msgid "These codes are counted as suspicious and treated as missing in every index. They are never changed in your data. Leave the field empty if your data use only empty cells for missing values."
+msgid ""
+"These codes are counted as suspicious and treated as missing in every index. "
+"They are never changed in your data. Leave the field empty if your data use "
+"only empty cells for missing values."
 msgstr ""
 
 #: R/texts.R
@@ -839,19 +823,16 @@ msgid "These dimensions have no items and are ignored: %s."
 msgstr ""
 
 #: R/texts.R
-msgid "These items are reversed before computing consistency and person-fit indices, so that a high score means the same thing on every item of the dimension. Longstring uses the raw responses, as the respondent saw them, because a run of identical answers is a property of the answer sheet, not of the construct."
-msgstr ""
-
-#: R/texts.R
-msgid "This is a development version of DataQualityLab: the integrity, response-quality, person-fit and convergence blocks are added one at a time, so only the declaration of dimensions is checked for now."
+msgid ""
+"These items are reversed before computing consistency and person-fit "
+"indices, so that a high score means the same thing on every item of the "
+"dimension. Longstring uses the raw responses, as the respondent saw them, "
+"because a run of identical answers is a property of the answer sheet, not of "
+"the construct."
 msgstr ""
 
 #: dqscreen/results/cqDescr.columns.title
 msgid "Threshold"
-msgstr ""
-
-#: R/texts.R
-msgid "To begin, declare at least one dimension with its items, in questionnaire order; if the instrument measures a single dimension, declare only that one. Then list the negatively worded items, if any, and check the valid score range in Data."
 msgstr ""
 
 #: dqscreen/options/plotLegend/top.title
@@ -889,10 +870,6 @@ msgstr ""
 
 #: R/texts.R
 msgid "Warnings"
-msgstr ""
-
-#: R/texts.R
-msgid "What DataQualityLab does"
 msgstr ""
 
 #: dqscreen/options/plotWidth.title

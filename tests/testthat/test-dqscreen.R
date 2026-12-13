@@ -29,14 +29,14 @@
 # Cada fase posterior agrega las pruebas de su bloque.
 # -----------------------------------------------------------------------------
 
-test_that("dqscreen shows the introduction until a scale has items", {
+test_that("dqscreen shows the one-line introduction and nothing else until a dimension has items", {
     data <- edgeQuestionnaire()
     data$id <- seq_len(nrow(data))
     # A respondent ID keeps one column in the data jamovi sends.
     # ES: Un ID de persona mantiene una columna en los datos que envía jamovi.
     a <- runAnalysis("dqscreen", data, idVar = "id")
-    expect_match(htmlText(a$results$intro), "What DataQualityLab does")
-    expect_match(htmlText(a$results$intro), "declare at least one dimension")
+    expect_match(htmlText(a$results$intro), "help panel")
+    expect_false(a$results$warnings$visible)
     expect_length(a$results$summary$rowKeys, 0)
 })
 
@@ -47,10 +47,12 @@ test_that("dqscreen fills the summary, warnings and record for a clean questionn
     expect_identical(df$value[df$element == "Respondents (rows)"], "200")
     expect_identical(df$value[df$element == "Dimensions"], "3")
     expect_identical(df$value[df$element == "Items"], "18")
-    expect_match(htmlText(a$results$warnings), "Atypical does not mean invalid")
+    expect_match(htmlText(a$results$intro), "atypical does not mean invalid")
+    # No warning applies to three dimensions of six items.
+    # ES: Ningún aviso aplica a tres dimensiones de seis ítems.
+    expect_false(a$results$warnings$visible)
     expect_match(htmlText(a$results$keySummary), "3 dimension")
     expect_match(a$results$reproducibilityCode$content, "scales <- list(", fixed = TRUE)
-    expect_false(a$results$intro$visible)
     # The code of the record parses.
     # ES: El código del registro se puede analizar.
     expect_silent(parse(text = a$results$reproducibilityCode$content))

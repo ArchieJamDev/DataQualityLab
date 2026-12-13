@@ -86,9 +86,9 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # ES: Resultados de los bloques que llenan las fases siguientes de la
         # construcción. Quedan ocultos hasta que su bloque se implementa; cada
         # fase quita sus nombres de esta lista.
-        .pending = c("intGuide", "intItems", "intPersons", "intDuplicates", "intZeroVar",
-                     "cqGuide", "cqDescr", "cqSynPairs", "pfGuide", "pfDescr",
-                     "convGuide", "cases", "ruleRates", "overlap", "combos",
+        .pending = c("intItems", "intPersons", "intDuplicates", "intZeroVar",
+                     "cqDescr", "cqSynPairs", "pfDescr",
+                     "cases", "ruleRates", "overlap", "combos",
                      "plotIndexes", "plotSignalsImg", "plotMahalQQImg", "plotOverlapImg",
                      "methodText"),
 
@@ -117,15 +117,17 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
             spec <- .dq_scale_spec(self$options$scales, self$options$negItems)
 
-            # The introduction is the empty state: the first item assigned
-            # replaces it with results, so it never stays above them.
-            # ES: La introducción es el estado vacío: el primer ítem asignado
-            # la reemplaza por resultados, así que nunca queda sobre ellos.
+            # One line under the title, always: what the analysis does and
+            # where to read more. The full introduction is in the help panel
+            # (jamovi/docs/dqscreen.md).
+            # ES: Una línea bajo el título, siempre: qué hace el análisis y
+            # dónde leer más. La introducción completa está en el panel de
+            # ayuda (jamovi/docs/dqscreen.md).
+            self$results$intro$setContent(.dq_md_paragraphs(txt("dqscreen", "intro_line")))
             if (length(spec$all) == 0) {
-                self$results$intro$setContent(.dq_html_block(txt("dqscreen", "intro_title"), txt("dqscreen", "intro")))
+                self$results$warnings$setVisible(FALSE)
                 return()
             }
-            self$results$intro$setVisible(FALSE)
             private$.key <- list(findings = character(0), uncertain = character(0), warnings = character(0))
 
             # -----------------------------------------------------------------
@@ -163,8 +165,7 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 self$results$choicesGuide$setContent(private$.choices(lang, spec, codes))
             private$.addKey("findings", sprintf(txt("dqscreen", "key_declared"),
                                                 nrow(self$data), length(spec$labels), length(spec$all)))
-            self$results$interpretation$setContent(
-                .dq_html_block(txt("common", "interp_title"), txt("dqscreen", "interp_declared")))
+            self$results$interpretation$setContent(.dq_md_paragraphs(txt("dqscreen", "interp_declared")))
             if (isTRUE(self$options$showKeySummary))
                 self$results$keySummary$setContent(.dq_key_summary(lang, private$.key))
             if (isTRUE(self$options$showRepro))
@@ -193,7 +194,7 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         .fillWarnings = function(lang, spec) {
             txt <- function(key) .dq_text(lang, "warnings", key)
             short <- .dq_short_scales(spec)
-            items <- c(txt("central"), txt("in_development"))
+            items <- character(0)
             if (length(spec$empty) > 0)
                 items <- c(items, sprintf(txt("empty_scales"), paste(spec$empty, collapse = ", ")))
             if (isTRUE(self$options$doEvenOdd)) {
@@ -204,9 +205,14 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             }
             if (isTRUE(self$options$doPersonFit) && length(short$person_fit) > 0)
                 items <- c(items, sprintf(txt("pf_short"), paste(short$person_fit, collapse = ", ")))
-            self$results$warnings$setContent(
-                .dq_html_block(.dq_text(lang, "common", "warnings_title"), .dq_html_list(items), raw = TRUE))
-            private$.addKey("warnings", items[-(1:2)])
+            # Only warnings that apply to these data and options; the
+            # general caveats are in the help panel.
+            # ES: Solo los avisos que aplican a estos datos y opciones; las
+            # advertencias generales están en el panel de ayuda.
+            self$results$warnings$setVisible(length(items) > 0)
+            if (length(items) > 0)
+                self$results$warnings$setContent(.dq_md_list(items))
+            private$.addKey("warnings", items)
         },
 
         .fillSummary = function(lang, spec, codes, attention) {
@@ -257,7 +263,7 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                       paste0("scoreRange <- c(", self$options$scoreMin, ", ", self$options$scoreMax, ")"),
                       paste0("missCodes <- c(", paste(codes$codes, collapse = ", "), ")"))
             block <- .dq_repro_block(lang, code)
-            self$results$reproducibility$setContent(block$html)
+            self$results$reproducibility$setContent(block$text)
             self$results$reproducibilityCode$setContent(block$code)
         },
 

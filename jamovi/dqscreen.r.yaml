@@ -47,26 +47,33 @@ items:
       - scoreMax
       - missCodes
 
+  # One line under the title of the analysis: what it does and where to read
+  # more. The full introduction and every fixed teaching text live in the
+  # help panel (jamovi/docs/dqscreen.md); the report keeps only text that
+  # depends on the data and the options (decision of 2026-12-13).
+  # ES: Una línea bajo el título del análisis: qué hace y dónde leer más. La
+  # introducción completa y todo texto didáctico fijo viven en el panel de
+  # ayuda (jamovi/docs/dqscreen.md); el informe conserva solo el texto que
+  # depende de los datos y de las opciones (decisión del 2026-12-13).
   - name: intro
-    title: Introduction
-    type: Html
+    type: Text
 
-  # Active methodological warnings, above every result. The central one,
-  # "atypical does not mean invalid", is always shown once scales are declared.
-  # ES: Avisos metodológicos activos, sobre todos los resultados. El central,
-  # "atípico no significa inválido", se muestra siempre que haya escalas.
+  # Methodological warnings that apply to these data and options, above every
+  # result; hidden when none applies.
+  # ES: Avisos metodológicos que aplican a estos datos y opciones, sobre todos
+  # los resultados; oculto cuando no aplica ninguno.
   - name: warnings
     title: Methodological warnings
-    type: Html
+    type: Text
 
   - name: keySummary
     title: Key findings
-    type: Html
+    type: Text
     visible: (showKeySummary)
 
   - name: choicesGuide
     title: About your choices
-    type: Html
+    type: Text
     visible: (showChoicesGuide)
 
   - name: summary
@@ -127,11 +134,6 @@ items:
   # Block 1. Integrity of the data file.
   # ES: Bloque 1. Integridad del archivo de datos.
   # ---------------------------------------------------------------------------
-  - name: intGuide
-    title: How to read integrity
-    type: Html
-    visible: (showGuides)
-
   - name: intItems
     title: Integrity by item
     type: Table
@@ -265,11 +267,6 @@ items:
   # Block 2. Response quality (careless).
   # ES: Bloque 2. Calidad de respuesta (careless).
   # ---------------------------------------------------------------------------
-  - name: cqGuide
-    title: How to read response quality
-    type: Html
-    visible: (showGuides)
-
   - name: cqDescr
     title: Response-quality indices
     type: Table
@@ -399,11 +396,6 @@ items:
   # Block 3. Person fit.
   # ES: Bloque 3. Ajuste persona.
   # ---------------------------------------------------------------------------
-  - name: pfGuide
-    title: How to read person fit
-    type: Html
-    visible: (showGuides && doPersonFit)
-
   - name: pfDescr
     title: Person fit
     type: Table
@@ -458,11 +450,6 @@ items:
   # Block 4. Convergence of signals.
   # ES: Bloque 4. Convergencia de señales.
   # ---------------------------------------------------------------------------
-  - name: convGuide
-    title: How to read convergence
-    type: Html
-    visible: (showGuides)
-
   # One row per respondent; the index columns are added in .init() from the
   # indices switched on and the declared scales.
   # ES: Una fila por persona; las columnas de los índices se agregan en .init()
@@ -909,16 +896,16 @@ items:
 
   - name: interpretation
     title: Applied interpretation
-    type: Html
+    type: Text
 
   - name: methodText
     title: Method paragraph
-    type: Html
+    type: Text
     visible: (showMethodText)
 
   - name: reproducibility
     title: Reproducibility
-    type: Html
+    type: Text
     visible: (showRepro)
 
   - name: reproducibilityCode

@@ -13,18 +13,6 @@ msgstr ""
 msgid "-99, -9, 99, 999"
 msgstr "-99, -9, 99, 999"
 
-#: dqscreen/options/mahalAlpha/a001.title
-msgid ".001"
-msgstr ".001"
-
-#: dqscreen/options/mahalAlpha/a01.title
-msgid ".01"
-msgstr ".01"
-
-#: dqscreen/options/mahalAlpha/a05.title
-msgid ".05"
-msgstr ".05"
-
 #: dqscreen/ui[3]/personMissPct.suffix dqscreen/ui[3]/rareCatPct.suffix
 #: dqscreen/ui[3]/floorCeilPct.suffix
 #: dqscreen/results/intPersons.columns.title
@@ -37,17 +25,7 @@ msgstr "%"
 msgid "45 degrees"
 msgstr "45 grados"
 
-#: R/texts.R
-msgid ""
-"A one-line summary of the results below, each line naming the section it "
-"comes from. Read the sections for the details and the reasons."
-msgstr ""
-"Un resumen de una línea de los resultados de abajo; cada línea nombra la "
-"sección de la que proviene. Lea las secciones para ver los detalles y las "
-"razones."
-
-#: R/texts.R dqscreen/options/showChoicesGuide.title
-#: dqscreen/results/choicesGuide.title
+#: dqscreen/options/showChoicesGuide.title dqscreen/results/choicesGuide.title
 msgid "About your choices"
 msgstr "Acerca de sus elecciones"
 
@@ -78,7 +56,7 @@ msgstr ""
 "Resumen del análisis: %d persona(s), %d dimensión(es) y %d ítem(s) "
 "declarados."
 
-#: R/texts.R dqscreen/results/interpretation.title
+#: dqscreen/results/interpretation.title
 msgid "Applied interpretation"
 msgstr "Interpretación aplicada"
 
@@ -89,16 +67,6 @@ msgstr "Ítems de atención"
 #: dqscreen/ui[0][3].label
 msgid "Attention Checks (Optional)"
 msgstr "Ítems de atención (opcional)"
-
-#: R/texts.R
-msgid ""
-"Atypical does not mean invalid. DataQualityLab flags respondents for review;"
-" no single rule justifies excluding a case, and no case is ever deleted, "
-"imputed or recoded in your data."
-msgstr ""
-"Atípico no significa inválido. DataQualityLab marca personas para revisar; "
-"ninguna regla sola justifica excluir un caso, y ningún caso se borra, imputa"
-" ni recodifica en sus datos."
 
 #: dqscreen/options/plotLegend/bottom.title
 msgid "Bottom"
@@ -153,26 +121,6 @@ msgstr "Datos"
 #: dqscreen/results.title
 msgid "Data Quality Screening"
 msgstr "Cribado de calidad de datos"
-
-#: R/texts.R
-msgid ""
-"Data Quality Screening checks questionnaire data before you analyze them. "
-"Within each declared dimension it reviews four blocks: the integrity of the "
-"data file (missing values, out-of-range scores, suspicious codes, "
-"duplicates, items without variance), careless responding (longstring, "
-"response variability, even-odd consistency, psychometric synonyms and "
-"antonyms, Mahalanobis distance, attention checks), person fit (response "
-"patterns that do not fit how the rest of the sample answered) and the "
-"convergence of these signals."
-msgstr ""
-"El cribado de calidad de datos revisa los datos de un cuestionario antes de "
-"analizarlos. Dentro de cada dimensión declarada revisa cuatro bloques: la "
-"integridad del archivo de datos (valores perdidos, puntajes fuera de rango, "
-"códigos sospechosos, duplicados, ítems sin varianza), la respuesta "
-"descuidada (longstring, variabilidad de respuesta, consistencia par-impar, "
-"sinónimos y antónimos psicométricos, distancia de Mahalanobis, ítems de "
-"atención), el ajuste persona (patrones de respuesta que no encajan con cómo "
-"respondió el resto de la muestra) y la convergencia de estas señales."
 
 #: package.title package/analyses/dqscreen.menuGroup
 #: dqscreen/options.menuGroup
@@ -257,14 +205,6 @@ msgstr "arrastre el ítem aquí"
 #: dqscreen/results/intDuplicates.title
 msgid "Duplicated IDs and identical rows"
 msgstr "ID duplicados y filas idénticas"
-
-#: R/texts.R
-msgid ""
-"Each decision below is explained for the option currently selected, with "
-"guidance on when an alternative would fit your data better."
-msgstr ""
-"Cada decisión de abajo se explica para la opción seleccionada, con "
-"orientación sobre cuándo otra alternativa se ajustaría mejor a sus datos."
 
 #: dqscreen/results/summary.columns.title
 msgid "Element"
@@ -362,6 +302,19 @@ msgstr "Marcados (%)"
 msgid "Flagged respondents"
 msgstr "Personas marcadas"
 
+#: R/texts.R
+msgid ""
+"Flags respondents whose answers deserve a second look, within each "
+"dimension; atypical does not mean invalid, and no case is ever deleted. What"
+" the analysis does and how to read each table: jamovi's help panel. "
+"Development version: for now only the declaration of dimensions is checked."
+msgstr ""
+"Marca, dentro de cada dimensión, a las personas cuyas respuestas merecen una"
+" segunda mirada; atípico no significa inválido, y ningún caso se borra "
+"nunca. Qué hace el análisis y cómo leer cada tabla: panel de ayuda de "
+"jamovi. Versión en desarrollo: por ahora solo se comprueba la declaración de"
+" dimensiones."
+
 #: dqscreen/results/intItems.columns.title
 msgid "Floor (%)"
 msgstr "Suelo (%)"
@@ -410,26 +363,6 @@ msgstr "Puntaje válido más alto"
 msgid "Horizontal"
 msgstr "Horizontal"
 
-#: dqscreen/results/convGuide.title
-msgid "How to read convergence"
-msgstr "Cómo leer la convergencia"
-
-#: dqscreen/options/showGuides.title
-msgid "How to read each table"
-msgstr "Cómo leer cada tabla"
-
-#: dqscreen/results/intGuide.title
-msgid "How to read integrity"
-msgstr "Cómo leer la integridad"
-
-#: dqscreen/results/pfGuide.title
-msgid "How to read person fit"
-msgstr "Cómo leer el ajuste persona"
-
-#: dqscreen/results/cqGuide.title
-msgid "How to read response quality"
-msgstr "Cómo leer la calidad de respuesta"
-
 #: dqscreen/results/cases.columns.title
 msgid "ID"
 msgstr "ID"
@@ -449,10 +382,6 @@ msgstr "Integridad por ítem"
 #: dqscreen/options/doIRV.title
 msgid "Intra-individual response variability (IRV)"
 msgstr "Variabilidad intraindividual de respuesta (IRV)"
-
-#: dqscreen/results/intro.title
-msgid "Introduction"
-msgstr "Introducción"
 
 #: dqscreen/options/pfIRTModel.title
 msgid "IRT model for lzp"
@@ -483,8 +412,7 @@ msgstr "Ítems en %s"
 msgid "Items without variability"
 msgstr "Ítems sin variabilidad"
 
-#: R/texts.R dqscreen/options/showKeySummary.title
-#: dqscreen/results/keySummary.title
+#: dqscreen/options/showKeySummary.title dqscreen/results/keySummary.title
 msgid "Key findings"
 msgstr "Hallazgos clave"
 
@@ -549,7 +477,7 @@ msgstr "Prioridad media desde (familias)"
 msgid "Method paragraph"
 msgstr "Párrafo de método"
 
-#: R/texts.R dqscreen/results/warnings.title
+#: dqscreen/results/warnings.title
 msgid "Methodological warnings"
 msgstr "Avisos metodológicos"
 
@@ -577,12 +505,6 @@ msgstr "Categoría modal (%)"
 #: dqscreen/results/combos.title
 msgid "Most frequent combinations of rules"
 msgstr "Combinaciones de reglas más frecuentes"
-
-#: dqscreen/results/intPersons.columns.title
-#: dqscreen/results/ruleRates.columns.title
-#: dqscreen/results/combos.columns.title
-msgid "N"
-msgstr "N"
 
 #: dqscreen/results/pfDescr.columns.title
 msgid "N evaluable"
@@ -629,20 +551,6 @@ msgstr ""
 #: R/texts.R
 msgid "No points of uncertainty were detected."
 msgstr "No se detectaron puntos de incertidumbre."
-
-#: R/texts.R
-msgid ""
-"No single index proves that a respondent answered carelessly. The analysis "
-"counts how many families of signals agree for each respondent and proposes a"
-" review priority: none, low, medium or high. Nothing is ever deleted from "
-"your data: the analysis flags, explains and, if you ask for it, saves "
-"columns you can use as a filter."
-msgstr ""
-"Ningún índice por sí solo prueba que una persona respondió sin cuidado. El "
-"análisis cuenta cuántas familias de señales coinciden en cada persona y "
-"propone una prioridad de revisión: ninguna, baja, media o alta. Nunca se "
-"borra nada de sus datos: el análisis marca, explica y, si usted lo pide, "
-"guarda columnas que puede usar como filtro."
 
 #: R/texts.R
 msgid "No warnings."
@@ -737,10 +645,6 @@ msgstr "Pares de sinónimos y antónimos psicométricos"
 msgid "Psychometric synonyms"
 msgstr "Sinónimos psicométricos"
 
-#: dqscreen/results/cqSynPairs.columns.title
-msgid "r"
-msgstr "r"
-
 #: dqscreen/results/intItems.columns.title
 msgid "Rare categories"
 msgstr "Categorías escasas"
@@ -757,7 +661,7 @@ msgstr "Réplicas"
 msgid "Report Content"
 msgstr "Contenido del informe"
 
-#: R/shared-helpers.R dqscreen/results/reproducibility.title
+#: dqscreen/results/reproducibility.title
 msgid "Reproducibility"
 msgstr "Reproducibilidad"
 
@@ -974,32 +878,9 @@ msgstr ""
 "vio la persona, porque una racha de respuestas idénticas es una propiedad de"
 " la hoja de respuestas, no del constructo."
 
-#: R/texts.R
-msgid ""
-"This is a development version of DataQualityLab: the integrity, response-"
-"quality, person-fit and convergence blocks are added one at a time, so only "
-"the declaration of dimensions is checked for now."
-msgstr ""
-"Esta es una versión en desarrollo de DataQualityLab: los bloques de "
-"integridad, calidad de respuesta, ajuste persona y convergencia se agregan "
-"uno a uno, así que por ahora solo se comprueba la declaración de "
-"dimensiones."
-
 #: dqscreen/results/cqDescr.columns.title
 msgid "Threshold"
 msgstr "Umbral"
-
-#: R/texts.R
-msgid ""
-"To begin, declare at least one dimension with its items, in questionnaire "
-"order; if the instrument measures a single dimension, declare only that one."
-" Then list the negatively worded items, if any, and check the valid score "
-"range in Data."
-msgstr ""
-"Para empezar, declare al menos una dimensión con sus ítems, en el orden del "
-"cuestionario; si el instrumento mide una sola dimensión, declare solo esa. "
-"Luego indique los ítems redactados en negativo, si los hay, y revise el "
-"rango válido de puntajes en Datos."
 
 #: dqscreen/options/plotLegend/top.title
 msgid "Top"
@@ -1037,10 +918,6 @@ msgstr "Vertical"
 #: R/texts.R
 msgid "Warnings"
 msgstr "Advertencias"
-
-#: R/texts.R
-msgid "What DataQualityLab does"
-msgstr "Qué hace DataQualityLab"
 
 #: dqscreen/options/plotWidth.title
 msgid "Width (0 = automatic)"

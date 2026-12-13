@@ -24,8 +24,16 @@ step.
   fit, and shows the analysis summary, the choices explained, the key
   findings and the reproducibility record. The tables of the screening
   blocks stay hidden until their phase is built.
-* Without dimensions declared, the analysis opens with *What DataQualityLab
-  does*: the four blocks, the review priority, and how to begin.
+* The report opens with one line under the title (what the analysis does,
+  that atypical does not mean invalid, and that no case is deleted). The
+  fixed teaching text (what each block does, how to read each table,
+  assumptions, options and thresholds) lives in jamovi's help panel
+  (`jamovi/docs/dqscreen.md`, jamovi 29) and in `docs/ayuda/` in Spanish and
+  English; the report keeps only the text that depends on the data, as
+  jamovi `Text` results. The option "How to read each table" is gone.
+* The .jmo now carries the ribbon icon and the help documents: jmvtools does
+  not copy `jamovi/icons/` or `jamovi/docs/`, so `build-jmo.yml` adds them.
+  `minApp` is 28.14.0 (Text results need jamovi 28.11 or later).
 * Spanish translation of the interface and of the report text written so
   far, following jamovi's language.
 * Logo (magnifying glass) in light and dark versions,
@@ -43,7 +51,7 @@ step.
   every source of the specification, and the i18n catalog
   (`jamovi/i18n/catalog.pot`, `es.po`, `inst/i18n/es.json`).
 * `R/shared-helpers.R` with the `.dq_` plumbing ported from MokkenLab 1.0.5
-  (translation, HTML, rows, capture, cache, plot settings, reproducibility
+  (translation, markdown for Text results, rows, capture, cache, plot settings, reproducibility
   record), `R/texts.R` and `R/scale-helpers.R` (declaration of scales and
   codes, without jmvcore).
 * Continuous integration: `jamovi-check.yml` (jmvtools::check() and the

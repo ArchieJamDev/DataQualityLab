@@ -71,14 +71,10 @@
         bad_range = .("The lowest valid score (%s) must be below the highest valid score (%s). Correct the score range in Data."),
         bad_codes = .("The codes for missing values could not be read: %s. Write numbers separated by commas, for example -99, -9, 99."),
         bad_attention = .("The correct answer of the attention check %s could not be read: '%s'. Write one or more numbers separated by commas, for example 5 or 4, 5."),
-        interp_title = .("Applied interpretation"),
-        warnings_title = .("Methodological warnings"),
         none = .("none")
     ),
 
     key = list(
-        title = .("Key findings"),
-        intro = .("A one-line summary of the results below, each line naming the section it comes from. Read the sections for the details and the reasons."),
         h_findings = .("Findings"),
         h_uncertain = .("Points of uncertainty"),
         h_warnings = .("Warnings"),
@@ -94,8 +90,6 @@
     # frases completas con el valor como marcador, para que una traducción
     # pueda adaptar los dos puntos y el punto final.
     choices = list(
-        title = .("About your choices"),
-        intro = .("Each decision below is explained for the option currently selected, with guidance on when an alternative would fit your data better."),
         h_range = .("Valid score range: %s to %s."),
         range_body = .("Every item is checked against this range: a score outside it is counted as out of range, and the reversal of negatively worded items uses it (lowest + highest - score). In version 1 every item shares one range; if your dimensions use different response formats, screen them in separate runs."),
         h_neg = .("Negatively worded items: %s."),
@@ -105,26 +99,20 @@
         codes_body = .("These codes are counted as suspicious and treated as missing in every index. They are never changed in your data. Leave the field empty if your data use only empty cells for missing values.")
     ),
 
-    # Methodological warnings shown above every result. The central one is
-    # always shown once scales are declared.
-    # ES: Avisos metodológicos mostrados sobre todos los resultados. El
-    # central se muestra siempre que haya escalas declaradas.
+    # Methodological warnings shown above every result, only when they apply
+    # to these data and options. General caveats are in the help panel.
+    # ES: Avisos metodológicos mostrados sobre todos los resultados, solo
+    # cuando aplican a estos datos y opciones. Las advertencias generales
+    # están en el panel de ayuda.
     warnings = list(
-        central = .("Atypical does not mean invalid. DataQualityLab flags respondents for review; no single rule justifies excluding a case, and no case is ever deleted, imputed or recoded in your data."),
         eo_short = .("Dimensions with fewer than 4 items are left out of even-odd consistency: %s."),
         eo_few_scales = .("Fewer than 3 dimensions are declared, so even-odd consistency is not computed: the correlation between the even and odd halves needs at least 3 pairs of dimension scores per person."),
         pf_short = .("Dimensions with fewer than 6 items are left out of person fit, because its statistics are unstable with so few items: %s."),
-        empty_scales = .("These dimensions have no items and are ignored: %s."),
-        in_development = .("This is a development version of DataQualityLab: the integrity, response-quality, person-fit and convergence blocks are added one at a time, so only the declaration of dimensions is checked for now.")
+        empty_scales = .("These dimensions have no items and are ignored: %s.")
     ),
 
     dqscreen = list(
-        intro_title = .("What DataQualityLab does"),
-        intro = c(
-            .("Data Quality Screening checks questionnaire data before you analyze them. Within each declared dimension it reviews four blocks: the integrity of the data file (missing values, out-of-range scores, suspicious codes, duplicates, items without variance), careless responding (longstring, response variability, even-odd consistency, psychometric synonyms and antonyms, Mahalanobis distance, attention checks), person fit (response patterns that do not fit how the rest of the sample answered) and the convergence of these signals."),
-            .("No single index proves that a respondent answered carelessly. The analysis counts how many families of signals agree for each respondent and proposes a review priority: none, low, medium or high. Nothing is ever deleted from your data: the analysis flags, explains and, if you ask for it, saves columns you can use as a filter."),
-            .("To begin, declare at least one dimension with its items, in questionnaire order; if the instrument measures a single dimension, declare only that one. Then list the negatively worded items, if any, and check the valid score range in Data.")
-        ),
+        intro_line = .("Flags respondents whose answers deserve a second look, within each dimension; atypical does not mean invalid, and no case is ever deleted. What the analysis does and how to read each table: jamovi's help panel. Development version: for now only the declaration of dimensions is checked."),
         sum_cases = .("Respondents (rows)"),
         sum_scales = .("Dimensions"),
         sum_items = .("Items"),

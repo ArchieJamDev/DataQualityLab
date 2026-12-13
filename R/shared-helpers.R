@@ -86,95 +86,53 @@
 }
 
 # -----------------------------------------------------------------------------
-# .dq_html_escape() / .dq_html_block() / .dq_html_list()
+# .dq_md_escape() / .dq_md_strong() / .dq_md_paragraphs() / .dq_md_list()
 #
-# HTML assembly for every `Html` result. Identical in behavior to the
-# .el_html_* family of EGAnetLab (justified paragraphs, 7.25in maximum width,
-# real <ul>/<ol> lists instead of hyphen-prefixed prose). Text that goes into
-# a native Table cell is never escaped: Table cells are plain text.
+# Markdown for jamovi's Text results (jamovi 28.11 and later). The report
+# keeps only text that depends on the data and the options (key findings,
+# choices, warnings, applied interpretation, method paragraph, record); the
+# fixed teaching text lives in the help panel, jamovi/docs/*.md (decision of
+# 2026-12-13, after jamovi's review of ItemSemanticLab). The characters that
+# markdown would read as formatting are escaped, and a paragraph that starts
+# like a list, heading or quote stays plain text (as in ItemSemanticLab
+# 1.0.5). Text that goes into a native Table cell is never escaped: Table
+# cells are plain text. A Text result shows its own title, so headings are
+# never written into the content.
 #
-# ES: Ensamblado HTML para cada resultado `Html`. Mismo comportamiento que la
-# familia .el_html_* de EGAnetLab (párrafos justificados, ancho máximo de
-# 7.25in, listas <ul>/<ol> reales). El texto que va a una celda de una Table
-# nativa nunca se escapa: las celdas de Table son texto plano.
+# ES: Markdown para los resultados Text de jamovi (jamovi 28.11 y
+# posteriores). El informe conserva solo el texto que depende de los datos y
+# de las opciones (hallazgos clave, elecciones, avisos, interpretación
+# aplicada, párrafo de método, registro); el texto didáctico fijo vive en el
+# panel de ayuda, jamovi/docs/*.md (decisión del 2026-12-13, tras la
+# revisión de jamovi de ItemSemanticLab). Se escapan los caracteres que
+# markdown leería como formato, y un párrafo que empieza como lista,
+# encabezado o cita sigue siendo texto. El texto de una celda de Table nunca
+# se escapa. Un resultado Text muestra su propio título, así que nunca se
+# escriben encabezados en el contenido.
 # -----------------------------------------------------------------------------
-.dq_html_escape <- function(x) {
-    x <- as.character(x)
-    x <- gsub("&", "&amp;", x, fixed = TRUE)
+.dq_md_escape <- function(x) {
+    x <- gsub("\\", "\\\\", as.character(x), fixed = TRUE)
+    x <- gsub("([*_~`\\[\\]|])", "\\\\\\1", x, perl = TRUE)
     x <- gsub("<", "&lt;", x, fixed = TRUE)
-    x <- gsub(">", "&gt;", x, fixed = TRUE)
-    x <- gsub("\"", "&quot;", x, fixed = TRUE)
-    x
+    x <- gsub("\r?\n", " ", x, perl = TRUE)
+    x <- sub("^(\\s*)([0-9]+)([.)])", "\\1\\2\\\\\\3", x, perl = TRUE)
+    sub("^(\\s*)([-+#>])", "\\1\\\\\\2", x, perl = TRUE)
 }
 
-.dq_html_block <- function(title = NULL, text, paragraphs = TRUE, escape = TRUE, raw = FALSE) {
+.dq_md_strong <- function(x) paste0("**", .dq_md_escape(x), "**")
 
-    if (isTRUE(raw)) {
-        body <- paste(text, collapse = "\n")
-    } else {
-        parts <- .dq_clean_text(text)
-
-        if (length(parts) == 0)
-            return("")
-
-        p_style <- "margin: 0.15em 0 0.65em 0; line-height: 1.40;"
-        maybe_escape <- if (isTRUE(escape)) .dq_html_escape else identity
-
-        if (isTRUE(paragraphs)) {
-            body <- paste0("<p style=\"", p_style, "\">", maybe_escape(parts), "</p>", collapse = "\n")
-        } else {
-            body <- paste0("<p style=\"", p_style, "\">", maybe_escape(paste(parts, collapse = " ")), "</p>")
-        }
-    }
-
-    if (!nzchar(body))
+.dq_md_paragraphs <- function(x) {
+    x <- .dq_clean_text(x)
+    if (length(x) == 0)
         return("")
-
-    h_style <- "margin: 0.55em 0 0.50em 0; line-height: 1.25;"
-    div_style <- "max-width: 7.25in; width: 100%; box-sizing: border-box; text-align: justify;"
-
-    if (!is.null(title) && nzchar(title))
-        body <- paste0("<h3 style=\"", h_style, "\">", .dq_html_escape(title), "</h3>\n", body)
-
-    paste0("<div style=\"", div_style, "\">\n", body, "\n</div>")
+    paste(.dq_md_escape(x), collapse = "\n\n")
 }
 
-.dq_html_list <- function(items, ordered = FALSE, escape = TRUE) {
-    parts <- .dq_clean_text(items)
-
-    if (length(parts) == 0)
+.dq_md_list <- function(items) {
+    items <- .dq_clean_text(items)
+    if (length(items) == 0)
         return("")
-
-    maybe_escape <- if (isTRUE(escape)) .dq_html_escape else identity
-    tag <- if (isTRUE(ordered)) "ol" else "ul"
-    li_style <- "margin: 0 0 0.30em 0; line-height: 1.40; text-align: justify;"
-    list_style <- "margin: 0.15em 0 0.65em 0; padding-left: 1.35em;"
-
-    items_html <- paste0("<li style=\"", li_style, "\">", maybe_escape(parts), "</li>", collapse = "\n")
-
-    paste0("<", tag, " style=\"", list_style, "\">\n", items_html, "\n</", tag, ">")
-}
-
-# -----------------------------------------------------------------------------
-# .dq_section()
-#
-# Input: title - section heading; paragraphs - plain text paragraphs;
-#   bullets - optional plain text list items appended after the paragraphs.
-# Output: one Html block with the heading inside it. jamovi does not print
-#   the title of an Html result, so every section heading goes inside the
-#   block (the same convention as EGAnetLab's status blocks).
-# ES: Salida: un bloque Html con el encabezado dentro. jamovi no muestra el
-#   título de un resultado Html, así que cada encabezado de sección va dentro
-#   del bloque (la misma convención que los bloques de estado de EGAnetLab).
-# -----------------------------------------------------------------------------
-.dq_section <- function(title, paragraphs = character(0), bullets = character(0)) {
-    p_style <- "margin: 0.15em 0 0.65em 0; line-height: 1.40;"
-    parts <- .dq_clean_text(paragraphs)
-    html <- if (length(parts) > 0)
-        paste0("<p style=\"", p_style, "\">", .dq_html_escape(parts), "</p>", collapse = "\n") else ""
-    if (length(.dq_clean_text(bullets)) > 0)
-        html <- paste0(html, "\n", .dq_html_list(bullets))
-    .dq_html_block(title, html, raw = TRUE)
+    paste0("- ", .dq_md_escape(items), collapse = "\n")
 }
 
 # -----------------------------------------------------------------------------
@@ -315,28 +273,22 @@
 #
 # Input: lang; key - list with character vectors findings, uncertain and
 #   warnings, each a one-sentence line that names its section.
-# Output: the HTML of the key findings summary shown at the top of the
-#   report. Empty lists say so, so the reader knows they were checked.
-# ES: Salida: el HTML del resumen de hallazgos que se muestra al inicio del
-#   informe. Las listas vacías lo dicen, para que el lector sepa que se
-#   revisaron.
+# Output: the markdown of the key findings at the top of the report. Empty
+#   lists say so, so the reader knows they were checked.
+# ES: Salida: el markdown de los hallazgos clave al inicio del informe. Las
+#   listas vacías lo dicen, para que el lector sepa que se revisaron.
 # -----------------------------------------------------------------------------
 .dq_key_summary <- function(lang, key) {
     txt <- function(k) .dq_text(lang, "key", k)
-    p_style <- "margin: 0.15em 0 0.65em 0; line-height: 1.40;"
-    h_style <- "margin: 0.65em 0 0.20em 0; font-weight: bold;"
     section <- function(heading, lines, empty) {
-        lines <- unique(lines)
-        body <- if (length(lines) > 0) .dq_html_list(lines)
-                else paste0("<p style=\"", p_style, "\">", .dq_html_escape(empty), "</p>")
-        paste0("<p style=\"", h_style, "\">", .dq_html_escape(heading), "</p>\n", body)
+        lines <- unique(.dq_clean_text(lines))
+        paste0(.dq_md_strong(heading), "\n\n",
+               if (length(lines) > 0) .dq_md_list(lines) else .dq_md_escape(empty))
     }
-    parts <- c(
-        paste0("<p style=\"", p_style, "\">", .dq_html_escape(txt("intro")), "</p>"),
-        section(txt("h_findings"), key$findings, txt("none_findings")),
-        section(txt("h_uncertain"), key$uncertain, txt("none_uncertain")),
-        section(txt("h_warnings"), key$warnings, txt("none_warnings")))
-    .dq_html_block(txt("title"), parts, raw = TRUE)
+    paste(section(txt("h_findings"), key$findings, txt("none_findings")),
+          section(txt("h_uncertain"), key$uncertain, txt("none_uncertain")),
+          section(txt("h_warnings"), key$warnings, txt("none_warnings")),
+          sep = "\n\n")
 }
 
 # -----------------------------------------------------------------------------
@@ -344,44 +296,16 @@
 #
 # Input: lang; paragraphs - list of c(heading, body) pairs, one per decision
 #   currently selected.
-# Output: the HTML of the "About your choices" block: an introduction, then
-#   one paragraph per decision headed "Decision: selected value."
-# ES: Salida: el HTML del bloque "Acerca de sus elecciones": una
-#   introducción y un párrafo por decisión, con el encabezado "Decisión:
-#   valor seleccionado."
+# Output: the markdown of "About your choices": one paragraph per decision,
+#   headed "Decision: selected value."
+# ES: Salida: el markdown de "Acerca de sus elecciones": un párrafo por
+#   decisión, con el encabezado "Decisión: valor seleccionado."
 # -----------------------------------------------------------------------------
 .dq_choices_guide <- function(lang, paragraphs) {
-    p_style <- "margin: 0.15em 0 0.65em 0; line-height: 1.40;"
-    parts <- paste0("<p style=\"", p_style, "\">",
-                    .dq_html_escape(.dq_text(lang, "choices", "intro")), "</p>")
-    for (p in paragraphs)
-        parts <- c(parts, paste0(
-            "<p style=\"", p_style, "\"><strong>", .dq_html_escape(p[1]), "</strong> ",
-            .dq_html_escape(p[2]), "</p>"))
-    .dq_html_block(.dq_text(lang, "choices", "title"), parts, raw = TRUE)
+    parts <- vapply(paragraphs, function(p) paste(.dq_md_strong(p[1]), .dq_md_escape(p[2])), character(1))
+    paste(parts, collapse = "\n\n")
 }
 
-# -----------------------------------------------------------------------------
-# .dq_guide_block() / .dq_interpretation()
-#
-# Input: lang; key - a section of texts.R "guide" (and "guide_titles");
-#   parts - interpretation paragraphs.
-# Output: the HTML of a teaching block or of the applied interpretation, with
-#   its heading inside the block: jamovi does not print the title of an Html
-#   result, and without a heading the reader cannot tell a guide from a
-#   result (seen in the first exported report, 2026-11-04).
-# ES: Salida: el HTML de un bloque didáctico o de la interpretación
-#   aplicada, con su encabezado dentro del bloque: jamovi no muestra el
-#   título de un resultado Html, y sin encabezado el lector no distingue una
-#   guía de un resultado (visto en el primer informe exportado, 2026-11-04).
-# -----------------------------------------------------------------------------
-.dq_guide_block <- function(lang, key) {
-    .dq_html_block(.dq_text(lang, "guide_titles", key), .dq_html_list(.dq_text(lang, "guide", key)), raw = TRUE)
-}
-
-.dq_interpretation <- function(lang, parts) {
-    .dq_html_block(.dq_text(lang, "common", "interp_title"), parts)
-}
 
 # -----------------------------------------------------------------------------
 # .dq_plot_style() / .dq_plot_theme() / .dq_set_size()
@@ -635,17 +559,15 @@
 .dq_repro_block <- function(lang, code, seeds = character(0)) {
     . <- tr <- lang$tr
     version <- function(pkg) tryCatch(as.character(utils::packageVersion(pkg)), error = function(e) "?")
-    p_style <- "margin: 0.15em 0 0.65em 0; line-height: 1.40;"
     info <- c(sprintf(.("DataQualityLab %s, careless %s, mirt %s, %s; run on %s."),
                       version("DataQualityLab"), version("careless"), version("mirt"),
                       R.version.string, format(Sys.Date())),
               seeds,
               .("Equivalent R code (the same calls this analysis made, with its current options):"))
-    # The code goes to a native Preformatted element, which follows the
-    # results theme and copies as plain text (jamovi audit, 2026-11-05).
-    # ES: El código va a un elemento Preformatted nativo, que sigue el tema
-    # de los resultados y se copia como texto plano.
-    list(html = .dq_html_block(.("Reproducibility"),
-                               paste0("<p style=\"", p_style, "\">", .dq_html_escape(info), "</p>"), raw = TRUE),
-         code = paste(code, collapse = "\n"))
+    # The text goes to a Text result and the code to a native Preformatted
+    # element, which follows the results theme and copies as plain text.
+    # ES: El texto va a un resultado Text y el código a un elemento
+    # Preformatted nativo, que sigue el tema de los resultados y se copia
+    # como texto plano.
+    list(text = .dq_md_paragraphs(info), code = paste(code, collapse = "\n"))
 }
