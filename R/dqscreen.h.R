@@ -7,7 +7,7 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     public = list(
         initialize = function(
             scales = list(
-                list(label="Scale 1", vars=list())),
+                list(label="Dimension 1", vars=list())),
             negItems = list(),
             idVar = NULL,
             attnItems = list(
@@ -79,7 +79,7 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "scales",
                 scales,
                 default=list(
-                    list(label="Scale 1", vars=list())),
+                    list(label="Dimension 1", vars=list())),
                 template=jmvcore::OptionGroup$new(
                     "scales",
                     NULL,
@@ -748,7 +748,7 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="text"),
                     list(
                         `name`="scale", 
-                        `title`="Scale", 
+                        `title`="Dimension", 
                         `type`="text"),
                     list(
                         `name`="missPct", 
@@ -868,7 +868,7 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="text"),
                     list(
                         `name`="scale", 
-                        `title`="Scale", 
+                        `title`="Dimension", 
                         `type`="text"),
                     list(
                         `name`="value", 
@@ -927,7 +927,7 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="text"),
                     list(
                         `name`="scale", 
-                        `title`="Scale", 
+                        `title`="Dimension", 
                         `type`="text"),
                     list(
                         `name`="mean", 
@@ -1006,7 +1006,7 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="text"),
                     list(
                         `name`="scale", 
-                        `title`="Scale", 
+                        `title`="Dimension", 
                         `type`="text"),
                     list(
                         `name`="item1", 
@@ -1053,7 +1053,7 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 columns=list(
                     list(
                         `name`="scale", 
-                        `title`="Scale", 
+                        `title`="Dimension", 
                         `type`="text"),
                     list(
                         `name`="stat", 
@@ -1581,7 +1581,7 @@ dqscreenBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 
 #' Data Quality Screening
 #'
-#' Screens questionnaire data within each declared scale: integrity of the 
+#' Screens questionnaire data within each declared dimension: integrity of the 
 #' data file, careless-responding indices, polytomous person fit and the 
 #' convergence of these signals into a review priority per respondent, with 
 #' saved columns and plain-language interpretation. No case is ever deleted, 
@@ -1688,7 +1688,7 @@ dqscreenBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 dqscreen <- function(
     data,
     scales = list(
-                list(label="Scale 1", vars=list())),
+                list(label="Dimension 1", vars=list())),
     negItems = list(),
     idVar = NULL,
     attnItems = list(

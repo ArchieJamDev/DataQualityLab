@@ -35,7 +35,7 @@ test_that("dqscreen shows the introduction until a scale has items", {
     # A respondent ID keeps one column in the data jamovi sends.
     # ES: Un ID de persona mantiene una columna en los datos que envía jamovi.
     a <- runAnalysis("dqscreen", data, idVar = "id")
-    expect_match(htmlText(a$results$intro), "Declare at least one scale")
+    expect_match(htmlText(a$results$intro), "Declare at least one dimension")
     expect_length(a$results$summary$rowKeys, 0)
 })
 
@@ -44,10 +44,10 @@ test_that("dqscreen fills the summary, warnings and record for a clean questionn
     a <- runAnalysis("dqscreen", data, scales = edgeScales(data), negItems = edgeNegItems())
     df <- a$results$summary$asDF
     expect_identical(df$value[df$element == "Respondents (rows)"], "200")
-    expect_identical(df$value[df$element == "Scales"], "3")
+    expect_identical(df$value[df$element == "Dimensions"], "3")
     expect_identical(df$value[df$element == "Items"], "18")
     expect_match(htmlText(a$results$warnings), "Atypical does not mean invalid")
-    expect_match(htmlText(a$results$keySummary), "3 scale")
+    expect_match(htmlText(a$results$keySummary), "3 dimension")
     expect_match(a$results$reproducibilityCode$content, "scales <- list(", fixed = TRUE)
     expect_false(a$results$intro$visible)
     # The code of the record parses.
@@ -67,7 +67,7 @@ test_that("dqscreen warns about short scales and too few scales", {
     a <- runAnalysis("dqscreen", data, scales = edgeScales(data, scales = 2, items = 3),
                      doPersonFit = TRUE)
     warn <- htmlText(a$results$warnings)
-    expect_match(warn, "Fewer than 3 scales")
+    expect_match(warn, "Fewer than 3 dimensions")
     expect_match(warn, "fewer than 6 items")
 })
 
@@ -75,14 +75,14 @@ test_that("dqscreen rejects an item declared in two scales (Category A)", {
     data <- edgeQuestionnaire()
     scales <- edgeScales(data)
     scales[[2]]$vars <- c(scales[[2]]$vars, scales[[1]]$vars[1])
-    expect_error(runAnalysis("dqscreen", data, scales = scales), "more than one scale")
+    expect_error(runAnalysis("dqscreen", data, scales = scales), "more than one dimension")
 })
 
 test_that("dqscreen rejects a reversed item outside every scale (Category A)", {
     data <- edgeQuestionnaire()
     scales <- edgeScales(data)[1:2]
     expect_error(runAnalysis("dqscreen", data, scales = scales, negItems = "s3_i6"),
-                 "do not belong to any declared scale")
+                 "do not belong to any declared dimension")
 })
 
 test_that("dqscreen rejects an empty score range and unreadable codes (Category A)", {

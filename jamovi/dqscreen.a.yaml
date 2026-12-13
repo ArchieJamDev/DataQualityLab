@@ -32,7 +32,7 @@ jas: '1.2'
 
 description:
     main: >
-      Screens questionnaire data within each declared scale: integrity of the
+      Screens questionnaire data within each declared dimension: integrity of the
       data file, careless-responding indices, polytomous person fit and the
       convergence of these signals into a review priority per respondent,
       with saved columns and plain-language interpretation. No case is ever
@@ -54,10 +54,10 @@ options:
   # completa mezclada.
   # ---------------------------------------------------------------------------
   - name: scales
-    title: Scales
+    title: Dimensions
     type: Array
     default:
-      - label: Scale 1
+      - label: Dimension 1
         vars: []
     template:
       type: Group
@@ -255,7 +255,7 @@ options:
     title: Longstring cut-off
     type: List
     options:
-      - title: Half of the scale's items
+      - title: Half of the dimension's items
         name: auto
       - title: Manual
         name: manual

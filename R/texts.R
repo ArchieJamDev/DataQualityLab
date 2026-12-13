@@ -66,8 +66,8 @@
     common = list(
         no_data = .("No data are available."),
         not_computable = .("Not computable"),
-        repeated_items = .("The following items are declared in more than one scale: %s. Every index is computed within one construct, so each item must belong to exactly one scale. Remove the repeated items from all but one scale."),
-        neg_outside = .("The following negatively worded items do not belong to any declared scale: %s. Reversal only makes sense within a scale. Add them to their scale, or remove them from Negatively worded items."),
+        repeated_items = .("The following items are declared in more than one dimension: %s. Every index is computed within one construct, so each item must belong to exactly one dimension. Remove the repeated items from all but one dimension."),
+        neg_outside = .("The following negatively worded items do not belong to any declared dimension: %s. Reversal only makes sense within a dimension. Add them to their dimension, or remove them from Negatively worded items."),
         bad_range = .("The lowest valid score (%s) must be below the highest valid score (%s). Correct the score range in Data."),
         bad_codes = .("The codes for missing values could not be read: %s. Write numbers separated by commas, for example -99, -9, 99."),
         bad_attention = .("The correct answer of the attention check %s could not be read: '%s'. Write one or more numbers separated by commas, for example 5 or 4, 5."),
@@ -97,10 +97,10 @@
         title = .("About your choices"),
         intro = .("Each decision below is explained for the option currently selected, with guidance on when an alternative would fit your data better."),
         h_range = .("Valid score range: %s to %s."),
-        range_body = .("Every item is checked against this range: a score outside it is counted as out of range, and the reversal of negatively worded items uses it (lowest + highest - score). In version 1 every item shares one range; if your scales use different response formats, screen them in separate runs."),
+        range_body = .("Every item is checked against this range: a score outside it is counted as out of range, and the reversal of negatively worded items uses it (lowest + highest - score). In version 1 every item shares one range; if your dimensions use different response formats, screen them in separate runs."),
         h_neg = .("Negatively worded items: %s."),
-        neg_raw = .("These items are reversed before computing consistency and person-fit indices, so that a high score means the same thing on every item of the scale. Longstring uses the raw responses, as the respondent saw them, because a run of identical answers is a property of the answer sheet, not of the construct."),
-        neg_none = .("No item is declared as negatively worded, so every item is treated as positively worded (a higher score means more of the construct). If any scale has negatively worded items, list them: otherwise consistency, synonym, antonym and person-fit indices treat attentive respondents as inconsistent."),
+        neg_raw = .("These items are reversed before computing consistency and person-fit indices, so that a high score means the same thing on every item of the dimension. Longstring uses the raw responses, as the respondent saw them, because a run of identical answers is a property of the answer sheet, not of the construct."),
+        neg_none = .("No item is declared as negatively worded, so every item is treated as positively worded (a higher score means more of the construct). If any dimension has negatively worded items, list them: otherwise consistency, synonym, antonym and person-fit indices treat attentive respondents as inconsistent."),
         h_codes = .("Codes for missing values: %s."),
         codes_body = .("These codes are counted as suspicious and treated as missing in every index. They are never changed in your data. Leave the field empty if your data use only empty cells for missing values.")
     ),
@@ -111,17 +111,17 @@
     # central se muestra siempre que haya escalas declaradas.
     warnings = list(
         central = .("Atypical does not mean invalid. DataQualityLab flags respondents for review; no single rule justifies excluding a case, and no case is ever deleted, imputed or recoded in your data."),
-        eo_short = .("Scales with fewer than 4 items are left out of even-odd consistency: %s."),
-        eo_few_scales = .("Fewer than 3 scales are declared, so even-odd consistency is not computed: the correlation between the even and odd halves needs at least 3 pairs of scale scores per person."),
-        pf_short = .("Scales with fewer than 6 items are left out of person fit, because its statistics are unstable with so few items: %s."),
-        empty_scales = .("These scales have no items and are ignored: %s."),
-        in_development = .("This is a development version of DataQualityLab: the integrity, response-quality, person-fit and convergence blocks are added one at a time, so only the declaration of scales is checked for now.")
+        eo_short = .("Dimensions with fewer than 4 items are left out of even-odd consistency: %s."),
+        eo_few_scales = .("Fewer than 3 dimensions are declared, so even-odd consistency is not computed: the correlation between the even and odd halves needs at least 3 pairs of dimension scores per person."),
+        pf_short = .("Dimensions with fewer than 6 items are left out of person fit, because its statistics are unstable with so few items: %s."),
+        empty_scales = .("These dimensions have no items and are ignored: %s."),
+        in_development = .("This is a development version of DataQualityLab: the integrity, response-quality, person-fit and convergence blocks are added one at a time, so only the declaration of dimensions is checked for now.")
     ),
 
     dqscreen = list(
-        intro = .("Data Quality Screening checks questionnaire data before analysis, within each declared scale: the integrity of the data file, careless-responding indices, person fit, and how many of these signals agree for each respondent. Declare at least one scale with its items to begin. Nothing is ever deleted from your data: the analysis flags, explains and, if you ask for it, saves columns you can use as a filter."),
+        intro = .("Data Quality Screening checks questionnaire data before analysis, within each declared dimension: the integrity of the data file, careless-responding indices, person fit, and how many of these signals agree for each respondent. Declare at least one dimension with its items to begin; if the instrument measures a single dimension, declare only that one. Nothing is ever deleted from your data: the analysis flags, explains and, if you ask for it, saves columns you can use as a filter."),
         sum_cases = .("Respondents (rows)"),
-        sum_scales = .("Scales"),
+        sum_scales = .("Dimensions"),
         sum_items = .("Items"),
         sum_scale_items = .("Items in %s"),
         sum_range = .("Valid score range"),
@@ -130,8 +130,8 @@
         sum_id = .("Respondent ID"),
         sum_attention = .("Attention checks"),
         sum_time = .("Completion time"),
-        key_declared = .("Analysis summary: %d respondent(s), %d scale(s) and %d item(s) declared."),
-        interp_declared = .("The scales were declared correctly: every item belongs to exactly one scale, and every negatively worded item belongs to a scale. The screening blocks will be computed within each of these scales.")
+        key_declared = .("Analysis summary: %d respondent(s), %d dimension(s) and %d item(s) declared."),
+        interp_declared = .("The dimensions were declared correctly: every item belongs to exactly one dimension, and every negatively worded item belongs to a dimension. The screening blocks will be computed within each of these dimensions.")
     )
 )
 

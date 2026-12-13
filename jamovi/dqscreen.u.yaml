@@ -33,12 +33,12 @@ children:
     stretchFactor: 1
     children:
       - type: TargetLayoutBox
-        label: Scales
+        label: Dimensions
         children:
           - type: ListBox
             name: scales
             height: large
-            addButton: Add New Scale
+            addButton: Add New Dimension
             events:
               listItemAdded: './dqscreen.events::onScalesChanged'
               listItemRemoved: './dqscreen.events::onScalesChanged'

@@ -52,7 +52,7 @@ msgid "Add Attention Check"
 msgstr ""
 
 #: dqscreen/ui[0][0]/scales.addButton
-msgid "Add New Scale"
+msgid "Add New Dimension"
 msgstr ""
 
 #: dqscreen/options/showCaseTable/all.title
@@ -68,7 +68,7 @@ msgid "Analysis summary"
 msgstr ""
 
 #: R/texts.R
-msgid "Analysis summary: %d respondent(s), %d scale(s) and %d item(s) declared."
+msgid "Analysis summary: %d respondent(s), %d dimension(s) and %d item(s) declared."
 msgstr ""
 
 #: R/texts.R
@@ -149,7 +149,7 @@ msgid "Data Quality Screening"
 msgstr ""
 
 #: R/texts.R
-msgid "Data Quality Screening checks questionnaire data before analysis, within each declared scale: the integrity of the data file, careless-responding indices, person fit, and how many of these signals agree for each respondent. Declare at least one scale with its items to begin. Nothing is ever deleted from your data: the analysis flags, explains and, if you ask for it, saves columns you can use as a filter."
+msgid "Data Quality Screening checks questionnaire data before analysis, within each declared dimension: the integrity of the data file, careless-responding indices, person fit, and how many of these signals agree for each respondent. Declare at least one dimension with its items to begin; if the instrument measures a single dimension, declare only that one. Nothing is ever deleted from your data: the analysis flags, explains and, if you ask for it, saves columns you can use as a filter."
 msgstr ""
 
 #: package.title
@@ -163,11 +163,41 @@ msgid "DataQualityLab %s, careless %s, mirt %s, %s; run on %s."
 msgstr ""
 
 #: package.description
-msgid "DataQualityLab screens questionnaire data before analysis, with evidence-based guidance and interpretation for every result. It checks the integrity of the data file, computes careless-responding indices with the careless package and polytomous person fit within each declared scale, and counts how many families of signals agree for each respondent to propose a review priority. It never deletes a case: it flags, explains and saves columns that can be used as a filter. Full manual and worked examples: https://imetric.es/index.php/en/dataqualitylab"
+msgid "DataQualityLab screens questionnaire data before analysis, with evidence-based guidance and interpretation for every result. It checks the integrity of the data file, computes careless-responding indices with the careless package and polytomous person fit within each declared dimension, and counts how many families of signals agree for each respondent to propose a review priority. It never deletes a case: it flags, explains and saves columns that can be used as a filter. Full manual and worked examples: https://imetric.es/index.php/en/dataqualitylab"
 msgstr ""
 
 #: dqscreen/ui[6].label
 msgid "Decision"
+msgstr ""
+
+#: dqscreen/results/intItems.columns.title
+#: dqscreen/results/intZeroVar.columns.title
+#: dqscreen/results/cqDescr.columns.title
+#: dqscreen/results/cqSynPairs.columns.title
+#: dqscreen/results/pfDescr.columns.title
+msgid "Dimension"
+msgstr ""
+
+#: jamovi/js/dqscreen.events.js:23
+msgid "Dimension {0}"
+msgstr ""
+
+#: dqscreen/options/scales.default[0].label
+msgid "Dimension 1"
+msgstr ""
+
+#: R/texts.R
+#: dqscreen/options/scales.title
+#: dqscreen/ui[0][0].label
+msgid "Dimensions"
+msgstr ""
+
+#: R/texts.R
+msgid "Dimensions with fewer than 4 items are left out of even-odd consistency: %s."
+msgstr ""
+
+#: R/texts.R
+msgid "Dimensions with fewer than 6 items are left out of person fit, because its statistics are unstable with so few items: %s."
 msgstr ""
 
 #: dqscreen/options/plotIndex.title
@@ -208,7 +238,7 @@ msgid "Even-odd consistency"
 msgstr ""
 
 #: R/texts.R
-msgid "Every item is checked against this range: a score outside it is counted as out of range, and the reversal of negatively worded items uses it (lowest + highest - score). In version 1 every item shares one range; if your scales use different response formats, screen them in separate runs."
+msgid "Every item is checked against this range: a score outside it is counted as out of range, and the reversal of negatively worded items uses it (lowest + highest - score). In version 1 every item shares one range; if your dimensions use different response formats, screen them in separate runs."
 msgstr ""
 
 #: dqscreen/results/ruleRates.columns.title
@@ -216,7 +246,7 @@ msgid "Family"
 msgstr ""
 
 #: R/texts.R
-msgid "Fewer than 3 scales are declared, so even-odd consistency is not computed: the correlation between the even and odd halves needs at least 3 pairs of scale scores per person."
+msgid "Fewer than 3 dimensions are declared, so even-odd consistency is not computed: the correlation between the even and odd halves needs at least 3 pairs of dimension scores per person."
 msgstr ""
 
 #: R/texts.R
@@ -289,7 +319,7 @@ msgid "Group"
 msgstr ""
 
 #: dqscreen/options/lsCut/auto.title
-msgid "Half of the scale's items"
+msgid "Half of the dimension's items"
 msgstr ""
 
 #: dqscreen/options/plotHeight.title
@@ -522,7 +552,7 @@ msgid "No findings to report."
 msgstr ""
 
 #: R/texts.R
-msgid "No item is declared as negatively worded, so every item is treated as positively worded (a higher score means more of the construct). If any scale has negatively worded items, list them: otherwise consistency, synonym, antonym and person-fit indices treat attentive respondents as inconsistent."
+msgid "No item is declared as negatively worded, so every item is treated as positively worded (a higher score means more of the construct). If any dimension has negatively worded items, list them: otherwise consistency, synonym, antonym and person-fit indices treat attentive respondents as inconsistent."
 msgstr ""
 
 #: R/texts.R
@@ -723,36 +753,6 @@ msgstr ""
 msgid "Run length"
 msgstr ""
 
-#: dqscreen/results/intItems.columns.title
-#: dqscreen/results/intZeroVar.columns.title
-#: dqscreen/results/cqDescr.columns.title
-#: dqscreen/results/cqSynPairs.columns.title
-#: dqscreen/results/pfDescr.columns.title
-msgid "Scale"
-msgstr ""
-
-#: jamovi/js/dqscreen.events.js:23
-msgid "Scale {0}"
-msgstr ""
-
-#: dqscreen/options/scales.default[0].label
-msgid "Scale 1"
-msgstr ""
-
-#: R/texts.R
-#: dqscreen/options/scales.title
-#: dqscreen/ui[0][0].label
-msgid "Scales"
-msgstr ""
-
-#: R/texts.R
-msgid "Scales with fewer than 4 items are left out of even-odd consistency: %s."
-msgstr ""
-
-#: R/texts.R
-msgid "Scales with fewer than 6 items are left out of person fit, because its statistics are unstable with so few items: %s."
-msgstr ""
-
 #: package/analyses/dqscreen.menuSubgroup
 #: dqscreen/options.menuSubgroup
 msgid "Screening"
@@ -760,7 +760,7 @@ msgstr ""
 
 #: package/analyses/dqscreen.description
 #: dqscreen/options.description.main
-msgid "Screens questionnaire data within each declared scale: integrity of the data file, careless-responding indices, polytomous person fit and the convergence of these signals into a review priority per respondent, with saved columns and plain-language interpretation. No case is ever deleted, imputed or recoded."
+msgid "Screens questionnaire data within each declared dimension: integrity of the data file, careless-responding indices, polytomous person fit and the convergence of these signals into a review priority per respondent, with saved columns and plain-language interpretation. No case is ever deleted, imputed or recoded."
 msgstr ""
 
 #: dqscreen/results/intItems.columns.title
@@ -811,11 +811,15 @@ msgid "The correct answer of the attention check %s could not be read: '%s'. Wri
 msgstr ""
 
 #: R/texts.R
-msgid "The following items are declared in more than one scale: %s. Every index is computed within one construct, so each item must belong to exactly one scale. Remove the repeated items from all but one scale."
+msgid "The dimensions were declared correctly: every item belongs to exactly one dimension, and every negatively worded item belongs to a dimension. The screening blocks will be computed within each of these dimensions."
 msgstr ""
 
 #: R/texts.R
-msgid "The following negatively worded items do not belong to any declared scale: %s. Reversal only makes sense within a scale. Add them to their scale, or remove them from Negatively worded items."
+msgid "The following items are declared in more than one dimension: %s. Every index is computed within one construct, so each item must belong to exactly one dimension. Remove the repeated items from all but one dimension."
+msgstr ""
+
+#: R/texts.R
+msgid "The following negatively worded items do not belong to any declared dimension: %s. Reversal only makes sense within a dimension. Add them to their dimension, or remove them from Negatively worded items."
 msgstr ""
 
 #: R/texts.R
@@ -823,23 +827,19 @@ msgid "The lowest valid score (%s) must be below the highest valid score (%s). C
 msgstr ""
 
 #: R/texts.R
-msgid "The scales were declared correctly: every item belongs to exactly one scale, and every negatively worded item belongs to a scale. The screening blocks will be computed within each of these scales."
-msgstr ""
-
-#: R/texts.R
 msgid "These codes are counted as suspicious and treated as missing in every index. They are never changed in your data. Leave the field empty if your data use only empty cells for missing values."
 msgstr ""
 
 #: R/texts.R
-msgid "These items are reversed before computing consistency and person-fit indices, so that a high score means the same thing on every item of the scale. Longstring uses the raw responses, as the respondent saw them, because a run of identical answers is a property of the answer sheet, not of the construct."
+msgid "These dimensions have no items and are ignored: %s."
 msgstr ""
 
 #: R/texts.R
-msgid "These scales have no items and are ignored: %s."
+msgid "These items are reversed before computing consistency and person-fit indices, so that a high score means the same thing on every item of the dimension. Longstring uses the raw responses, as the respondent saw them, because a run of identical answers is a property of the answer sheet, not of the construct."
 msgstr ""
 
 #: R/texts.R
-msgid "This is a development version of DataQualityLab: the integrity, response-quality, person-fit and convergence blocks are added one at a time, so only the declaration of scales is checked for now."
+msgid "This is a development version of DataQualityLab: the integrity, response-quality, person-fit and convergence blocks are added one at a time, so only the declaration of dimensions is checked for now."
 msgstr ""
 
 #: dqscreen/results/cqDescr.columns.title

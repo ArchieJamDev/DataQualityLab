@@ -47,14 +47,14 @@
 # Output: list(labels =, items =, all =, empty =, repeated =, neg =,
 #   neg_outside =). `items` is a named list of item vectors, one per scale
 #   that has at least one item; scales without items are listed in `empty`
-#   and left out; blank labels become "Scale k". `repeated` holds items
+#   and left out; blank labels become "Dimension k". `repeated` holds items
 #   declared in more than one scale, and `neg_outside` negatively worded
 #   items that belong to no scale: both are Category A errors, because every
 #   index is computed within one construct.
 # ES: Salida: list(labels =, items =, all =, empty =, repeated =, neg =,
 #   neg_outside =). `items` es una lista con nombre de vectores de ítems, una
 #   por escala con al menos un ítem; las escalas vacías se listan en `empty`
-#   y se omiten; las etiquetas en blanco pasan a "Scale k". `repeated`
+#   y se omiten; las etiquetas en blanco pasan a "Dimension k". `repeated`
 #   contiene los ítems declarados en más de una escala y `neg_outside` los
 #   ítems negativos que no pertenecen a ninguna escala: ambos son errores de
 #   Categoría A, porque cada índice se calcula dentro de un constructo.
@@ -66,7 +66,7 @@
     for (k in seq_along(scales)) {
         label <- scales[[k]]$label
         if (is.null(label) || length(label) != 1 || is.na(label) || !nzchar(trimws(label)))
-            label <- paste("Scale", k)
+            label <- paste("Dimension", k)
         label <- trimws(label)
         vars <- unlist(scales[[k]]$vars)
         if (length(vars) == 0) {

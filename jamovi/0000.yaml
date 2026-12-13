@@ -10,10 +10,10 @@ description: >
   DataQualityLab screens questionnaire data before analysis, with evidence-based
   guidance and interpretation for every result. It checks the integrity of the
   data file, computes careless-responding indices with the careless package and
-  polytomous person fit within each declared scale, and counts how many families
-  of signals agree for each respondent to propose a review priority. It never
-  deletes a case: it flags, explains and saves columns that can be used as a
-  filter. Full manual and worked examples:
+  polytomous person fit within each declared dimension, and counts how many
+  families of signals agree for each respondent to propose a review priority. It
+  never deletes a case: it flags, explains and saves columns that can be used as
+  a filter. Full manual and worked examples:
   https://imetric.es/index.php/en/dataqualitylab
 usesNative: false
 minApp: 1.0.8
@@ -27,8 +27,8 @@ analyses:
     menuSubgroup: Screening
     menuTitle: Data Quality Screening
     description: >
-      Screens questionnaire data within each declared scale: integrity of the
-      data file, careless-responding indices, polytomous person fit and the
+      Screens questionnaire data within each declared dimension: integrity of
+      the data file, careless-responding indices, polytomous person fit and the
       convergence of these signals into a review priority per respondent, with
       saved columns and plain-language interpretation. No case is ever deleted,
       imputed or recoded.

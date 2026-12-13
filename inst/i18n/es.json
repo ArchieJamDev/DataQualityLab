@@ -35,8 +35,8 @@
             "Add Attention Check": [
                 "Agregar ítem de atención"
             ],
-            "Add New Scale": [
-                "Agregar escala"
+            "Add New Dimension": [
+                "Agregar dimensión"
             ],
             "All respondents": [
                 "Todas las personas"
@@ -47,8 +47,8 @@
             "Analysis summary": [
                 "Resumen del análisis"
             ],
-            "Analysis summary: %d respondent(s), %d scale(s) and %d item(s) declared.": [
-                "Resumen del análisis: %d persona(s), %d escala(s) y %d ítem(s) declarados."
+            "Analysis summary: %d respondent(s), %d dimension(s) and %d item(s) declared.": [
+                "Resumen del análisis: %d persona(s), %d dimensión(es) y %d ítem(s) declarados."
             ],
             "Applied interpretation": [
                 "Interpretación aplicada"
@@ -101,8 +101,8 @@
             "Data Quality Screening": [
                 "Cribado de calidad de datos"
             ],
-            "Data Quality Screening checks questionnaire data before analysis, within each declared scale: the integrity of the data file, careless-responding indices, person fit, and how many of these signals agree for each respondent. Declare at least one scale with its items to begin. Nothing is ever deleted from your data: the analysis flags, explains and, if you ask for it, saves columns you can use as a filter.": [
-                "El cribado de calidad de datos revisa los datos de un cuestionario antes del análisis, dentro de cada escala declarada: la integridad del archivo de datos, los índices de respuesta descuidada, el ajuste persona y cuántas de estas señales coinciden en cada persona. Declare al menos una escala con sus ítems para empezar. Nunca se borra nada de sus datos: el análisis marca, explica y, si usted lo pide, guarda columnas que puede usar como filtro."
+            "Data Quality Screening checks questionnaire data before analysis, within each declared dimension: the integrity of the data file, careless-responding indices, person fit, and how many of these signals agree for each respondent. Declare at least one dimension with its items to begin; if the instrument measures a single dimension, declare only that one. Nothing is ever deleted from your data: the analysis flags, explains and, if you ask for it, saves columns you can use as a filter.": [
+                "El cribado de calidad de datos revisa los datos de un cuestionario antes del análisis, dentro de cada dimensión declarada: la integridad del archivo de datos, los índices de respuesta descuidada, el ajuste persona y cuántas de estas señales coinciden en cada persona. Declare al menos una dimensión con sus ítems para empezar; si el instrumento mide una sola dimensión, declare solo esa. Nunca se borra nada de sus datos: el análisis marca, explica y, si usted lo pide, guarda columnas que puede usar como filtro."
             ],
             "DataQuality Lab": [
                 "DataQuality Lab"
@@ -110,11 +110,29 @@
             "DataQualityLab %s, careless %s, mirt %s, %s; run on %s.": [
                 "DataQualityLab %s, careless %s, mirt %s, %s; ejecutado el %s."
             ],
-            "DataQualityLab screens questionnaire data before analysis, with evidence-based guidance and interpretation for every result. It checks the integrity of the data file, computes careless-responding indices with the careless package and polytomous person fit within each declared scale, and counts how many families of signals agree for each respondent to propose a review priority. It never deletes a case: it flags, explains and saves columns that can be used as a filter. Full manual and worked examples: https://imetric.es/index.php/en/dataqualitylab": [
-                "DataQualityLab revisa los datos de un cuestionario antes del análisis, con orientación basada en evidencia e interpretación para cada resultado. Comprueba la integridad del archivo de datos, calcula índices de respuesta descuidada con el paquete careless y el ajuste persona politómico dentro de cada escala declarada, y cuenta cuántas familias de señales coinciden en cada persona para proponer una prioridad de revisión. Nunca borra un caso: marca, explica y guarda columnas que pueden usarse como filtro. Manual completo y ejemplos: https://imetric.es/index.php/es/dataqualitylab"
+            "DataQualityLab screens questionnaire data before analysis, with evidence-based guidance and interpretation for every result. It checks the integrity of the data file, computes careless-responding indices with the careless package and polytomous person fit within each declared dimension, and counts how many families of signals agree for each respondent to propose a review priority. It never deletes a case: it flags, explains and saves columns that can be used as a filter. Full manual and worked examples: https://imetric.es/index.php/en/dataqualitylab": [
+                "DataQualityLab revisa los datos de un cuestionario antes del análisis, con orientación basada en evidencia e interpretación para cada resultado. Comprueba la integridad del archivo de datos, calcula índices de respuesta descuidada con el paquete careless y el ajuste persona politómico dentro de cada dimensión declarada, y cuenta cuántas familias de señales coinciden en cada persona para proponer una prioridad de revisión. Nunca borra un caso: marca, explica y guarda columnas que pueden usarse como filtro. Manual completo y ejemplos: https://imetric.es/index.php/es/dataqualitylab"
             ],
             "Decision": [
                 "Decisión"
+            ],
+            "Dimension": [
+                "Dimensión"
+            ],
+            "Dimension {0}": [
+                "Dimensión {0}"
+            ],
+            "Dimension 1": [
+                "Dimensión 1"
+            ],
+            "Dimensions": [
+                "Dimensiones"
+            ],
+            "Dimensions with fewer than 4 items are left out of even-odd consistency: %s.": [
+                "Las dimensiones con menos de 4 ítems quedan fuera de la consistencia par-impar: %s."
+            ],
+            "Dimensions with fewer than 6 items are left out of person fit, because its statistics are unstable with so few items: %s.": [
+                "Las dimensiones con menos de 6 ítems quedan fuera del ajuste persona, porque sus estadísticos son inestables con tan pocos ítems: %s."
             ],
             "Distribution of each index": [
                 "Distribución de cada índice"
@@ -143,14 +161,14 @@
             "Even-odd consistency": [
                 "Consistencia par-impar"
             ],
-            "Every item is checked against this range: a score outside it is counted as out of range, and the reversal of negatively worded items uses it (lowest + highest - score). In version 1 every item shares one range; if your scales use different response formats, screen them in separate runs.": [
-                "Cada ítem se compara con este rango: un puntaje fuera de él se cuenta como fuera de rango, y la inversión de los ítems redactados en negativo lo usa (mínimo + máximo - puntaje). En la versión 1 todos los ítems comparten un mismo rango; si sus escalas usan formatos de respuesta distintos, revíselas en ejecuciones separadas."
+            "Every item is checked against this range: a score outside it is counted as out of range, and the reversal of negatively worded items uses it (lowest + highest - score). In version 1 every item shares one range; if your dimensions use different response formats, screen them in separate runs.": [
+                "Cada ítem se compara con este rango: un puntaje fuera de él se cuenta como fuera de rango, y la inversión de los ítems redactados en negativo lo usa (mínimo + máximo - puntaje). En la versión 1 todos los ítems comparten un mismo rango; si sus dimensiones usan formatos de respuesta distintos, revíselas en ejecuciones separadas."
             ],
             "Family": [
                 "Familia"
             ],
-            "Fewer than 3 scales are declared, so even-odd consistency is not computed: the correlation between the even and odd halves needs at least 3 pairs of scale scores per person.": [
-                "Hay menos de 3 escalas declaradas, así que la consistencia par-impar no se calcula: la correlación entre las mitades par e impar necesita al menos 3 pares de puntuaciones de escala por persona."
+            "Fewer than 3 dimensions are declared, so even-odd consistency is not computed: the correlation between the even and odd halves needs at least 3 pairs of dimension scores per person.": [
+                "Hay menos de 3 dimensiones declaradas, así que la consistencia par-impar no se calcula: la correlación entre las mitades par e impar necesita al menos 3 pares de puntuaciones de dimensión por persona."
             ],
             "Findings": [
                 "Hallazgos"
@@ -203,8 +221,8 @@
             "Group": [
                 "Grupo"
             ],
-            "Half of the scale's items": [
-                "La mitad de los ítems de la escala"
+            "Half of the dimension's items": [
+                "La mitad de los ítems de la dimensión"
             ],
             "Height (0 = automatic)": [
                 "Alto (0 = automático)"
@@ -371,8 +389,8 @@
             "No findings to report.": [
                 "No hay hallazgos que informar."
             ],
-            "No item is declared as negatively worded, so every item is treated as positively worded (a higher score means more of the construct). If any scale has negatively worded items, list them: otherwise consistency, synonym, antonym and person-fit indices treat attentive respondents as inconsistent.": [
-                "No hay ítems declarados como redactados en negativo, así que todos los ítems se tratan como positivos (un puntaje más alto significa más del constructo). Si alguna escala tiene ítems redactados en negativo, indíquelos: de lo contrario, los índices de consistencia, sinónimos, antónimos y ajuste persona tratan como inconsistentes a personas atentas."
+            "No item is declared as negatively worded, so every item is treated as positively worded (a higher score means more of the construct). If any dimension has negatively worded items, list them: otherwise consistency, synonym, antonym and person-fit indices treat attentive respondents as inconsistent.": [
+                "No hay ítems declarados como redactados en negativo, así que todos los ítems se tratan como positivos (un puntaje más alto significa más del constructo). Si alguna dimensión tiene ítems redactados en negativo, indíquelos: de lo contrario, los índices de consistencia, sinónimos, antónimos y ajuste persona tratan como inconsistentes a personas atentas."
             ],
             "No points of uncertainty were detected.": [
                 "No se detectaron puntos de incertidumbre."
@@ -518,29 +536,11 @@
             "Run length": [
                 "Longitud de la racha"
             ],
-            "Scale": [
-                "Escala"
-            ],
-            "Scale {0}": [
-                "Escala {0}"
-            ],
-            "Scale 1": [
-                "Escala 1"
-            ],
-            "Scales": [
-                "Escalas"
-            ],
-            "Scales with fewer than 4 items are left out of even-odd consistency: %s.": [
-                "Las escalas con menos de 4 ítems quedan fuera de la consistencia par-impar: %s."
-            ],
-            "Scales with fewer than 6 items are left out of person fit, because its statistics are unstable with so few items: %s.": [
-                "Las escalas con menos de 6 ítems quedan fuera del ajuste persona, porque sus estadísticos son inestables con tan pocos ítems: %s."
-            ],
             "Screening": [
                 "Cribado"
             ],
-            "Screens questionnaire data within each declared scale: integrity of the data file, careless-responding indices, polytomous person fit and the convergence of these signals into a review priority per respondent, with saved columns and plain-language interpretation. No case is ever deleted, imputed or recoded.": [
-                "Revisa los datos de un cuestionario dentro de cada escala declarada: integridad del archivo de datos, índices de respuesta descuidada, ajuste persona politómico y la convergencia de estas señales en una prioridad de revisión por persona, con columnas guardadas e interpretación en lenguaje claro. Ningún caso se borra, imputa ni recodifica."
+            "Screens questionnaire data within each declared dimension: integrity of the data file, careless-responding indices, polytomous person fit and the convergence of these signals into a review priority per respondent, with saved columns and plain-language interpretation. No case is ever deleted, imputed or recoded.": [
+                "Revisa los datos de un cuestionario dentro de cada dimensión declarada: integridad del archivo de datos, índices de respuesta descuidada, ajuste persona politómico y la convergencia de estas señales en una prioridad de revisión por persona, con columnas guardadas e interpretación en lenguaje claro. Ningún caso se borra, imputa ni recodifica."
             ],
             "SD": [
                 "DE"
@@ -575,29 +575,29 @@
             "The correct answer of the attention check %s could not be read: '%s'. Write one or more numbers separated by commas, for example 5 or 4, 5.": [
                 "No se pudo leer la respuesta correcta del ítem de atención %s: '%s'. Escriba uno o más números separados por comas, por ejemplo 5 o 4, 5."
             ],
-            "The following items are declared in more than one scale: %s. Every index is computed within one construct, so each item must belong to exactly one scale. Remove the repeated items from all but one scale.": [
-                "Los siguientes ítems están declarados en más de una escala: %s. Cada índice se calcula dentro de un constructo, así que cada ítem debe pertenecer a una sola escala. Quite los ítems repetidos de todas las escalas menos una."
+            "The dimensions were declared correctly: every item belongs to exactly one dimension, and every negatively worded item belongs to a dimension. The screening blocks will be computed within each of these dimensions.": [
+                "Las dimensiones se declararon correctamente: cada ítem pertenece a una sola dimensión y cada ítem redactado en negativo pertenece a una dimensión. Los bloques de cribado se calcularán dentro de cada una de estas dimensiones."
             ],
-            "The following negatively worded items do not belong to any declared scale: %s. Reversal only makes sense within a scale. Add them to their scale, or remove them from Negatively worded items.": [
-                "Los siguientes ítems redactados en negativo no pertenecen a ninguna escala declarada: %s. La inversión solo tiene sentido dentro de una escala. Agréguelos a su escala o quítelos de Ítems redactados en negativo."
+            "The following items are declared in more than one dimension: %s. Every index is computed within one construct, so each item must belong to exactly one dimension. Remove the repeated items from all but one dimension.": [
+                "Los siguientes ítems están declarados en más de una dimensión: %s. Cada índice se calcula dentro de un constructo, así que cada ítem debe pertenecer a una sola dimensión. Quite los ítems repetidos de todas las dimensiones menos una."
+            ],
+            "The following negatively worded items do not belong to any declared dimension: %s. Reversal only makes sense within a dimension. Add them to their dimension, or remove them from Negatively worded items.": [
+                "Los siguientes ítems redactados en negativo no pertenecen a ninguna dimensión declarada: %s. La inversión solo tiene sentido dentro de una dimensión. Agréguelos a su dimensión o quítelos de Ítems redactados en negativo."
             ],
             "The lowest valid score (%s) must be below the highest valid score (%s). Correct the score range in Data.": [
                 "El puntaje válido más bajo (%s) debe ser menor que el más alto (%s). Corrija el rango de puntajes en Datos."
             ],
-            "The scales were declared correctly: every item belongs to exactly one scale, and every negatively worded item belongs to a scale. The screening blocks will be computed within each of these scales.": [
-                "Las escalas se declararon correctamente: cada ítem pertenece a una sola escala y cada ítem redactado en negativo pertenece a una escala. Los bloques de cribado se calcularán dentro de cada una de estas escalas."
-            ],
             "These codes are counted as suspicious and treated as missing in every index. They are never changed in your data. Leave the field empty if your data use only empty cells for missing values.": [
                 "Estos códigos se cuentan como sospechosos y se tratan como perdidos en todos los índices. Nunca se modifican en sus datos. Deje el campo vacío si sus datos usan solo celdas vacías para los valores perdidos."
             ],
-            "These items are reversed before computing consistency and person-fit indices, so that a high score means the same thing on every item of the scale. Longstring uses the raw responses, as the respondent saw them, because a run of identical answers is a property of the answer sheet, not of the construct.": [
-                "Estos ítems se invierten antes de calcular los índices de consistencia y de ajuste persona, para que un puntaje alto signifique lo mismo en todos los ítems de la escala. Longstring usa las respuestas en bruto, tal como las vio la persona, porque una racha de respuestas idénticas es una propiedad de la hoja de respuestas, no del constructo."
+            "These dimensions have no items and are ignored: %s.": [
+                "Estas dimensiones no tienen ítems y se ignoran: %s."
             ],
-            "These scales have no items and are ignored: %s.": [
-                "Estas escalas no tienen ítems y se ignoran: %s."
+            "These items are reversed before computing consistency and person-fit indices, so that a high score means the same thing on every item of the dimension. Longstring uses the raw responses, as the respondent saw them, because a run of identical answers is a property of the answer sheet, not of the construct.": [
+                "Estos ítems se invierten antes de calcular los índices de consistencia y de ajuste persona, para que un puntaje alto signifique lo mismo en todos los ítems de la dimensión. Longstring usa las respuestas en bruto, tal como las vio la persona, porque una racha de respuestas idénticas es una propiedad de la hoja de respuestas, no del constructo."
             ],
-            "This is a development version of DataQualityLab: the integrity, response-quality, person-fit and convergence blocks are added one at a time, so only the declaration of scales is checked for now.": [
-                "Esta es una versión en desarrollo de DataQualityLab: los bloques de integridad, calidad de respuesta, ajuste persona y convergencia se agregan uno a uno, así que por ahora solo se comprueba la declaración de escalas."
+            "This is a development version of DataQualityLab: the integrity, response-quality, person-fit and convergence blocks are added one at a time, so only the declaration of dimensions is checked for now.": [
+                "Esta es una versión en desarrollo de DataQualityLab: los bloques de integridad, calidad de respuesta, ajuste persona y convergencia se agregan uno a uno, así que por ahora solo se comprueba la declaración de dimensiones."
             ],
             "Threshold": [
                 "Umbral"

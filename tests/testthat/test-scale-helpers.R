@@ -32,7 +32,7 @@ test_that(".dq_scale_spec reads scales, drops empty ones and names blank labels"
         list(label = "Anxiety", vars = c("a1", "a2")),
         list(label = "", vars = c("b1")),
         list(label = "Empty", vars = list())), neg = "a2")
-    expect_identical(spec$labels, c("Anxiety", "Scale 2"))
+    expect_identical(spec$labels, c("Anxiety", "Dimension 2"))
     expect_identical(spec$all, c("a1", "a2", "b1"))
     expect_identical(spec$empty, "Empty")
     expect_identical(spec$neg, "a2")
