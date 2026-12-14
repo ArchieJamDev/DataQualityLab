@@ -43,11 +43,11 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
-"%d out-of-range score(s), treated as missing, in: %s. Check the score range "
-"and the data entry."
+"%d out-of-range score(s), treated as missing, in: %s (details in the "
+"warnings above)."
 msgstr ""
-"%d puntuación(es) fuera de rango, tratada(s) como perdida(s), en: %s. Revise"
-" el rango de puntuaciones y la digitación."
+"%d puntuación(es) fuera de rango, tratada(s) como perdida(s), en: %s "
+"(detalles en los avisos de arriba)."
 
 #: R/texts.R
 msgid "%d respondent ID(s) appear in more than one row."
@@ -56,6 +56,26 @@ msgstr "%d ID de persona aparecen en más de una fila."
 #: R/texts.R
 msgid "%d respondent(s) (%s%%) are above %s%% of missing items."
 msgstr "%d persona(s) (%s%%) superan el %s%% de ítems perdidos."
+
+#: R/texts.R
+msgid ""
+"%d score(s) fall outside the valid range and are treated as missing in every"
+" index; check the data entry of those cells."
+msgstr ""
+"%d puntaje(s) quedan fuera del rango válido y se tratan como perdidos en "
+"todos los índices; revise la digitación de esas celdas."
+
+#: R/texts.R
+msgid ""
+"%s: %d score(s) outside the valid range %s (values found: %s); the scores "
+"observed go from %s to %s. If that is the response format, change the "
+"general range in Data or write it as the own range of the dimension; "
+"otherwise check the data entry."
+msgstr ""
+"%s: %d puntaje(s) fuera del rango válido %s (valores encontrados: %s); los "
+"puntajes observados van de %s a %s. Si ese es el formato de respuesta, "
+"cambie el rango general en Datos o escríbalo como rango propio de la "
+"dimensión; si no, revise la digitación."
 
 #: dqscreen/options/plotAxisAngle/a45.title
 msgid "45 degrees"
@@ -158,6 +178,10 @@ msgstr "Tiempo de respuesta (opcional)"
 #: dqscreen/options/timeVar.title
 msgid "Completion time (seconds)"
 msgstr "Tiempo de respuesta (segundos)"
+
+#: R/texts.R
+msgid "constant"
+msgstr "constante"
 
 #: dqscreen/ui[0][3]/attnItems.template/attnCorrect.label
 msgid "Correct answer(s)"
@@ -269,17 +293,13 @@ msgstr "ID duplicados y filas idénticas"
 msgid "Element"
 msgstr "Elemento"
 
+#: R/texts.R
+msgid "empty"
+msgstr "vacío"
+
 #: dqscreen/results/reproducibilityCode.title
 msgid "Equivalent R code"
 msgstr "Código R equivalente"
-
-#: R/shared-helpers.R
-msgid ""
-"Equivalent R code (the same calls this analysis made, with its current "
-"options):"
-msgstr ""
-"Código R equivalente (las mismas llamadas que hizo este análisis, con sus "
-"opciones actuales):"
 
 #: dqscreen/options/doEvenOdd.title
 msgid "Even-odd consistency"
@@ -367,17 +387,13 @@ msgstr "Personas marcadas"
 
 #: R/texts.R
 msgid ""
-"Flags respondents whose answers deserve a second look, within each "
-"dimension; atypical does not mean invalid, and no case is ever deleted. What"
-" the analysis does and how to read each table: jamovi's help panel. "
-"Development version: for now the declaration of dimensions and the integrity"
-" of the data are checked."
+"Flags answers that deserve a second look, within each dimension: atypical "
+"does not mean invalid, and no case is ever deleted (how to read each table: "
+"jamovi's help panel)."
 msgstr ""
-"Señala a las personas cuyas respuestas merecen una segunda mirada, dentro de"
-" cada dimensión; atípico no significa inválido, y nunca se borra ningún "
-"caso. Qué hace el análisis y cómo leer cada tabla: panel de ayuda de jamovi."
-" Versión en desarrollo: por ahora se revisan la declaración de dimensiones y"
-" la integridad de los datos."
+"Señala las respuestas que merecen una segunda mirada, dentro de cada "
+"dimensión: atípico no significa inválido, y nunca se borra ningún caso (cómo"
+" leer cada tabla: panel de ayuda de jamovi)."
 
 #: R/texts.R
 msgid "floor"
@@ -392,6 +408,16 @@ msgid "Floor and ceiling effects are flagged above %s%% of usable answers."
 msgstr ""
 "Los efectos suelo y techo se señalan por encima del %s%% de las respuestas "
 "utilizables."
+
+#: R/texts.R
+msgid ""
+"Floor and ceiling effects describe the items, not the respondents: they "
+"never count as a signal against anyone, but they lower the precision of the "
+"indices at that end of the scale."
+msgstr ""
+"Los efectos suelo y techo describen a los ítems, no a las personas: nunca "
+"cuentan como señal contra nadie, pero reducen la precisión de los índices en"
+" ese extremo de la escala."
 
 #: dqscreen/options/floorCeilPct.title
 msgid "Floor or ceiling above (%)"
@@ -520,6 +546,14 @@ msgstr "Ítems sin variabilidad"
 
 #: R/texts.R
 msgid ""
+"Items without variability add nothing to the indices of their dimension; "
+"check whether they were coded or exported correctly."
+msgstr ""
+"Los ítems sin variabilidad no aportan nada a los índices de su dimensión; "
+"revise si se codificaron o exportaron bien."
+
+#: R/texts.R
+msgid ""
 "Items without variability: %s. They add nothing to any index of their "
 "dimension."
 msgstr ""
@@ -544,6 +578,16 @@ msgstr "Longstring"
 #: dqscreen/options/lsCut.title
 msgid "Longstring cut-off"
 msgstr "Corte de longstring"
+
+#: R/texts.R
+msgid ""
+"Look at the duplicated rows before deciding: a repeated row is usually a "
+"double submission or a test entry, and keeping both copies gives that person"
+" double weight."
+msgstr ""
+"Revise las filas duplicadas antes de decidir: una fila repetida suele ser un"
+" envío doble o una prueba, y conservar ambas copias le da doble peso a esa "
+"persona."
 
 #: dqscreen/options/scoreMin.title
 msgid "Lowest valid score (general)"
@@ -626,13 +670,17 @@ msgid ""
 "Missing: answers that cannot be used (empty cells, missing-value codes, out-"
 "of-range scores and text). Percentages of SD, modal category, floor and "
 "ceiling are over usable answers. Floor or ceiling flagged above %s%%; rare "
-"categories below %s%%, unused ones included."
+"categories below %s%%, unused ones included. Flag: range = out-of-range "
+"scores; rare = rare categories; constant = no variability; empty = no usable"
+" answer."
 msgstr ""
 "Perdidos: respuestas que no se pueden usar (celdas vacías, códigos de "
 "perdido, puntuaciones fuera de rango y texto). La DT y los porcentajes de "
 "categoría modal, suelo y techo son sobre las respuestas utilizables. Suelo o"
 " techo señalados por encima del %s%%; categorías escasas por debajo del "
-"%s%%, incluidas las no usadas."
+"%s%%, incluidas las no usadas. Marca: rango = puntajes fuera de rango; "
+"escasas = categorías escasas; constante = sin variabilidad; vacío = sin "
+"respuestas utilizables."
 
 #: dqscreen/results/intItems.columns.title
 msgid "Modal category (%)"
@@ -701,14 +749,6 @@ msgid "No respondent is above %s%% of missing items."
 msgstr "Ninguna persona supera el %s%% de ítems perdidos."
 
 #: R/texts.R
-msgid "no usable answers"
-msgstr "sin respuestas utilizables"
-
-#: R/texts.R
-msgid "no variability"
-msgstr "sin variabilidad"
-
-#: R/texts.R
 msgid "No warnings."
 msgstr "No hay advertencias."
 
@@ -740,6 +780,19 @@ msgstr "Errores de Guttman normalizados (Gp)"
 msgid "Not computable"
 msgstr "No computable"
 
+#: R/texts.R
+msgid ""
+"Of the %d answers that cannot be used, %d are scores outside the valid "
+"range. That many usually means the range does not match the response format "
+"rather than errors in the data: check the range before reading the other "
+"blocks, because these answers are treated as missing in every index."
+msgstr ""
+"De las %d respuestas que no se pueden usar, %d son puntajes fuera del rango "
+"válido. Tantos suelen indicar que el rango no coincide con el formato de "
+"respuesta, más que errores en los datos: revise el rango antes de leer los "
+"demás bloques, porque estas respuestas se tratan como perdidas en todos los "
+"índices."
+
 #: dqscreen/results/intZeroVar.columns.title
 msgid "Only value"
 msgstr "Único valor"
@@ -747,10 +800,6 @@ msgstr "Único valor"
 #: dqscreen/results/intItems.columns.title
 msgid "Out of range"
 msgstr "Fuera de rango"
-
-#: R/texts.R
-msgid "out of range"
-msgstr "fuera de rango"
 
 #: dqscreen/options/plotOverlap.title dqscreen/results/overlap.title
 #: dqscreen/results/plotOverlapImg.title
@@ -825,13 +874,17 @@ msgstr "Pares de sinónimos y antónimos psicométricos"
 msgid "Psychometric synonyms"
 msgstr "Sinónimos psicométricos"
 
+#: R/texts.R
+msgid "range"
+msgstr "rango"
+
+#: R/texts.R
+msgid "rare"
+msgstr "escasas"
+
 #: dqscreen/results/intItems.columns.title
 msgid "Rare categories"
 msgstr "Categorías escasas"
-
-#: R/texts.R
-msgid "rare categories"
-msgstr "categorías escasas"
 
 #: dqscreen/options/rareCatPct.title
 msgid "Rare category below (%)"
@@ -1036,6 +1089,14 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"The data file shows no integrity problem that needs attention before "
+"screening the respondents."
+msgstr ""
+"El archivo de datos no muestra ningún problema de integridad que requiera "
+"atención antes de cribar a las personas."
+
+#: R/texts.R
+msgid ""
 "The dimensions were declared correctly: every item belongs to exactly one "
 "dimension, and every negatively worded item belongs to a dimension. The "
 "screening blocks will be computed within each of these dimensions."
@@ -1078,6 +1139,17 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"The respondents above the missing threshold rest on few usable answers, so "
+"their indices in the next blocks are less reliable. Missing answers alone do"
+" not show careless responding; read them together with the other signals."
+msgstr ""
+"Las personas por encima del umbral de perdidos descansan en pocas respuestas"
+" utilizables, así que sus índices en los bloques siguientes son menos "
+"fiables. Los perdidos por sí solos no muestran respuesta descuidada; léalos "
+"junto con las demás señales."
+
+#: R/texts.R
+msgid ""
 "These codes are counted as suspicious and treated as missing in every index."
 " They are never changed in your data. Leave the field empty if your data use"
 " only empty cells for missing values."
@@ -1085,10 +1157,6 @@ msgstr ""
 "Estos códigos se cuentan como sospechosos y se tratan como perdidos en todos"
 " los índices. Nunca se modifican en sus datos. Deje el campo vacío si sus "
 "datos usan solo celdas vacías para los valores perdidos."
-
-#: R/texts.R
-msgid "These dimensions have no items and are ignored: %s."
-msgstr "Estas dimensiones no tienen ítems y se ignoran: %s."
 
 #: R/texts.R
 msgid ""

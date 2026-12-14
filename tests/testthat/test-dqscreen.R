@@ -157,7 +157,7 @@ test_that("dqscreen reports missing codes, out-of-range scores, duplicates and z
     items <- a$results$intItems$asDF
     expect_identical(items$suspicious[items$item == "s1_i1"], 1L)
     expect_identical(items$outRange[items$item == "s1_i2"], 1L)
-    expect_match(items$flag[items$item == "s2_i1"], "no variability")
+    expect_match(items$flag[items$item == "s2_i1"], "constant")
     dup <- a$results$intDuplicates$asDF
     expect_true(all(c("Repeated ID", "Identical answers") %in% dup$type))
     expect_identical(dup$rows[dup$type == "Repeated ID"], "1, 2")
@@ -208,4 +208,20 @@ test_that("dqscreen counts out-of-range scores with the range of each dimension"
     items <- a$results$intItems$asDF
     expect_identical(items$outRange[items$item == "s3_i1"], 0L)
     expect_silent(parse(text = a$results$reproducibilityCode$content))
+})
+
+test_that("dqscreen shows the out-of-range values found and does not repeat warnings", {
+    data <- edgeQuestionnaire()
+    data$s2_i1[1:4] <- c(6, 7, 7, 6)
+    a <- runAnalysis("dqscreen", data, scales = c(edgeScales(data), list(list(label = "Empty", range = "", vars = list()))))
+    warn <- htmlText(a$results$warnings)
+    expect_match(warn, "Dimension 2: 4 score(s) outside the valid range 1-5 (values found: 6 (2), 7 (2))", fixed = TRUE)
+    expect_match(warn, "go from 1 to 7", fixed = TRUE)
+    # Empty dimensions are ignored without a warning.
+    # ES: Las dimensiones vacías se ignoran sin aviso.
+    expect_false(grepl("Empty", warn))
+    key <- htmlText(a$results$keySummary)
+    expect_false(grepl("Warnings", key))
+    expect_match(htmlText(a$results$interpretation), "fall outside the valid range")
+    expect_false(grepl("Equivalent R code", htmlText(a$results$reproducibility)))
 })

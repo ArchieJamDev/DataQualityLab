@@ -89,8 +89,10 @@
 #   row_names  - row numbers to report (jamovi's, 1-based).
 # Output: list with
 #   items      - data frame, one row per item (see .r.yaml intItems), plus
-#                `flags` (list of flag codes per item) and `rare` (list of
-#                rare categories with their %).
+#                `flags` (list of flag codes per item), `rare` (list of
+#                rare categories with their %), `oor` (the out-of-range
+#                values found) and `observed` (lowest and highest number
+#                found, codes left out).
 #   usable     - numeric matrix of usable answers (NA otherwise), for the
 #                later blocks.
 #   person     - data frame: row, missing (n), missing_pct, flagged.
@@ -175,6 +177,11 @@
              ceilPct = ceil_pct,
              valid = nv,
              only = if (nv > 0 && distinct == 1) x[1] else NA_real_,
+             oor = num[out_range[, j], j],
+             observed = {
+                 v <- num[present[, j] & !is_code[, j], j]
+                 if (length(v) == 0) c(NA_real_, NA_real_) else range(v)
+             },
              flags = flags,
              rare = rare)
     })
@@ -195,6 +202,8 @@
         stringsAsFactors = FALSE)
     item_df$flags <- lapply(item_rows, `[[`, "flags")
     item_df$rare <- lapply(item_rows, `[[`, "rare")
+    item_df$oor <- lapply(item_rows, `[[`, "oor")
+    item_df$observed <- lapply(item_rows, `[[`, "observed")
 
     # Respondents: missing items over every declared item.
     # ES: Personas: ítems perdidos sobre todos los ítems declarados.

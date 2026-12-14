@@ -37,8 +37,8 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
-"%d out-of-range score(s), treated as missing, in: %s. Check the score range "
-"and the data entry."
+"%d out-of-range score(s), treated as missing, in: %s (details in the "
+"warnings above)."
 msgstr ""
 
 #: R/texts.R
@@ -47,6 +47,20 @@ msgstr ""
 
 #: R/texts.R
 msgid "%d respondent(s) (%s%%) are above %s%% of missing items."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"%d score(s) fall outside the valid range and are treated as missing in every "
+"index; check the data entry of those cells."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"%s: %d score(s) outside the valid range %s (values found: %s); the scores "
+"observed go from %s to %s. If that is the response format, change the "
+"general range in Data or write it as the own range of the dimension; "
+"otherwise check the data entry."
 msgstr ""
 
 #: dqscreen/options/plotAxisAngle/a45.title
@@ -143,6 +157,10 @@ msgstr ""
 
 #: dqscreen/options/timeVar.title
 msgid "Completion time (seconds)"
+msgstr ""
+
+#: R/texts.R
+msgid "constant"
 msgstr ""
 
 #: dqscreen/ui[0][3]/attnItems.template/attnCorrect.label
@@ -250,14 +268,12 @@ msgstr ""
 msgid "Element"
 msgstr ""
 
-#: dqscreen/results/reproducibilityCode.title
-msgid "Equivalent R code"
+#: R/texts.R
+msgid "empty"
 msgstr ""
 
-#: R/shared-helpers.R
-msgid ""
-"Equivalent R code (the same calls this analysis made, with its current "
-"options):"
+#: dqscreen/results/reproducibilityCode.title
+msgid "Equivalent R code"
 msgstr ""
 
 #: dqscreen/options/doEvenOdd.title
@@ -336,11 +352,9 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
-"Flags respondents whose answers deserve a second look, within each "
-"dimension; atypical does not mean invalid, and no case is ever deleted. What "
-"the analysis does and how to read each table: jamovi's help panel. "
-"Development version: for now the declaration of dimensions and the integrity "
-"of the data are checked."
+"Flags answers that deserve a second look, within each dimension: atypical "
+"does not mean invalid, and no case is ever deleted (how to read each table: "
+"jamovi's help panel)."
 msgstr ""
 
 #: R/texts.R
@@ -353,6 +367,13 @@ msgstr ""
 
 #: R/texts.R
 msgid "Floor and ceiling effects are flagged above %s%% of usable answers."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Floor and ceiling effects describe the items, not the respondents: they "
+"never count as a signal against anyone, but they lower the precision of the "
+"indices at that end of the scale."
 msgstr ""
 
 #: dqscreen/options/floorCeilPct.title
@@ -476,6 +497,12 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"Items without variability add nothing to the indices of their dimension; "
+"check whether they were coded or exported correctly."
+msgstr ""
+
+#: R/texts.R
+msgid ""
 "Items without variability: %s. They add nothing to any index of their "
 "dimension."
 msgstr ""
@@ -499,6 +526,13 @@ msgstr ""
 
 #: dqscreen/options/lsCut.title
 msgid "Longstring cut-off"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Look at the duplicated rows before deciding: a repeated row is usually a "
+"double submission or a test entry, and keeping both copies gives that person "
+"double weight."
 msgstr ""
 
 #: dqscreen/options/scoreMin.title
@@ -581,7 +615,9 @@ msgid ""
 "Missing: answers that cannot be used (empty cells, missing-value codes, "
 "out-of-range scores and text). Percentages of SD, modal category, floor and "
 "ceiling are over usable answers. Floor or ceiling flagged above %s%%; rare "
-"categories below %s%%, unused ones included."
+"categories below %s%%, unused ones included. Flag: range = out-of-range "
+"scores; rare = rare categories; constant = no variability; empty = no usable "
+"answer."
 msgstr ""
 
 #: dqscreen/results/intItems.columns.title
@@ -646,14 +682,6 @@ msgid "No respondent is above %s%% of missing items."
 msgstr ""
 
 #: R/texts.R
-msgid "no usable answers"
-msgstr ""
-
-#: R/texts.R
-msgid "no variability"
-msgstr ""
-
-#: R/texts.R
 msgid "No warnings."
 msgstr ""
 
@@ -685,16 +713,20 @@ msgstr ""
 msgid "Not computable"
 msgstr ""
 
+#: R/texts.R
+msgid ""
+"Of the %d answers that cannot be used, %d are scores outside the valid "
+"range. That many usually means the range does not match the response format "
+"rather than errors in the data: check the range before reading the other "
+"blocks, because these answers are treated as missing in every index."
+msgstr ""
+
 #: dqscreen/results/intZeroVar.columns.title
 msgid "Only value"
 msgstr ""
 
 #: dqscreen/results/intItems.columns.title
 msgid "Out of range"
-msgstr ""
-
-#: R/texts.R
-msgid "out of range"
 msgstr ""
 
 #: dqscreen/options/plotOverlap.title
@@ -772,12 +804,16 @@ msgstr ""
 msgid "Psychometric synonyms"
 msgstr ""
 
-#: dqscreen/results/intItems.columns.title
-msgid "Rare categories"
+#: R/texts.R
+msgid "range"
 msgstr ""
 
 #: R/texts.R
-msgid "rare categories"
+msgid "rare"
+msgstr ""
+
+#: dqscreen/results/intItems.columns.title
+msgid "Rare categories"
 msgstr ""
 
 #: dqscreen/options/rareCatPct.title
@@ -970,6 +1006,12 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"The data file shows no integrity problem that needs attention before "
+"screening the respondents."
+msgstr ""
+
+#: R/texts.R
+msgid ""
 "The dimensions were declared correctly: every item belongs to exactly one "
 "dimension, and every negatively worded item belongs to a dimension. The "
 "screening blocks will be computed within each of these dimensions."
@@ -998,13 +1040,16 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
-"These codes are counted as suspicious and treated as missing in every index. "
-"They are never changed in your data. Leave the field empty if your data use "
-"only empty cells for missing values."
+"The respondents above the missing threshold rest on few usable answers, so "
+"their indices in the next blocks are less reliable. Missing answers alone do "
+"not show careless responding; read them together with the other signals."
 msgstr ""
 
 #: R/texts.R
-msgid "These dimensions have no items and are ignored: %s."
+msgid ""
+"These codes are counted as suspicious and treated as missing in every index. "
+"They are never changed in your data. Leave the field empty if your data use "
+"only empty cells for missing values."
 msgstr ""
 
 #: R/texts.R

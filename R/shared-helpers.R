@@ -285,9 +285,12 @@
         paste0(.dq_md_strong(heading), "\n\n",
                if (length(lines) > 0) .dq_md_list(lines) else .dq_md_escape(empty))
     }
+    # The warnings are not repeated here: they have their own block at the
+    # top of the output.
+    # ES: Los avisos no se repiten aquí: tienen su propio bloque al inicio de
+    # los resultados.
     paste(section(txt("h_findings"), key$findings, txt("none_findings")),
           section(txt("h_uncertain"), key$uncertain, txt("none_uncertain")),
-          section(txt("h_warnings"), key$warnings, txt("none_warnings")),
           sep = "\n\n")
 }
 
@@ -562,8 +565,7 @@
     info <- c(sprintf(.("DataQualityLab %s, careless %s, mirt %s, %s; run on %s."),
                       version("DataQualityLab"), version("careless"), version("mirt"),
                       R.version.string, format(Sys.Date())),
-              seeds,
-              .("Equivalent R code (the same calls this analysis made, with its current options):"))
+              seeds)
     # The text goes to a Text result and the code to a native Preformatted
     # element, which follows the results theme and copies as plain text.
     # ES: El texto va a un resultado Text y el código a un elemento

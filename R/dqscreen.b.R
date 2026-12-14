@@ -180,7 +180,7 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             # -----------------------------------------------------------------
             if (isTRUE(self$options$showChoicesGuide))
                 self$results$choicesGuide$setContent(private$.choices(lang, spec, codes))
-            interp <- c(txt("dqscreen", "interp_declared"), private$.integrityKey(lang, integrity))
+            interp <- c(txt("dqscreen", "interp_declared"), private$.integrityInterp(lang, integrity))
             self$results$interpretation$setContent(.dq_md_paragraphs(interp))
             if (isTRUE(self$options$showKeySummary))
                 self$results$keySummary$setContent(.dq_key_summary(lang, private$.key))
@@ -216,8 +216,11 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             txt <- function(key) .dq_text(lang, "warnings", key)
             short <- .dq_short_scales(spec)
             items <- character(0)
-            if (length(spec$empty) > 0)
-                items <- c(items, sprintf(txt("empty_scales"), paste(spec$empty, collapse = ", ")))
+            # Dimensions left without items are ignored silently: they do not
+            # change any result (Archie's test, 2026-12-14).
+            # ES: Las dimensiones sin ítems se ignoran sin aviso: no cambian
+            # ningún resultado.
+            items <- c(items, private$.outOfRangeWarnings(lang, spec, integrity))
             no_usable <- integrity$items$item[integrity$items$valid == 0]
             if (length(no_usable) > 0)
                 items <- c(items, sprintf(txt("no_usable"), paste(no_usable, collapse = ", ")))
@@ -239,7 +242,6 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             self$results$warnings$setVisible(length(items) > 0)
             if (length(items) > 0)
                 self$results$warnings$setContent(.dq_md_list(items))
-            private$.addKey("warnings", items)
         },
 
         .fillSummary = function(lang, spec, codes, attention, integrity) {
@@ -321,7 +323,7 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             flag_label <- function(flags) {
                 if (length(flags) == 0)
                     return("")
-                paste(vapply(flags, function(f) txt(paste0("flag_", f)), character(1)), collapse = "; ")
+                paste(vapply(flags, function(f) txt(paste0("flag_", f)), character(1)), collapse = ", ")
             }
 
             table <- self$results$intItems
@@ -380,6 +382,62 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                                        value = zero$value[j]))
 
             private$.integrityKey(lang, integrity, add = TRUE)
+        },
+
+        # Out-of-range scores by dimension, with the values found and the
+        # range observed, so that a range set too narrow is easy to spot.
+        # ES: Puntajes fuera de rango por dimensión, con los valores hallados
+        # y el rango observado, para detectar un rango demasiado estrecho.
+        .outOfRangeWarnings = function(lang, spec, integrity) {
+            items <- integrity$items
+            out <- character(0)
+            for (label in spec$labels) {
+                rows <- items$item %in% spec$items[[label]]
+                values <- unlist(items$oor[rows])
+                if (length(values) == 0)
+                    next
+                counts <- table(values)
+                found <- paste0(names(counts), " (", as.integer(counts), ")", collapse = ", ")
+                observed <- unlist(items$observed[rows])
+                out <- c(out, sprintf(.dq_text(lang, "warnings", "out_of_range"), label, length(values),
+                                      private$.rangeLabel(spec, label), found,
+                                      format(min(observed, na.rm = TRUE)), format(max(observed, na.rm = TRUE))))
+            }
+            out
+        },
+
+        # Applied interpretation of the integrity block: what the findings
+        # mean and what to do next, without repeating the key findings.
+        # ES: Interpretación aplicada del bloque de integridad: qué significan
+        # los hallazgos y qué hacer, sin repetir los hallazgos clave.
+        .integrityInterp = function(lang, integrity) {
+            txt <- function(key) .dq_text(lang, "integrity", key)
+            items <- integrity$items
+            has <- function(flag) any(vapply(items$flags, function(f) flag %in% f, logical(1)))
+            out <- character(0)
+            n_oor <- sum(items$outRange)
+            n_unusable <- sum(is.na(integrity$usable))
+            # Many out-of-range scores (5% of all answers or more) point to a
+            # range that does not match the response format; a few, to typing
+            # errors.
+            # ES: Muchos puntajes fuera de rango (5 % o más de las respuestas)
+            # apuntan a un rango que no coincide con el formato; pocos, a
+            # errores de digitación.
+            if (n_oor >= 0.05 * length(integrity$usable))
+                out <- c(out, sprintf(txt("interp_out_range"), n_unusable, n_oor))
+            else if (n_oor > 0)
+                out <- c(out, sprintf(txt("interp_out_range_few"), n_oor))
+            if (any(integrity$person$flagged))
+                out <- c(out, txt("interp_persons"))
+            if (length(integrity$dup_id) + length(integrity$dup_rows) > 0)
+                out <- c(out, txt("interp_duplicates"))
+            if (has("floor") || has("ceiling"))
+                out <- c(out, txt("interp_floor_ceiling"))
+            if (has("zero_var") || has("no_usable"))
+                out <- c(out, txt("interp_zero_var"))
+            if (length(out) == 0)
+                out <- txt("interp_clean")
+            out
         },
 
         # Dynamic sentences on integrity: they feed the key findings and the

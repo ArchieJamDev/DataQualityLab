@@ -6,6 +6,16 @@ step.
 
 ## Changes visible to users
 
+* Report polish after Archie's test with real data (2026-12-14): the
+  warnings appear once, at the top, and no longer again inside the key
+  findings; the introduction is a single sentence; an empty dimension is
+  ignored without a warning; out-of-range scores are reported by dimension
+  with the values found and the range observed, so a range set too narrow
+  (1-5 for a 1-7 format) is easy to spot; the Flag column uses short words
+  (range, rare, floor, ceiling, constant, empty) explained in the footnote;
+  the applied interpretation says what the integrity findings mean instead of
+  repeating them; and the reproducibility record no longer repeats the
+  heading of the R code.
 * Interface fit: the name of a dimension no longer runs under its remove
   button, the boxes of the attention checks and of the own range keep a
   small fixed width so nothing is cut at the right edge, and the longest
