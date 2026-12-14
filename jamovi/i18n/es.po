@@ -228,16 +228,18 @@ msgstr "Consistencia par-impar"
 
 #: R/texts.R
 msgid ""
-"Every item is checked against this range: a score outside it is counted as "
-"out of range, and the reversal of negatively worded items uses it (lowest + "
-"highest - score). In version 1 every item shares one range; if your "
-"dimensions use different response formats, screen them in separate runs."
+"Every item is checked against the range of its dimension: a score outside it"
+" is counted as out of range and treated as missing, and the reversal of "
+"negatively worded items uses it (lowest + highest - score). Set the range of"
+" the response format the respondents saw, for example 1 to 8 for an eight-"
+"point scale, so that no valid answer is counted as out of range."
 msgstr ""
-"Cada ítem se compara con este rango: un puntaje fuera de él se cuenta como "
-"fuera de rango, y la inversión de los ítems redactados en negativo lo usa "
-"(mínimo + máximo - puntaje). En la versión 1 todos los ítems comparten un "
-"mismo rango; si sus dimensiones usan formatos de respuesta distintos, "
-"revíselas en ejecuciones separadas."
+"Cada ítem se compara con el rango de su dimensión: un puntaje fuera de él se"
+" cuenta como fuera de rango y se trata como perdido, y la inversión de los "
+"ítems redactados en negativo lo usa (mínimo + máximo - puntaje). Fije el "
+"rango del formato de respuesta que vieron las personas, por ejemplo de 1 a 8"
+" en una escala de ocho puntos, para que ninguna respuesta válida se cuente "
+"como fuera de rango."
 
 #: dqscreen/results/ruleRates.columns.title
 msgid "Family"
@@ -355,7 +357,7 @@ msgstr "IRV alto por encima de z"
 msgid "High priority from (families)"
 msgstr "Prioridad alta desde (familias)"
 
-#: dqscreen/options/scoreMax.title
+#: dqscreen/ui[0][0]/scales.template/blockMax.label
 msgid "Highest valid score"
 msgstr "Puntaje válido más alto"
 
@@ -366,6 +368,14 @@ msgstr "Horizontal"
 #: dqscreen/results/cases.columns.title
 msgid "ID"
 msgstr "ID"
+
+#: R/texts.R
+msgid ""
+"In these dimensions the lowest valid score is not below the highest: %s. "
+"Correct the range under the name of each dimension."
+msgstr ""
+"En estas dimensiones el puntaje válido mínimo no es menor que el máximo: %s."
+" Corrija el rango bajo el nombre de cada dimensión."
 
 #: dqscreen/results/cqDescr.columns.title
 msgid "Index"
@@ -432,7 +442,7 @@ msgstr "Longstring"
 msgid "Longstring cut-off"
 msgstr "Corte de longstring"
 
-#: dqscreen/options/scoreMin.title
+#: dqscreen/ui[0][0]/scales.template/blockMin.label
 msgid "Lowest valid score"
 msgstr "Puntaje válido más bajo"
 
@@ -844,14 +854,6 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
-"The lowest valid score (%s) must be below the highest valid score (%s). "
-"Correct the score range in Data."
-msgstr ""
-"El puntaje válido más bajo (%s) debe ser menor que el más alto (%s). Corrija"
-" el rango de puntajes en Datos."
-
-#: R/texts.R
-msgid ""
 "These codes are counted as suspicious and treated as missing in every index."
 " They are never changed in your data. Leave the field empty if your data use"
 " only empty cells for missing values."
@@ -896,12 +898,12 @@ msgid "U3p"
 msgstr "U3p"
 
 #: R/texts.R
-msgid "Valid score range"
-msgstr "Rango válido de puntajes"
+msgid "Valid range of %s"
+msgstr "Rango válido de %s"
 
 #: R/texts.R
-msgid "Valid score range: %s to %s."
-msgstr "Rango válido de puntajes: %s a %s."
+msgid "Valid score range of each dimension: %s."
+msgstr "Rango válido de puntajes de cada dimensión: %s."
 
 #: dqscreen/results/summary.columns.title
 msgid "Value"

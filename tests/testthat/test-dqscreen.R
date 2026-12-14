@@ -90,8 +90,11 @@ test_that("dqscreen rejects a reversed item outside every scale (Category A)", {
 
 test_that("dqscreen rejects an empty score range and unreadable codes (Category A)", {
     data <- edgeQuestionnaire()
-    expect_error(runAnalysis("dqscreen", data, scales = edgeScales(data), scoreMin = 5, scoreMax = 5),
-                 "must be below")
+    scales <- edgeScales(data)
+    scales[[2]]$min <- 5
+    scales[[2]]$max <- 5
+    expect_error(runAnalysis("dqscreen", data, scales = scales),
+                 "Dimension 2 \\(5-5\\)")
     expect_error(runAnalysis("dqscreen", data, scales = edgeScales(data), missCodes = "-99, NA?"),
                  "could not be read")
     data$attn <- 5
@@ -114,4 +117,18 @@ test_that("dqscreen treats every item as positively worded when none is listed",
     df <- a$results$summary$asDF
     expect_identical(df$value[df$element == "Negatively worded items (reversed)"], "none")
     expect_match(htmlText(a$results$choicesGuide), "treated as positively worded")
+})
+
+test_that("dqscreen keeps a valid score range for each dimension", {
+    data <- edgeQuestionnaire()
+    scales <- edgeScales(data)
+    scales[[3]]$min <- 1
+    scales[[3]]$max <- 8
+    a <- runAnalysis("dqscreen", data, scales = scales)
+    df <- a$results$summary$asDF
+    expect_identical(df$value[df$element == "Valid range of Dimension 1"], "1-5")
+    expect_identical(df$value[df$element == "Valid range of Dimension 3"], "1-8")
+    expect_match(htmlText(a$results$choicesGuide), "Dimension 3 1-8", fixed = TRUE)
+    expect_match(a$results$reproducibilityCode$content, "`Dimension 3` = c(1, 8)", fixed = TRUE)
+    expect_silent(parse(text = a$results$reproducibilityCode$content))
 })

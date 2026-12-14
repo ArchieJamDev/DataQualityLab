@@ -360,12 +360,13 @@ Implements
 
 ```
 Scale declaration (named scales, each a group of items in questionnaire
-order; negatively worded items; common score range)
+order, each with its own valid score range; negatively worded items)
 
 ↓
 
 Input Validation (Category A: at least one scale with items, a declared
-score range, no item outside every scale; Category B warnings: scales too
+score range below its maximum in every dimension, no reversed item outside
+every scale; Category B warnings: scales too
 short for even-odd consistency or person fit)
 
 ↓

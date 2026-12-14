@@ -42,10 +42,15 @@
 # -----------------------------------------------------------------------------
 # .dq_scale_spec()
 #
-# Input: scales - the `scales` option (a list of list(label =, vars =));
+# Input: scales - the `scales` option (a list of list(label =, min =, max =,
+#   vars =));
 #   neg - the negatively worded items.
-# Output: list(labels =, items =, all =, empty =, repeated =, neg =,
-#   neg_outside =). `items` is a named list of item vectors, one per scale
+# Output: list(labels =, items =, ranges =, bad_range =, item_min =,
+#   item_max =, all =, empty =, repeated =, neg =, neg_outside =). `ranges`
+#   holds the valid score range of each dimension (its `min` and `max`, 1 and
+#   5 when left empty), `bad_range` the dimensions whose minimum is not below
+#   their maximum (Category A), and `item_min`/`item_max` the range of every
+#   item, taken from its dimension. `items` is a named list of item vectors, one per scale
 #   that has at least one item; scales without items are listed in `empty`
 #   and left out; blank labels become "Dimension k". `repeated` holds items
 #   declared in more than one scale, and `neg_outside` negatively worded
@@ -63,6 +68,13 @@
     labels <- character(0)
     items <- list()
     empty <- character(0)
+    ranges <- list()
+    # A range left empty takes the defaults of the interface (1-5).
+    # ES: Un rango vacío toma los valores por defecto de la interfaz (1-5).
+    bound <- function(x, default) {
+        x <- suppressWarnings(as.numeric(unlist(x)))
+        if (length(x) != 1 || is.na(x)) default else x
+    }
     for (k in seq_along(scales)) {
         label <- scales[[k]]$label
         if (is.null(label) || length(label) != 1 || is.na(label) || !nzchar(trimws(label)))
@@ -79,11 +91,21 @@
             label <- paste0(label, " (", k, ")")
         labels <- c(labels, label)
         items[[label]] <- as.character(vars)
+        ranges[[label]] <- c(min = bound(scales[[k]]$min, 1), max = bound(scales[[k]]$max, 5))
     }
     all <- unlist(items, use.names = FALSE)
     neg <- as.character(unlist(neg))
+    bad_range <- labels[vapply(ranges, function(r) !(r[["min"]] < r[["max"]]), logical(1))]
+    # Lowest and highest valid score of every item, from its dimension.
+    # ES: Puntaje válido mínimo y máximo de cada ítem, según su dimensión.
+    item_min <- unlist(lapply(labels, function(l) stats::setNames(rep(ranges[[l]][["min"]], length(items[[l]])), items[[l]])))
+    item_max <- unlist(lapply(labels, function(l) stats::setNames(rep(ranges[[l]][["max"]], length(items[[l]])), items[[l]])))
     list(labels = labels,
          items = items,
+         ranges = ranges,
+         bad_range = bad_range,
+         item_min = if (is.null(item_min)) numeric(0) else item_min[!duplicated(names(item_min))],
+         item_max = if (is.null(item_max)) numeric(0) else item_max[!duplicated(names(item_max))],
          all = unique(all),
          empty = empty,
          repeated = unique(all[duplicated(all)]),

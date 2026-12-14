@@ -6,6 +6,10 @@ step.
 
 ## Changes visible to users
 
+* Each dimension has its own valid score range (lowest and highest valid
+  score, 1 and 5 by default), set under its name, so a 1-8 or 0-10 response
+  format is not counted as out of range. The common range of the Data box is
+  gone (Archie's test of the first build, 2026-12-14).
 * New analysis *DataQuality Lab › Screening › Data Quality Screening*
   (`dqscreen`), installable as a .jmo. This first step lays out the whole
   interface of version 1: dimensions (subscales) declared as named groups of
@@ -18,7 +22,7 @@ step.
   Integrity, Response Quality, Person Fit (off by default, because its
   simulated cut-offs are the slow part), Decision, Plots and Plot Settings.
   For now the analysis checks the declaration of dimensions (an item in two
-  dimensions, a reversed item outside every dimension, an empty score range
+  dimensions, a reversed item outside every dimension, a dimension whose score range is empty
   and unreadable codes are rejected with a message that says how to fix
   them), warns about dimensions too short for even-odd consistency or person
   fit, and shows the analysis summary, the choices explained, the key

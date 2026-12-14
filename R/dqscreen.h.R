@@ -7,7 +7,7 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     public = list(
         initialize = function(
             scales = list(
-                list(label="Dimension 1", vars=list())),
+                list(label="Dimension 1", vars=list(), min=1, max=5)),
             negItems = list(),
             idVar = NULL,
             attnItems = list(
@@ -18,8 +18,6 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showMethodText = TRUE,
             showRepro = TRUE,
             rcodeSelfContained = TRUE,
-            scoreMin = 1,
-            scoreMax = 5,
             missCodes = "-99, -9, 99, 999",
             personMissPct = 20,
             rareCatPct = 5,
@@ -78,14 +76,23 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "scales",
                 scales,
                 default=list(
-                    list(label="Dimension 1", vars=list())),
+                    list(label="Dimension 1", vars=list(), min=1, max=5)),
                 template=jmvcore::OptionGroup$new(
                     "scales",
                     NULL,
                     elements=list(
                         jmvcore::OptionString$new(
                             "label",
-                            NULL),
+                            NULL,
+                            default=""),
+                        jmvcore::OptionInteger$new(
+                            "min",
+                            NULL,
+                            default=1),
+                        jmvcore::OptionInteger$new(
+                            "max",
+                            NULL,
+                            default=5),
                         jmvcore::OptionVariables$new(
                             "vars",
                             NULL,
@@ -157,14 +164,6 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "rcodeSelfContained",
                 rcodeSelfContained,
                 default=TRUE)
-            private$..scoreMin <- jmvcore::OptionInteger$new(
-                "scoreMin",
-                scoreMin,
-                default=1)
-            private$..scoreMax <- jmvcore::OptionInteger$new(
-                "scoreMax",
-                scoreMax,
-                default=5)
             private$..missCodes <- jmvcore::OptionString$new(
                 "missCodes",
                 missCodes,
@@ -423,8 +422,6 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..showMethodText)
             self$.addOption(private$..showRepro)
             self$.addOption(private$..rcodeSelfContained)
-            self$.addOption(private$..scoreMin)
-            self$.addOption(private$..scoreMax)
             self$.addOption(private$..missCodes)
             self$.addOption(private$..personMissPct)
             self$.addOption(private$..rareCatPct)
@@ -481,8 +478,6 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         showMethodText = function() private$..showMethodText$value,
         showRepro = function() private$..showRepro$value,
         rcodeSelfContained = function() private$..rcodeSelfContained$value,
-        scoreMin = function() private$..scoreMin$value,
-        scoreMax = function() private$..scoreMax$value,
         missCodes = function() private$..missCodes$value,
         personMissPct = function() private$..personMissPct$value,
         rareCatPct = function() private$..rareCatPct$value,
@@ -538,8 +533,6 @@ dqscreenOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..showMethodText = NA,
         ..showRepro = NA,
         ..rcodeSelfContained = NA,
-        ..scoreMin = NA,
-        ..scoreMax = NA,
         ..missCodes = NA,
         ..personMissPct = NA,
         ..rareCatPct = NA,
@@ -630,8 +623,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "scales",
                     "negItems",
                     "idVar",
-                    "scoreMin",
-                    "scoreMax",
                     "missCodes")))
             self$add(jmvcore::Text$new(
                 options=options,
@@ -662,8 +653,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "scales",
                     "negItems",
                     "idVar",
-                    "scoreMin",
-                    "scoreMax",
                     "missCodes",
                     "personMissPct",
                     "rareCatPct",
@@ -717,8 +706,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "scales",
                     "negItems",
                     "idVar",
-                    "scoreMin",
-                    "scoreMax",
                     "missCodes",
                     "personMissPct",
                     "rareCatPct",
@@ -781,8 +768,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "scales",
                     "negItems",
                     "idVar",
-                    "scoreMin",
-                    "scoreMax",
                     "missCodes",
                     "personMissPct",
                     "rareCatPct",
@@ -809,8 +794,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "scales",
                     "negItems",
                     "idVar",
-                    "scoreMin",
-                    "scoreMax",
                     "missCodes",
                     "personMissPct",
                     "rareCatPct",
@@ -837,8 +820,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "scales",
                     "negItems",
                     "idVar",
-                    "scoreMin",
-                    "scoreMax",
                     "missCodes",
                     "personMissPct",
                     "rareCatPct",
@@ -874,8 +855,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "scales",
                     "negItems",
                     "idVar",
-                    "scoreMin",
-                    "scoreMax",
                     "missCodes",
                     "attnItems",
                     "timeVar",
@@ -953,8 +932,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "scales",
                     "negItems",
                     "idVar",
-                    "scoreMin",
-                    "scoreMax",
                     "missCodes",
                     "attnItems",
                     "timeVar",
@@ -1012,8 +989,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "scales",
                     "negItems",
                     "idVar",
-                    "scoreMin",
-                    "scoreMax",
                     "missCodes",
                     "doPersonFit",
                     "pfStats",
@@ -1064,8 +1039,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "scales",
                     "negItems",
                     "idVar",
-                    "scoreMin",
-                    "scoreMax",
                     "missCodes",
                     "personMissPct",
                     "rareCatPct",
@@ -1134,8 +1107,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "scales",
                     "negItems",
                     "idVar",
-                    "scoreMin",
-                    "scoreMax",
                     "missCodes",
                     "personMissPct",
                     "rareCatPct",
@@ -1195,8 +1166,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "scales",
                     "negItems",
                     "idVar",
-                    "scoreMin",
-                    "scoreMax",
                     "missCodes",
                     "personMissPct",
                     "rareCatPct",
@@ -1244,8 +1213,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "scales",
                     "negItems",
                     "idVar",
-                    "scoreMin",
-                    "scoreMax",
                     "missCodes",
                     "personMissPct",
                     "rareCatPct",
@@ -1308,8 +1275,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         "scales",
                         "negItems",
                         "idVar",
-                        "scoreMin",
-                        "scoreMax",
                         "missCodes",
                         "attnItems",
                         "timeVar",
@@ -1334,8 +1299,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         "scales",
                         "negItems",
                         "idVar",
-                        "scoreMin",
-                        "scoreMax",
                         "missCodes",
                         "doPersonFit",
                         "pfStats",
@@ -1364,8 +1327,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "scales",
                     "negItems",
                     "idVar",
-                    "scoreMin",
-                    "scoreMax",
                     "missCodes",
                     "personMissPct",
                     "rareCatPct",
@@ -1419,8 +1380,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "scales",
                     "negItems",
                     "idVar",
-                    "scoreMin",
-                    "scoreMax",
                     "missCodes",
                     "attnItems",
                     "timeVar",
@@ -1462,8 +1421,6 @@ dqscreenResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "scales",
                     "negItems",
                     "idVar",
-                    "scoreMin",
-                    "scoreMax",
                     "missCodes",
                     "personMissPct",
                     "rareCatPct",
@@ -1565,8 +1522,6 @@ dqscreenBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showMethodText .
 #' @param showRepro .
 #' @param rcodeSelfContained .
-#' @param scoreMin .
-#' @param scoreMax .
 #' @param missCodes .
 #' @param personMissPct .
 #' @param rareCatPct .
@@ -1650,7 +1605,7 @@ dqscreenBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 dqscreen <- function(
     data,
     scales = list(
-                list(label="Dimension 1", vars=list())),
+                list(label="Dimension 1", vars=list(), min=1, max=5)),
     negItems = list(),
     idVar = NULL,
     attnItems = list(
@@ -1661,8 +1616,6 @@ dqscreen <- function(
     showMethodText = TRUE,
     showRepro = TRUE,
     rcodeSelfContained = TRUE,
-    scoreMin = 1,
-    scoreMax = 5,
     missCodes = "-99, -9, 99, 999",
     personMissPct = 20,
     rareCatPct = 5,
@@ -1736,8 +1689,6 @@ dqscreen <- function(
         showMethodText = showMethodText,
         showRepro = showRepro,
         rcodeSelfContained = rcodeSelfContained,
-        scoreMin = scoreMin,
-        scoreMax = scoreMax,
         missCodes = missCodes,
         personMissPct = personMissPct,
         rareCatPct = rareCatPct,

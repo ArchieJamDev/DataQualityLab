@@ -56,6 +56,18 @@ children:
                   margin: normal
                   events:
                     change: './dqscreen.events::onScalesChanged'
+                - type: TextBox
+                  valueKey:
+                    - min
+                  label: Lowest valid score
+                  format: number
+                  name: blockMin
+                - type: TextBox
+                  valueKey:
+                    - max
+                  label: Highest valid score
+                  format: number
+                  name: blockMax
                 - type: VariablesListBox
                   valueFilter: unique
                   valueKey:
@@ -135,12 +147,6 @@ children:
     label: Data
     collapsed: true
     children:
-      - type: TextBox
-        name: scoreMin
-        format: number
-      - type: TextBox
-        name: scoreMax
-        format: number
       - type: TextBox
         name: missCodes
         format: string

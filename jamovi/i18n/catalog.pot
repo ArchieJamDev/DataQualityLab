@@ -221,10 +221,11 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
-"Every item is checked against this range: a score outside it is counted as "
-"out of range, and the reversal of negatively worded items uses it (lowest + "
-"highest - score). In version 1 every item shares one range; if your "
-"dimensions use different response formats, screen them in separate runs."
+"Every item is checked against the range of its dimension: a score outside it "
+"is counted as out of range and treated as missing, and the reversal of "
+"negatively worded items uses it (lowest + highest - score). Set the range of "
+"the response format the respondents saw, for example 1 to 8 for an "
+"eight-point scale, so that no valid answer is counted as out of range."
 msgstr ""
 
 #: dqscreen/results/ruleRates.columns.title
@@ -335,7 +336,7 @@ msgstr ""
 msgid "High priority from (families)"
 msgstr ""
 
-#: dqscreen/options/scoreMax.title
+#: dqscreen/ui[0][0]/scales.template/blockMax.label
 msgid "Highest valid score"
 msgstr ""
 
@@ -345,6 +346,12 @@ msgstr ""
 
 #: dqscreen/results/cases.columns.title
 msgid "ID"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"In these dimensions the lowest valid score is not below the highest: %s. "
+"Correct the range under the name of each dimension."
 msgstr ""
 
 #: dqscreen/results/cqDescr.columns.title
@@ -413,7 +420,7 @@ msgstr ""
 msgid "Longstring cut-off"
 msgstr ""
 
-#: dqscreen/options/scoreMin.title
+#: dqscreen/ui[0][0]/scales.template/blockMin.label
 msgid "Lowest valid score"
 msgstr ""
 
@@ -807,12 +814,6 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
-"The lowest valid score (%s) must be below the highest valid score (%s). "
-"Correct the score range in Data."
-msgstr ""
-
-#: R/texts.R
-msgid ""
 "These codes are counted as suspicious and treated as missing in every index. "
 "They are never changed in your data. Leave the field empty if your data use "
 "only empty cells for missing values."
@@ -849,11 +850,11 @@ msgid "U3p"
 msgstr ""
 
 #: R/texts.R
-msgid "Valid score range"
+msgid "Valid range of %s"
 msgstr ""
 
 #: R/texts.R
-msgid "Valid score range: %s to %s."
+msgid "Valid score range of each dimension: %s."
 msgstr ""
 
 #: dqscreen/results/summary.columns.title

@@ -59,11 +59,27 @@ options:
     default:
       - label: Dimension 1
         vars: []
+        min: 1
+        max: 5
     template:
       type: Group
       elements:
         - name: label
           type: String
+          default: ''
+        # Valid score range of the dimension (Archie, 2026-12-14): each
+        # dimension can use its own response format (1-5, 1-8, 0-10...), so
+        # the user sets it there and no valid score is counted as out of
+        # range.
+        # ES: Rango válido de puntajes de la dimensión: cada dimensión puede
+        # usar su propio formato de respuesta, así que el usuario lo fija ahí
+        # y ningún puntaje válido se cuenta como fuera de rango.
+        - name: min
+          type: Integer
+          default: 1
+        - name: max
+          type: Integer
+          default: 5
         - name: vars
           type: Variables
           suggested:
@@ -73,13 +89,13 @@ options:
             - numeric
 
   # Negatively worded items, which must belong to a scale (as in MokkenLab):
-  # the user lists them and the module reverses them (scoreMin + scoreMax -
-  # score) for the consistency and person-fit indices; with none listed,
+  # the user lists them and the module reverses them (lowest + highest valid
+  # score of its dimension - score) for the consistency and person-fit indices; with none listed,
   # every item is treated as positively worded. Longstring uses the raw
   # responses, as the respondent saw them.
   # ES: Ítems redactados en negativo, que deben pertenecer a una escala (como
-  # en MokkenLab): el usuario los indica y el módulo los invierte (scoreMin +
-  # scoreMax - puntaje) para los índices de consistencia y de ajuste persona;
+  # en MokkenLab): el usuario los indica y el módulo los invierte (mínimo + máximo
+  # válido de su dimensión - puntaje) para los índices de consistencia y de ajuste persona;
   # si no indica ninguno, todos los ítems se tratan como positivos.
   # Longstring usa las respuestas en bruto, tal como las vio la persona.
   - name: negItems
@@ -187,21 +203,11 @@ options:
     default: true
 
   # ---------------------------------------------------------------------------
-  # Data: the valid score range, common to every item in version 1, and the
-  # codes that stand for missing values.
-  # ES: Datos: el rango válido de puntajes, común a todos los ítems en la
-  # versión 1, y los códigos que representan valores perdidos.
+  # Data: the codes that stand for missing values. The valid score range is
+  # set in each dimension.
+  # ES: Datos: los códigos que representan valores perdidos. El rango válido
+  # se fija en cada dimensión.
   # ---------------------------------------------------------------------------
-  - name: scoreMin
-    title: Lowest valid score
-    type: Integer
-    default: 1
-
-  - name: scoreMax
-    title: Highest valid score
-    type: Integer
-    default: 5
-
   - name: missCodes
     title: Codes for missing values
     type: String

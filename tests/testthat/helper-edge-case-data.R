@@ -64,7 +64,8 @@ edgeQuestionnaire <- function(n = 200, scales = 3, items = 6, seed = 20261213) {
 # ES: La opción `scales` para edgeQuestionnaire().
 edgeScales <- function(data, scales = 3, items = 6) {
     lapply(seq_len(scales), function(s)
-        list(label = paste("Dimension", s), vars = names(data)[(s - 1) * items + seq_len(items)]))
+        list(label = paste("Dimension", s), min = 1, max = 5,
+             vars = names(data)[(s - 1) * items + seq_len(items)]))
 }
 
 edgeNegItems <- function(scales = 3, items = 6) paste0("s", seq_len(scales), "_i", items)
