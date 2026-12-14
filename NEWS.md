@@ -83,5 +83,9 @@ step.
   DEVELOPER_GUIDE.md §8, 10, 17 and 18) are rewritten for data-quality
   screening from the version 1 technical specification. Helper prefix:
   `.dq_`.
+* README brought in line with the module as built: "dimensions" instead of
+  "scales", the fixed text in jamovi's help panel, the development .jmo
+  (jamovi 28.14 or later, icon and help documents included) and the status
+  of each phase.
 * README, CITATION.cff, .zenodo.json, inst/CITATION and docs/Bibliography.md
   (APA 7th edition list of every source cited by the specification).
