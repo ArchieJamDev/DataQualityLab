@@ -69,3 +69,18 @@ test_that(".dq_short_scales applies the 4-item, 6-item and 3-scale rules", {
     expect_identical(short$person_fit, c("A", "B"))
     expect_true(short$too_few_scales)
 })
+
+test_that(".dq_scale_spec keeps one valid range per dimension", {
+    spec <- DataQualityLab:::.dq_scale_spec(list(
+        list(label = "A", min = 1, max = 5, vars = c("a1", "a2")),
+        list(label = "B", min = 0, max = 8, vars = c("b1")),
+        list(label = "C", vars = c("c1")),
+        list(label = "D", min = 4, max = 4, vars = c("d1"))))
+    expect_equal(spec$ranges$B, c(min = 0, max = 8))
+    # A range left empty takes the interface defaults.
+    # ES: Un rango vacío toma los valores por defecto de la interfaz.
+    expect_equal(spec$ranges$C, c(min = 1, max = 5))
+    expect_identical(spec$bad_range, "D")
+    expect_equal(unname(spec$item_min[c("a1", "b1", "c1")]), c(1, 0, 1))
+    expect_equal(unname(spec$item_max[c("a2", "b1")]), c(5, 8))
+})

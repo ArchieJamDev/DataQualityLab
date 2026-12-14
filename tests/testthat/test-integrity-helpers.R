@@ -108,3 +108,11 @@ test_that(".dq_rows_label and .dq_pct_label format compactly", {
     expect_identical(DataQualityLab:::.dq_pct_label(7.25), "7.2")
     expect_identical(DataQualityLab:::.dq_pct_label(NA), "")
 })
+
+test_that(".dq_integrity uses the range of each item's dimension", {
+    x <- data.frame(a = c(1, 5, 8), b = c(1, 5, 8))
+    r <- DataQualityLab:::.dq_integrity(x, lo = c(1, 1), hi = c(5, 8))
+    expect_identical(r$items$outRange, c(1L, 0L))
+    expect_equal(r$items$ceilPct, c(50, 100 / 3))
+    expect_identical(names(r$items$rare[[2]]), as.character(c(2:4, 6:7)))
+})

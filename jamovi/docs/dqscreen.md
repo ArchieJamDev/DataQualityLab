@@ -58,9 +58,11 @@ the flagged cases (a sensitivity analysis).
   person-fit indices; with none listed, every item is treated as positively
   worded. Longstring always uses the raw answers, as the respondent saw them.
   An unreversed negative item makes attentive respondents look inconsistent.
-- **Check the valid score range** (Data). In version 1 every item shares one
-  range, such as 1 to 5. If your dimensions use different response formats,
-  screen them in separate runs.
+- **Set the valid score range of each dimension**, under its name: the
+  lowest and highest score of the response format the respondents saw (1 to
+  5, 1 to 8, 0 to 10...). Each dimension can use its own format. A score
+  outside the range is counted as out of range and treated as missing, so a
+  range that is too narrow turns valid answers into errors.
 
 ## Assumptions and cautions
 
@@ -82,8 +84,9 @@ the flagged cases (a sensitivity analysis).
 
 ### Dimensions and variables
 
-- **Dimensions**: one box per dimension, with its name and its items.
-  **Add New Dimension** creates another one.
+- **Dimensions**: one box per dimension, with its name, its lowest and
+  highest valid score (1 and 5 by default) and its items. **Add New
+  Dimension** creates another one.
 - **Negatively Worded Items (Reversed)**: the items that are reversed before
   the consistency and person-fit indices.
 - **Respondent ID** (optional): used to find duplicated IDs and to label the
@@ -100,8 +103,8 @@ so the code runs without DataQualityLab installed).
 
 ### Data
 
-The lowest and highest valid scores, and the codes that stand for missing
-values. These codes are counted as suspicious and treated as missing; they
+The codes that stand for missing values (the valid score range is set in
+each dimension). These codes are counted as suspicious and treated as missing; they
 are never changed in your data.
 
 ### Integrity

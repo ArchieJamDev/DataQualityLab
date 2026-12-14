@@ -78,7 +78,8 @@
 # Input:
 #   raw        - data frame of the declared items (columns as jamovi gives
 #                them), rows in the order of the data set.
-#   lo, hi     - valid score range.
+#   lo, hi     - valid score range: one value for every item, or one per
+#                item (the range of its dimension).
 #   codes      - numeric vector of missing-value codes.
 #   scale_of   - named character vector: item -> dimension label.
 #   rare_pct   - a category is rare below this % of usable answers.
@@ -121,14 +122,20 @@
     present <- !is.na(num)
     is_code <- present & (num %in% codes)
     dim(is_code) <- dim(num)
-    out_range <- present & !is_code & (num < lo | num > hi)
+    lo <- rep_len(as.numeric(lo), length(items))
+    hi <- rep_len(as.numeric(hi), length(items))
+    below <- sweep(num, 2, lo, `<`)
+    above <- sweep(num, 2, hi, `>`)
+    out_range <- present & !is_code & (below | above)
+    out_range[is.na(out_range)] <- FALSE
     usable <- num
     usable[is_code | out_range] <- NA
     non_int <- !is.na(usable) & abs(usable - round(usable)) > 1e-8
 
-    categories <- if (hi - lo <= 10 && lo == round(lo) && hi == round(hi)) seq(lo, hi) else NULL
-
     item_rows <- lapply(seq_along(items), function(j) {
+        lo <- lo[j]
+        hi <- hi[j]
+        categories <- if (hi - lo <= 10 && lo == round(lo) && hi == round(hi)) seq(lo, hi) else NULL
         x <- usable[, j]
         x <- x[!is.na(x)]
         nv <- length(x)

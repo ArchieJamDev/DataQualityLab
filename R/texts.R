@@ -68,7 +68,7 @@
         not_computable = .("Not computable"),
         repeated_items = .("The following items are declared in more than one dimension: %s. Every index is computed within one construct, so each item must belong to exactly one dimension. Remove the repeated items from all but one dimension."),
         neg_outside = .("The following negatively worded items do not belong to any declared dimension: %s. Reversal only makes sense within a dimension. Add them to their dimension, or remove them from Negatively worded items."),
-        bad_range = .("The lowest valid score (%s) must be below the highest valid score (%s). Correct the score range in Data."),
+        bad_range = .("In these dimensions the lowest valid score is not below the highest: %s. Correct the range under the name of each dimension."),
         bad_codes = .("The codes for missing values could not be read: %s. Write numbers separated by commas, for example -99, -9, 99."),
         bad_attention = .("The correct answer of the attention check %s could not be read: '%s'. Write one or more numbers separated by commas, for example 5 or 4, 5."),
         text_items = .("These items hold text instead of numbers, so they cannot be scored: %s. Set them as numeric variables in jamovi's data view, or recode the labels into numbers."),
@@ -91,8 +91,8 @@
     # frases completas con el valor como marcador, para que una traducción
     # pueda adaptar los dos puntos y el punto final.
     choices = list(
-        h_range = .("Valid score range: %s to %s."),
-        range_body = .("Every item is checked against this range: a score outside it is counted as out of range, and the reversal of negatively worded items uses it (lowest + highest - score). In version 1 every item shares one range; if your dimensions use different response formats, screen them in separate runs."),
+        h_range = .("Valid score range of each dimension: %s."),
+        range_body = .("Every item is checked against the range of its dimension: a score outside it is counted as out of range and treated as missing, and the reversal of negatively worded items uses it (lowest + highest - score). Set the range of the response format the respondents saw, for example 1 to 8 for an eight-point scale, so that no valid answer is counted as out of range."),
         h_neg = .("Negatively worded items: %s."),
         neg_raw = .("These items are reversed before computing consistency and person-fit indices, so that a high score means the same thing on every item of the dimension. Longstring uses the raw responses, as the respondent saw them, because a run of identical answers is a property of the answer sheet, not of the construct."),
         neg_none = .("No item is declared as negatively worded, so every item is treated as positively worded (a higher score means more of the construct). If any dimension has negatively worded items, list them: otherwise consistency, synonym, antonym and person-fit indices treat attentive respondents as inconsistent."),
@@ -159,7 +159,7 @@
         sum_scales = .("Dimensions"),
         sum_items = .("Items"),
         sum_scale_items = .("Items in %s"),
-        sum_range = .("Valid score range"),
+        sum_range = .("Valid range of %s"),
         sum_neg = .("Negatively worded items (reversed)"),
         sum_codes = .("Codes for missing values"),
         sum_id = .("Respondent ID"),

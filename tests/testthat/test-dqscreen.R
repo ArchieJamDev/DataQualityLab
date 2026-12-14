@@ -90,8 +90,11 @@ test_that("dqscreen rejects a reversed item outside every scale (Category A)", {
 
 test_that("dqscreen rejects an empty score range and unreadable codes (Category A)", {
     data <- edgeQuestionnaire()
-    expect_error(runAnalysis("dqscreen", data, scales = edgeScales(data), scoreMin = 5, scoreMax = 5),
-                 "must be below")
+    scales <- edgeScales(data)
+    scales[[2]]$min <- 5
+    scales[[2]]$max <- 5
+    expect_error(runAnalysis("dqscreen", data, scales = scales),
+                 "Dimension 2 \\(5-5\\)")
     expect_error(runAnalysis("dqscreen", data, scales = edgeScales(data), missCodes = "-99, NA?"),
                  "could not be read")
     data$attn <- 5
@@ -172,4 +175,31 @@ test_that("dqscreen reads items stored as factors and rejects text-only items", 
     expect_identical(a$results$intItems$asDF$missPct[1], 0)
     data$s1_i2 <- factor(rep(c("low", "high"), length.out = nrow(data)))
     expect_error(runAnalysis("dqscreen", data, scales = edgeScales(data, scales = 1)), "s1_i2")
+})
+test_that("dqscreen keeps a valid score range for each dimension", {
+    data <- edgeQuestionnaire()
+    scales <- edgeScales(data)
+    scales[[3]]$min <- 1
+    scales[[3]]$max <- 8
+    a <- runAnalysis("dqscreen", data, scales = scales)
+    df <- a$results$summary$asDF
+    expect_identical(df$value[df$element == "Valid range of Dimension 1"], "1-5")
+    expect_identical(df$value[df$element == "Valid range of Dimension 3"], "1-8")
+    expect_match(htmlText(a$results$choicesGuide), "Dimension 3 1-8", fixed = TRUE)
+    expect_match(a$results$reproducibilityCode$content, "`Dimension 3` = c(1, 8)", fixed = TRUE)
+    expect_silent(parse(text = a$results$reproducibilityCode$content))
+})
+
+test_that("dqscreen counts out-of-range scores with the range of each dimension", {
+    data <- edgeQuestionnaire()
+    data$s3_i1[1:3] <- c(6, 7, 8)
+    scales <- edgeScales(data)
+    a <- runAnalysis("dqscreen", data, scales = scales)
+    items <- a$results$intItems$asDF
+    expect_identical(items$outRange[items$item == "s3_i1"], 3L)
+    scales[[3]]$max <- 8
+    a <- runAnalysis("dqscreen", data, scales = scales)
+    items <- a$results$intItems$asDF
+    expect_identical(items$outRange[items$item == "s3_i1"], 0L)
+    expect_silent(parse(text = a$results$reproducibilityCode$content))
 })

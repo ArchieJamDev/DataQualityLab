@@ -59,8 +59,8 @@
 #
 # Error policy (CODE_STYLE.md §19.1):
 #   Category A - an item declared in two scales, a negatively worded item
-#     outside every scale, a score range whose minimum is not below its
-#     maximum, unreadable missing-value codes or attention answers ->
+#     outside every scale, a dimension whose valid range has its minimum
+#     not below its maximum, unreadable missing-value codes or attention answers ->
 #     jmvcore::reject().
 #   Category B - short scales and too few scales -> methodological warning;
 #     any block that fails -> its table still renders, with a "Not
@@ -143,10 +143,9 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 jmvcore::reject(sprintf(txt("common", "repeated_items"), paste(spec$repeated, collapse = ", ")))
             if (length(spec$neg_outside) > 0)
                 jmvcore::reject(sprintf(txt("common", "neg_outside"), paste(spec$neg_outside, collapse = ", ")))
-            lo <- self$options$scoreMin
-            hi <- self$options$scoreMax
-            if (!isTRUE(lo < hi))
-                jmvcore::reject(sprintf(txt("common", "bad_range"), lo, hi))
+            if (length(spec$bad_range) > 0)
+                jmvcore::reject(sprintf(txt("common", "bad_range"), paste(vapply(spec$bad_range, function(l)
+                    paste0(l, " (", private$.rangeLabel(spec, l), ")"), character(1)), collapse = ", ")))
             codes <- .dq_parse_codes(self$options$missCodes)
             if (!codes$ok)
                 jmvcore::reject(sprintf(txt("common", "bad_codes"), paste(codes$bad, collapse = ", ")))
@@ -205,6 +204,11 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             out
         },
 
+        .rangeLabel = function(spec, label) {
+            r <- spec$ranges[[label]]
+            paste0(r[["min"]], "-", r[["max"]])
+        },
+
         .fillWarnings = function(lang, spec, integrity) {
             txt <- function(key) .dq_text(lang, "warnings", key)
             short <- .dq_short_scales(spec)
@@ -245,10 +249,12 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             row("cases", txt("sum_cases"), nrow(self$data))
             row("scales", txt("sum_scales"), length(spec$labels))
             row("items", txt("sum_items"), length(spec$all))
-            for (k in seq_along(spec$labels))
+            for (k in seq_along(spec$labels)) {
                 row(paste0("scale", k), sprintf(txt("sum_scale_items"), spec$labels[k]),
                     paste0(length(spec$items[[k]]), " (", paste(spec$items[[k]], collapse = ", "), ")"))
-            row("range", txt("sum_range"), paste0(self$options$scoreMin, "-", self$options$scoreMax))
+                row(paste0("range", k), sprintf(txt("sum_range"), spec$labels[k]),
+                    private$.rangeLabel(spec, spec$labels[k]))
+            }
             row("neg", txt("sum_neg"), listed(spec$neg))
             row("codes", txt("sum_codes"), listed(codes$codes))
             row("id", txt("sum_id"), listed(self$options$idVar))
@@ -262,7 +268,8 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             none <- .dq_text(lang, "common", "none")
             neg_body <- if (length(spec$neg) == 0) txt("neg_none") else txt("neg_raw")
             .dq_choices_guide(lang, list(
-                c(sprintf(txt("h_range"), self$options$scoreMin, self$options$scoreMax), txt("range_body")),
+                c(sprintf(txt("h_range"), paste(vapply(spec$labels, function(l)
+                    paste0(l, " ", private$.rangeLabel(spec, l)), character(1)), collapse = "; ")), txt("range_body")),
                 c(sprintf(txt("h_neg"), if (length(spec$neg) == 0) none else paste(spec$neg, collapse = ", ")), neg_body),
                 c(sprintf(txt("h_codes"), if (length(codes$codes) == 0) none else paste(codes$codes, collapse = ", ")),
                   txt("codes_body")),
@@ -283,7 +290,7 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             rows <- rownames(data)
             if (is.null(rows) || any(is.na(suppressWarnings(as.integer(rows)))))
                 rows <- as.character(seq_len(nrow(data)))
-            result <- .dq_integrity(data[spec$all], lo = self$options$scoreMin, hi = self$options$scoreMax,
+            result <- .dq_integrity(data[spec$all], lo = spec$item_min[spec$all], hi = spec$item_max[spec$all],
                                     codes = codes$codes, scale_of = scale_of,
                                     rare_pct = self$options$rareCatPct, fc_pct = self$options$floorCeilPct,
                                     person_pct = self$options$personMissPct, id = id, row_names = rows)
@@ -417,21 +424,28 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             code <- c("# data: the dataset, with the columns used by this analysis",
                       "scales <- list(", paste(scales, collapse = ",\n"), ")",
                       paste0("negItems <- ", .dq_r_vector(spec$neg)),
-                      paste0("scoreRange <- c(", self$options$scoreMin, ", ", self$options$scoreMax, ")"),
+                      "scoreRange <- list(",
+                      paste(vapply(seq_along(spec$labels), function(k)
+                          paste0("    ", encodeString(spec$labels[k], quote = "`"), " = c(",
+                                 spec$ranges[[k]][["min"]], ", ", spec$ranges[[k]][["max"]], ")"), character(1)),
+                            collapse = ",\n"), ")",
                       paste0("missCodes <- c(", paste(codes$codes, collapse = ", "), ")"),
                       "",
-                      "# Block 1. Integrity: usable answers (numbers, not codes, within range)",
-                      "items <- unlist(scales, use.names = FALSE)",
-                      "usable <- as.data.frame(lapply(data[items], function(v) {",
-                      "    v <- suppressWarnings(as.numeric(as.character(v)))",
-                      "    v[v %in% missCodes | v < scoreRange[1] | v > scoreRange[2]] <- NA",
-                      "    v",
-                      "}), check.names = FALSE)",
+                      "# Block 1. Integrity: usable answers (numbers, not codes, within the range",
+                      "# of their dimension)",
+                      "usable <- do.call(cbind, lapply(names(scales), function(s) {",
+                      "    as.data.frame(lapply(data[scales[[s]]], function(v) {",
+                      "        v <- suppressWarnings(as.numeric(as.character(v)))",
+                      "        v[v %in% missCodes | v < scoreRange[[s]][1] | v > scoreRange[[s]][2]] <- NA",
+                      "        v",
+                      "    }), check.names = FALSE)",
+                      "}))",
                       "round(100 * colMeans(is.na(usable)), 1)  # missing (%) by item",
                       "personMissing <- 100 * rowMeans(is.na(usable))",
                       paste0("which(personMissing > ", self$options$personMissPct, ")  # respondents flagged"),
-                      "sapply(usable, function(v) round(100 * c(floor = mean(v == scoreRange[1], na.rm = TRUE),",
-                      "                                         ceiling = mean(v == scoreRange[2], na.rm = TRUE)), 1))",
+                      "sapply(names(scales), function(s) sapply(usable[scales[[s]]], function(v)",
+                      "    round(100 * c(floor = mean(v == scoreRange[[s]][1], na.rm = TRUE),",
+                      "                  ceiling = mean(v == scoreRange[[s]][2], na.rm = TRUE)), 1)), simplify = FALSE)",
                       if (length(self$options$idVar) > 0)
                           paste0("which(duplicated(data[[", encodeString(self$options$idVar, quote = "\""),
                                  "]], incomparables = NA) | duplicated(data[[", encodeString(self$options$idVar, quote = "\""),
