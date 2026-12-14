@@ -59,27 +59,21 @@ options:
     default:
       - label: Dimension 1
         vars: []
-        min: 1
-        max: 5
+        range: ''
     template:
       type: Group
       elements:
         - name: label
           type: String
           default: ''
-        # Valid score range of the dimension (Archie, 2026-12-14): each
-        # dimension can use its own response format (1-5, 1-8, 0-10...), so
-        # the user sets it there and no valid score is counted as out of
-        # range.
-        # ES: Rango válido de puntajes de la dimensión: cada dimensión puede
-        # usar su propio formato de respuesta, así que el usuario lo fija ahí
-        # y ningún puntaje válido se cuenta como fuera de rango.
-        - name: min
-          type: Integer
-          default: 1
-        - name: max
-          type: Integer
-          default: 5
+        # Own valid score range of the dimension, only when it differs from
+        # the general range of Data (Archie, 2026-12-14), written as two
+        # numbers: "1-8", "0 to 10", "-3, 3". Empty: the general range.
+        # ES: Rango válido propio de la dimensión, solo si difiere del rango
+        # general de Datos, escrito como dos números. Vacío: el rango general.
+        - name: range
+          type: String
+          default: ''
         - name: vars
           type: Variables
           suggested:
@@ -203,11 +197,22 @@ options:
     default: true
 
   # ---------------------------------------------------------------------------
-  # Data: the codes that stand for missing values. The valid score range is
-  # set in each dimension.
-  # ES: Datos: los códigos que representan valores perdidos. El rango válido
-  # se fija en cada dimensión.
+  # Data: the valid score range of every dimension, unless a dimension sets
+  # its own (Archie, 2026-12-14), and the codes that stand for missing
+  # values.
+  # ES: Datos: el rango válido de puntajes de todas las dimensiones, salvo
+  # que una fije el suyo, y los códigos que representan valores perdidos.
   # ---------------------------------------------------------------------------
+  - name: scoreMin
+    title: Lowest valid score (all dimensions)
+    type: Integer
+    default: 1
+
+  - name: scoreMax
+    title: Highest valid score (all dimensions)
+    type: Integer
+    default: 5
+
   - name: missCodes
     title: Codes for missing values
     type: String

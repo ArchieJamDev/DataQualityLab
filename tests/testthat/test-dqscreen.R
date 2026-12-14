@@ -91,10 +91,13 @@ test_that("dqscreen rejects a reversed item outside every scale (Category A)", {
 test_that("dqscreen rejects an empty score range and unreadable codes (Category A)", {
     data <- edgeQuestionnaire()
     scales <- edgeScales(data)
-    scales[[2]]$min <- 5
-    scales[[2]]$max <- 5
+    scales[[2]]$range <- "5-5"
     expect_error(runAnalysis("dqscreen", data, scales = scales),
                  "Dimension 2 \\(5-5\\)")
+    expect_error(runAnalysis("dqscreen", data, scales = edgeScales(data), scoreMin = 5, scoreMax = 5),
+                 "Dimension 1 \\(5-5\\)")
+    scales[[2]]$range <- "1 hasta 8"
+    expect_error(runAnalysis("dqscreen", data, scales = scales), "could not be read")
     expect_error(runAnalysis("dqscreen", data, scales = edgeScales(data), missCodes = "-99, NA?"),
                  "could not be read")
     data$attn <- 5
@@ -119,15 +122,18 @@ test_that("dqscreen treats every item as positively worded when none is listed",
     expect_match(htmlText(a$results$choicesGuide), "treated as positively worded")
 })
 
-test_that("dqscreen keeps a valid score range for each dimension", {
+test_that("dqscreen uses the general range and the own range of a dimension", {
     data <- edgeQuestionnaire()
     scales <- edgeScales(data)
-    scales[[3]]$min <- 1
-    scales[[3]]$max <- 8
     a <- runAnalysis("dqscreen", data, scales = scales)
     df <- a$results$summary$asDF
-    expect_identical(df$value[df$element == "Valid range of Dimension 1"], "1-5")
-    expect_identical(df$value[df$element == "Valid range of Dimension 3"], "1-8")
+    expect_identical(df$value[df$element == "Valid score range (all dimensions)"], "1-5")
+    expect_false(any(grepl("Own valid range", df$element)))
+    expect_match(htmlText(a$results$choicesGuide), "1 to 5, in every dimension", fixed = TRUE)
+    scales[[3]]$range <- "1-8"
+    a <- runAnalysis("dqscreen", data, scales = scales)
+    df <- a$results$summary$asDF
+    expect_identical(df$value[df$element == "Own valid range of Dimension 3"], "1-8")
     expect_match(htmlText(a$results$choicesGuide), "Dimension 3 1-8", fixed = TRUE)
     expect_match(a$results$reproducibilityCode$content, "`Dimension 3` = c(1, 8)", fixed = TRUE)
     expect_silent(parse(text = a$results$reproducibilityCode$content))

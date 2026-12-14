@@ -360,7 +360,8 @@ Implements
 
 ```
 Scale declaration (named scales, each a group of items in questionnaire
-order, each with its own valid score range; negatively worded items)
+order; a general valid score range and an own range for a dimension that
+differs; negatively worded items)
 
 ↓
 

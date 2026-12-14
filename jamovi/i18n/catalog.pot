@@ -223,9 +223,10 @@ msgstr ""
 msgid ""
 "Every item is checked against the range of its dimension: a score outside it "
 "is counted as out of range and treated as missing, and the reversal of "
-"negatively worded items uses it (lowest + highest - score). Set the range of "
-"the response format the respondents saw, for example 1 to 8 for an "
-"eight-point scale, so that no valid answer is counted as out of range."
+"negatively worded items uses it (lowest + highest - score). Set in Data the "
+"range of the response format the respondents saw; when a dimension uses "
+"another format, for example 1 to 8, write it under the name of that "
+"dimension, so that no valid answer is counted as out of range."
 msgstr ""
 
 #: dqscreen/results/ruleRates.columns.title
@@ -336,8 +337,8 @@ msgstr ""
 msgid "High priority from (families)"
 msgstr ""
 
-#: dqscreen/ui[0][0]/scales.template/blockMax.label
-msgid "Highest valid score"
+#: dqscreen/options/scoreMax.title
+msgid "Highest valid score (all dimensions)"
 msgstr ""
 
 #: dqscreen/options/plotAxisAngle/a0.title
@@ -351,7 +352,8 @@ msgstr ""
 #: R/texts.R
 msgid ""
 "In these dimensions the lowest valid score is not below the highest: %s. "
-"Correct the range under the name of each dimension."
+"Correct the general range in Data, or the own range written under the name "
+"of the dimension."
 msgstr ""
 
 #: dqscreen/results/cqDescr.columns.title
@@ -420,8 +422,8 @@ msgstr ""
 msgid "Longstring cut-off"
 msgstr ""
 
-#: dqscreen/ui[0][0]/scales.template/blockMin.label
-msgid "Lowest valid score"
+#: dqscreen/options/scoreMin.title
+msgid "Lowest valid score (all dimensions)"
 msgstr ""
 
 #: dqscreen/options/pfStats/lzp.title
@@ -568,6 +570,14 @@ msgstr ""
 #: dqscreen/results/overlap.title
 #: dqscreen/results/plotOverlapImg.title
 msgid "Overlap between rules"
+msgstr ""
+
+#: R/texts.R
+msgid "Own valid range of %s"
+msgstr ""
+
+#: dqscreen/ui[0][0]/scales.template/blockRange.label
+msgid "Own valid range, if different (e.g. 1-8)"
 msgstr ""
 
 #: dqscreen/results/cqDescr.columns.title
@@ -814,6 +824,13 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"The own valid range of these dimensions could not be read: %s. Write two "
+"whole numbers, such as 1-8 or 0 to 10, or leave the box empty to use the "
+"general range of Data."
+msgstr ""
+
+#: R/texts.R
+msgid ""
 "These codes are counted as suspicious and treated as missing in every index. "
 "They are never changed in your data. Leave the field empty if your data use "
 "only empty cells for missing values."
@@ -850,11 +867,17 @@ msgid "U3p"
 msgstr ""
 
 #: R/texts.R
-msgid "Valid range of %s"
+msgid "Valid score range (all dimensions)"
 msgstr ""
 
 #: R/texts.R
-msgid "Valid score range of each dimension: %s."
+msgid ""
+"Valid score range: %s to %s, except in the dimensions with their own range "
+"(%s)."
+msgstr ""
+
+#: R/texts.R
+msgid "Valid score range: %s to %s, in every dimension."
 msgstr ""
 
 #: dqscreen/results/summary.columns.title

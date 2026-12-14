@@ -115,7 +115,8 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             . <- tr <- lang$tr
             txt <- function(section, key) .dq_text(lang, section, key)
 
-            spec <- .dq_scale_spec(self$options$scales, self$options$negItems)
+            spec <- .dq_scale_spec(self$options$scales, self$options$negItems,
+                                   lo = self$options$scoreMin, hi = self$options$scoreMax)
 
             # One line under the title, always: what the analysis does and
             # where to read more. The full introduction is in the help panel
@@ -138,6 +139,8 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 jmvcore::reject(sprintf(txt("common", "repeated_items"), paste(spec$repeated, collapse = ", ")))
             if (length(spec$neg_outside) > 0)
                 jmvcore::reject(sprintf(txt("common", "neg_outside"), paste(spec$neg_outside, collapse = ", ")))
+            if (length(spec$bad_range_text) > 0)
+                jmvcore::reject(sprintf(txt("common", "bad_range_text"), paste(spec$bad_range_text, collapse = ", ")))
             if (length(spec$bad_range) > 0)
                 jmvcore::reject(sprintf(txt("common", "bad_range"), paste(vapply(spec$bad_range, function(l)
                     paste0(l, " (", private$.rangeLabel(spec, l), ")"), character(1)), collapse = ", ")))
@@ -229,12 +232,15 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             row("cases", txt("sum_cases"), nrow(self$data))
             row("scales", txt("sum_scales"), length(spec$labels))
             row("items", txt("sum_items"), length(spec$all))
-            for (k in seq_along(spec$labels)) {
+            for (k in seq_along(spec$labels))
                 row(paste0("scale", k), sprintf(txt("sum_scale_items"), spec$labels[k]),
                     paste0(length(spec$items[[k]]), " (", paste(spec$items[[k]], collapse = ", "), ")"))
-                row(paste0("range", k), sprintf(txt("sum_range"), spec$labels[k]),
-                    private$.rangeLabel(spec, spec$labels[k]))
-            }
+            # The general range, then only the dimensions with their own.
+            # ES: El rango general y luego solo las dimensiones con uno propio.
+            row("range", txt("sum_range"), paste0(self$options$scoreMin, "-", self$options$scoreMax))
+            for (k in seq_along(spec$own))
+                row(paste0("range", k), sprintf(txt("sum_range_own"), spec$own[k]),
+                    private$.rangeLabel(spec, spec$own[k]))
             row("neg", txt("sum_neg"), listed(spec$neg))
             row("codes", txt("sum_codes"), listed(codes$codes))
             row("id", txt("sum_id"), listed(self$options$idVar))
@@ -247,8 +253,12 @@ dqscreenClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             none <- .dq_text(lang, "common", "none")
             neg_body <- if (length(spec$neg) == 0) txt("neg_none") else txt("neg_raw")
             .dq_choices_guide(lang, list(
-                c(sprintf(txt("h_range"), paste(vapply(spec$labels, function(l)
-                    paste0(l, " ", private$.rangeLabel(spec, l)), character(1)), collapse = "; ")), txt("range_body")),
+                c(if (length(spec$own) == 0)
+                      sprintf(txt("h_range"), self$options$scoreMin, self$options$scoreMax)
+                  else sprintf(txt("h_range_own"), self$options$scoreMin, self$options$scoreMax,
+                               paste(vapply(spec$own, function(l)
+                                   paste0(l, " ", private$.rangeLabel(spec, l)), character(1)), collapse = "; ")),
+                  txt("range_body")),
                 c(sprintf(txt("h_neg"), if (length(spec$neg) == 0) none else paste(spec$neg, collapse = ", ")), neg_body),
                 c(sprintf(txt("h_codes"), if (length(codes$codes) == 0) none else paste(codes$codes, collapse = ", ")),
                   txt("codes_body"))))

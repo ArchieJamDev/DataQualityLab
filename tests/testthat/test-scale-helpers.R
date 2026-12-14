@@ -70,17 +70,30 @@ test_that(".dq_short_scales applies the 4-item, 6-item and 3-scale rules", {
     expect_true(short$too_few_scales)
 })
 
-test_that(".dq_scale_spec keeps one valid range per dimension", {
+test_that(".dq_scale_spec applies the general range unless a dimension writes its own", {
     spec <- DataQualityLab:::.dq_scale_spec(list(
-        list(label = "A", min = 1, max = 5, vars = c("a1", "a2")),
-        list(label = "B", min = 0, max = 8, vars = c("b1")),
+        list(label = "A", range = "", vars = c("a1", "a2")),
+        list(label = "B", range = "0 to 8", vars = c("b1")),
         list(label = "C", vars = c("c1")),
-        list(label = "D", min = 4, max = 4, vars = c("d1"))))
+        list(label = "D", range = "4-4", vars = c("d1")),
+        list(label = "E", range = "one to five", vars = c("e1"))), lo = 1, hi = 7)
+    expect_equal(spec$ranges$A, c(min = 1, max = 7))
     expect_equal(spec$ranges$B, c(min = 0, max = 8))
-    # A range left empty takes the interface defaults.
-    # ES: Un rango vacío toma los valores por defecto de la interfaz.
-    expect_equal(spec$ranges$C, c(min = 1, max = 5))
+    expect_equal(spec$ranges$C, c(min = 1, max = 7))
+    expect_identical(spec$own, c("B", "D"))
     expect_identical(spec$bad_range, "D")
+    expect_match(spec$bad_range_text, "E ('one to five')", fixed = TRUE)
     expect_equal(unname(spec$item_min[c("a1", "b1", "c1")]), c(1, 0, 1))
-    expect_equal(unname(spec$item_max[c("a2", "b1")]), c(5, 8))
+    expect_equal(unname(spec$item_max[c("a2", "b1")]), c(7, 8))
+})
+
+test_that(".dq_parse_range reads two whole numbers in several forms", {
+    parse <- DataQualityLab:::.dq_parse_range
+    expect_null(parse(""))
+    expect_null(parse(NULL))
+    expect_equal(parse("1-8"), c(1, 8))
+    expect_equal(parse(" 0 to 10 "), c(0, 10))
+    expect_equal(parse("-3, 3"), c(-3, 3))
+    expect_equal(parse("1 a 7"), c(1, 7))
+    expect_true(all(is.na(parse("1-8-9"))))
 })
