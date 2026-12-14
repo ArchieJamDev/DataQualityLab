@@ -6,6 +6,10 @@ step.
 
 ## Changes visible to users
 
+* Interface fit: the name of a dimension no longer runs under its remove
+  button, the boxes of the attention checks and of the own range keep a
+  small fixed width so nothing is cut at the right edge, and the longest
+  option labels are shorter (Archie's test, 2026-12-14).
 * The valid score range is set once in Data (1-5 by default) and applies to
   every dimension; a dimension with another response format writes its own
   range under its name (for example 1-8 or 0 to 10), so its valid answers

@@ -158,26 +158,26 @@
             "Flag": [
                 "Marca"
             ],
-            "Flag a respondent above this % of missing items": [
-                "Marcar a la persona por encima de este % de ítems perdidos"
+            "Flag antonyms above": [
+                "Marcar antónimos por encima de"
             ],
-            "Flag antonym index above": [
-                "Marcar índice de antónimos por encima de"
+            "Flag below (seconds per item)": [
+                "Marcar menos de (s por ítem)"
             ],
-            "Flag even-odd consistency below": [
-                "Marcar consistencia par-impar por debajo de"
+            "Flag D² with p below": [
+                "Marcar D² con p menor que"
+            ],
+            "Flag even-odd below": [
+                "Marcar par-impar por debajo de"
             ],
             "Flag IRV at or below": [
                 "Marcar IRV igual o menor que"
             ],
-            "Flag less than this many seconds per item": [
-                "Marcar menos de estos segundos por ítem"
+            "Flag missing items above (%)": [
+                "Marcar ítems perdidos sobre (%)"
             ],
-            "Flag Mahalanobis D² with p below": [
-                "Marcar D² de Mahalanobis con p menor que"
-            ],
-            "Flag synonym index below": [
-                "Marcar índice de sinónimos por debajo de"
+            "Flag synonyms below": [
+                "Marcar sinónimos por debajo de"
             ],
             "Flagged (%)": [
                 "Marcados (%)"
@@ -218,8 +218,8 @@
             "High priority from (families)": [
                 "Prioridad alta desde (familias)"
             ],
-            "Highest valid score (all dimensions)": [
-                "Puntaje válido más alto (todas las dimensiones)"
+            "Highest valid score (general)": [
+                "Puntaje válido máximo (general)"
             ],
             "Horizontal": [
                 "Horizontal"
@@ -278,8 +278,8 @@
             "Longstring cut-off": [
                 "Corte de longstring"
             ],
-            "Lowest valid score (all dimensions)": [
-                "Puntaje válido más bajo (todas las dimensiones)"
+            "Lowest valid score (general)": [
+                "Puntaje válido mínimo (general)"
             ],
             "lzp": [
                 "lzp"
@@ -383,11 +383,11 @@
             "Overlap between rules": [
                 "Solape entre reglas"
             ],
+            "Own range (if different)": [
+                "Rango propio (si difiere)"
+            ],
             "Own valid range of %s": [
                 "Rango válido propio de %s"
-            ],
-            "Own valid range, if different (e.g. 1-8)": [
-                "Rango válido propio, si es distinto (p. ej., 1-8)"
             ],
             "P5": [
                 "P5"

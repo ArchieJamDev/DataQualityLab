@@ -252,32 +252,32 @@ msgstr ""
 msgid "Flag"
 msgstr ""
 
-#: dqscreen/options/personMissPct.title
-msgid "Flag a respondent above this % of missing items"
+#: dqscreen/options/antCut.title
+msgid "Flag antonyms above"
 msgstr ""
 
-#: dqscreen/options/antCut.title
-msgid "Flag antonym index above"
+#: dqscreen/options/timeCut.title
+msgid "Flag below (seconds per item)"
+msgstr ""
+
+#: dqscreen/options/mahalAlpha.title
+msgid "Flag D² with p below"
 msgstr ""
 
 #: dqscreen/options/eoCut.title
-msgid "Flag even-odd consistency below"
+msgid "Flag even-odd below"
 msgstr ""
 
 #: dqscreen/options/irvLowCut.title
 msgid "Flag IRV at or below"
 msgstr ""
 
-#: dqscreen/options/timeCut.title
-msgid "Flag less than this many seconds per item"
-msgstr ""
-
-#: dqscreen/options/mahalAlpha.title
-msgid "Flag Mahalanobis D² with p below"
+#: dqscreen/options/personMissPct.title
+msgid "Flag missing items above (%)"
 msgstr ""
 
 #: dqscreen/options/synCut.title
-msgid "Flag synonym index below"
+msgid "Flag synonyms below"
 msgstr ""
 
 #: dqscreen/results/cqDescr.columns.title
@@ -338,7 +338,7 @@ msgid "High priority from (families)"
 msgstr ""
 
 #: dqscreen/options/scoreMax.title
-msgid "Highest valid score (all dimensions)"
+msgid "Highest valid score (general)"
 msgstr ""
 
 #: dqscreen/options/plotAxisAngle/a0.title
@@ -423,7 +423,7 @@ msgid "Longstring cut-off"
 msgstr ""
 
 #: dqscreen/options/scoreMin.title
-msgid "Lowest valid score (all dimensions)"
+msgid "Lowest valid score (general)"
 msgstr ""
 
 #: dqscreen/options/pfStats/lzp.title
@@ -572,12 +572,12 @@ msgstr ""
 msgid "Overlap between rules"
 msgstr ""
 
-#: R/texts.R
-msgid "Own valid range of %s"
+#: dqscreen/ui[0][0]/scales.template/blockRange.label
+msgid "Own range (if different)"
 msgstr ""
 
-#: dqscreen/ui[0][0]/scales.template/blockRange.label
-msgid "Own valid range, if different (e.g. 1-8)"
+#: R/texts.R
+msgid "Own valid range of %s"
 msgstr ""
 
 #: dqscreen/results/cqDescr.columns.title

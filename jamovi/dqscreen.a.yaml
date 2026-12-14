@@ -204,12 +204,12 @@ options:
   # que una fije el suyo, y los códigos que representan valores perdidos.
   # ---------------------------------------------------------------------------
   - name: scoreMin
-    title: Lowest valid score (all dimensions)
+    title: Lowest valid score (general)
     type: Integer
     default: 1
 
   - name: scoreMax
-    title: Highest valid score (all dimensions)
+    title: Highest valid score (general)
     type: Integer
     default: 5
 
@@ -225,7 +225,7 @@ options:
   # al., 2007, para suelo y techo).
   # ---------------------------------------------------------------------------
   - name: personMissPct
-    title: Flag a respondent above this % of missing items
+    title: Flag missing items above (%)
     type: Number
     min: 0
     max: 100
@@ -308,7 +308,7 @@ options:
     default: true
 
   - name: eoCut
-    title: Flag even-odd consistency below
+    title: Flag even-odd below
     type: Number
     min: -1
     max: 1
@@ -327,7 +327,7 @@ options:
     default: 0.6
 
   - name: synCut
-    title: Flag synonym index below
+    title: Flag synonyms below
     type: Number
     min: -1
     max: 1
@@ -346,7 +346,7 @@ options:
     default: -0.6
 
   - name: antCut
-    title: Flag antonym index above
+    title: Flag antonyms above
     type: Number
     min: -1
     max: 1
@@ -362,7 +362,7 @@ options:
   # ES: p de la prueba chi-cuadrado (Tabachnick y Fidell, 2019, usan .001;
   # careless usa .01 por defecto).
   - name: mahalAlpha
-    title: Flag Mahalanobis D² with p below
+    title: Flag D² with p below
     type: List
     options:
       - title: '.001'
@@ -376,7 +376,7 @@ options:
   # Less than this many seconds per item (Huang et al., 2012).
   # ES: Menos de estos segundos por ítem (Huang et al., 2012).
   - name: timeCut
-    title: Flag less than this many seconds per item
+    title: Flag below (seconds per item)
     type: Number
     min: 0
     default: 2

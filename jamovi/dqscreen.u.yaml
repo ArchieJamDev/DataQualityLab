@@ -52,15 +52,16 @@ children:
                     - label
                   borderless: true
                   name: blockName
-                  stretchFactor: 1
+                  width: large
                   margin: normal
                   events:
                     change: './dqscreen.events::onScalesChanged'
                 - type: TextBox
                   valueKey:
                     - range
-                  label: Own valid range, if different (e.g. 1-8)
+                  label: Own range (if different)
                   format: string
+                  width: small
                   name: blockRange
                 - type: VariablesListBox
                   valueFilter: unique
@@ -113,7 +114,7 @@ children:
                   name: attnCorrect
                   label: Correct answer(s)
                   format: string
-                  stretchFactor: 1
+                  width: small
       - type: TargetLayoutBox
         label: Completion Time (Optional)
         children:
@@ -150,7 +151,6 @@ children:
       - type: TextBox
         name: missCodes
         format: string
-        width: large
   - type: CollapseBox
     label: Integrity
     collapsed: true

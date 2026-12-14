@@ -269,33 +269,33 @@ msgstr "Fijo"
 msgid "Flag"
 msgstr "Marca"
 
-#: dqscreen/options/personMissPct.title
-msgid "Flag a respondent above this % of missing items"
-msgstr "Marcar a la persona por encima de este % de ítems perdidos"
-
 #: dqscreen/options/antCut.title
-msgid "Flag antonym index above"
-msgstr "Marcar índice de antónimos por encima de"
+msgid "Flag antonyms above"
+msgstr "Marcar antónimos por encima de"
+
+#: dqscreen/options/timeCut.title
+msgid "Flag below (seconds per item)"
+msgstr "Marcar menos de (s por ítem)"
+
+#: dqscreen/options/mahalAlpha.title
+msgid "Flag D² with p below"
+msgstr "Marcar D² con p menor que"
 
 #: dqscreen/options/eoCut.title
-msgid "Flag even-odd consistency below"
-msgstr "Marcar consistencia par-impar por debajo de"
+msgid "Flag even-odd below"
+msgstr "Marcar par-impar por debajo de"
 
 #: dqscreen/options/irvLowCut.title
 msgid "Flag IRV at or below"
 msgstr "Marcar IRV igual o menor que"
 
-#: dqscreen/options/timeCut.title
-msgid "Flag less than this many seconds per item"
-msgstr "Marcar menos de estos segundos por ítem"
-
-#: dqscreen/options/mahalAlpha.title
-msgid "Flag Mahalanobis D² with p below"
-msgstr "Marcar D² de Mahalanobis con p menor que"
+#: dqscreen/options/personMissPct.title
+msgid "Flag missing items above (%)"
+msgstr "Marcar ítems perdidos sobre (%)"
 
 #: dqscreen/options/synCut.title
-msgid "Flag synonym index below"
-msgstr "Marcar índice de sinónimos por debajo de"
+msgid "Flag synonyms below"
+msgstr "Marcar sinónimos por debajo de"
 
 #: dqscreen/results/cqDescr.columns.title
 #: dqscreen/results/pfDescr.columns.title
@@ -360,8 +360,8 @@ msgid "High priority from (families)"
 msgstr "Prioridad alta desde (familias)"
 
 #: dqscreen/options/scoreMax.title
-msgid "Highest valid score (all dimensions)"
-msgstr "Puntaje válido más alto (todas las dimensiones)"
+msgid "Highest valid score (general)"
+msgstr "Puntaje válido máximo (general)"
 
 #: dqscreen/options/plotAxisAngle/a0.title
 msgid "Horizontal"
@@ -447,8 +447,8 @@ msgid "Longstring cut-off"
 msgstr "Corte de longstring"
 
 #: dqscreen/options/scoreMin.title
-msgid "Lowest valid score (all dimensions)"
-msgstr "Puntaje válido más bajo (todas las dimensiones)"
+msgid "Lowest valid score (general)"
+msgstr "Puntaje válido mínimo (general)"
 
 #: dqscreen/options/pfStats/lzp.title
 msgid "lzp"
@@ -599,13 +599,13 @@ msgstr "Fuera de rango"
 msgid "Overlap between rules"
 msgstr "Solape entre reglas"
 
+#: dqscreen/ui[0][0]/scales.template/blockRange.label
+msgid "Own range (if different)"
+msgstr "Rango propio (si difiere)"
+
 #: R/texts.R
 msgid "Own valid range of %s"
 msgstr "Rango válido propio de %s"
-
-#: dqscreen/ui[0][0]/scales.template/blockRange.label
-msgid "Own valid range, if different (e.g. 1-8)"
-msgstr "Rango válido propio, si es distinto (p. ej., 1-8)"
 
 #: dqscreen/results/cqDescr.columns.title
 msgid "P5"
