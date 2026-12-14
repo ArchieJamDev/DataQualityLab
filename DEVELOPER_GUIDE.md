@@ -473,7 +473,9 @@ columns (only if isNotFilled(), with setRowNums(rownames(data)))
 
 ↓
 
-Teaching guides ("How to read" blocks, "About your choices", warnings)
+Dynamic report text as `Text` results ("About your choices", warnings that
+apply to these data); fixed teaching text goes to `jamovi/docs/*.md` and
+`docs/ayuda/` (help panel), never to the results
 
 ↓
 
@@ -904,7 +906,8 @@ this order, one pull request per step: (1) skeleton with jmvtools,
 governance documents, CI workflows, i18n catalog and empty .a/.r/.u.yaml;
 (2) integrity block with tests; (3) careless wrappers; (4) Gp, U3p, lzp and
 cut-offs, validated against PerFit; (5) convergence and saved columns;
-(6) plots; (7) R code, guides and method paragraph.
+(6) plots; (7) R code, help-panel documents (`jamovi/docs`, `docs/ayuda`)
+and method paragraph.
 
 Later versions add, without structural changes, the items listed in
 ARCHITECTURE.md §14 (missing-data mechanisms, response time, dichotomous

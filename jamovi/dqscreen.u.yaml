@@ -1,0 +1,329 @@
+# -----------------------------------------------------------------------------
+# DataQualityLab
+# A jamovi module for questionnaire data-quality screening and evidence-based
+# methodological decision support on careless responding and person fit.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of DataQualityLab.
+#
+# DataQualityLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# DataQualityLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with DataQualityLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+title: Data Quality Screening
+name: dqscreen
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+  - type: VariableSupplier
+    persistentItems: true
+    stretchFactor: 1
+    children:
+      - type: TargetLayoutBox
+        label: Dimensions
+        children:
+          - type: ListBox
+            name: scales
+            height: large
+            addButton: Add New Dimension
+            events:
+              listItemAdded: './dqscreen.events::onScalesChanged'
+              listItemRemoved: './dqscreen.events::onScalesChanged'
+            templateName: linreg-block-template
+            template:
+              type: LayoutBox
+              margin: normal
+              children:
+                - type: TextBox
+                  valueKey:
+                    - label
+                  borderless: true
+                  name: blockName
+                  width: large
+                  margin: normal
+                  events:
+                    change: './dqscreen.events::onScalesChanged'
+                - type: TextBox
+                  valueKey:
+                    - range
+                  label: Own range (if different)
+                  format: string
+                  width: small
+                  name: blockRange
+                - type: VariablesListBox
+                  valueFilter: unique
+                  valueKey:
+                    - vars
+                  name: blockList
+                  isTarget: true
+                  height: auto
+                  ghostText: drag items here
+      - type: TargetLayoutBox
+        label: Negatively Worded Items (Reversed)
+        children:
+          - type: VariablesListBox
+            name: negItems
+            isTarget: true
+            height: small
+      - type: TargetLayoutBox
+        label: Respondent ID (Optional)
+        children:
+          - type: VariablesListBox
+            name: idVar
+            maxItemCount: 1
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Attention Checks (Optional)
+        children:
+          - type: ListBox
+            name: attnItems
+            height: normal
+            addButton: Add Attention Check
+            events:
+              listItemAdded: './dqscreen.events::onAttentionChanged'
+            templateName: linreg-block-template
+            template:
+              type: LayoutBox
+              margin: normal
+              children:
+                - type: VariablesListBox
+                  valueFilter: unique
+                  valueKey:
+                    - vars
+                  name: attnVar
+                  isTarget: true
+                  maxItemCount: 1
+                  height: auto
+                  ghostText: drag the item here
+                - type: TextBox
+                  valueKey:
+                    - correct
+                  name: attnCorrect
+                  label: Correct answer(s)
+                  format: string
+                  width: small
+      - type: TargetLayoutBox
+        label: Completion Time (Optional)
+        children:
+          - type: VariablesListBox
+            name: timeVar
+            maxItemCount: 1
+            isTarget: true
+  - type: CollapseBox
+    label: Report Content
+    collapsed: true
+    children:
+      - type: CheckBox
+        name: showKeySummary
+      - type: CheckBox
+        name: showChoicesGuide
+      - type: CheckBox
+        name: showMethodText
+      - type: CheckBox
+        name: showRepro
+        children:
+          - type: CheckBox
+            name: rcodeSelfContained
+            enable: (showRepro)
+  - type: CollapseBox
+    label: Data
+    collapsed: true
+    children:
+      - type: TextBox
+        name: scoreMin
+        format: number
+      - type: TextBox
+        name: scoreMax
+        format: number
+      - type: TextBox
+        name: missCodes
+        format: string
+  - type: CollapseBox
+    label: Integrity
+    collapsed: true
+    children:
+      - type: TextBox
+        name: personMissPct
+        format: number
+        suffix: '%'
+      - type: TextBox
+        name: rareCatPct
+        format: number
+        suffix: '%'
+      - type: TextBox
+        name: floorCeilPct
+        format: number
+        suffix: '%'
+  - type: CollapseBox
+    label: Response Quality
+    collapsed: true
+    children:
+      - type: CheckBox
+        name: doLongstring
+        children:
+          - type: ComboBox
+            name: lsCut
+            enable: (doLongstring)
+          - type: TextBox
+            name: lsCutVal
+            format: number
+            enable: (doLongstring && lsCut:manual)
+      - type: CheckBox
+        name: doIRV
+        children:
+          - type: TextBox
+            name: irvLowCut
+            format: number
+            enable: (doIRV)
+          - type: CheckBox
+            name: doIRVHigh
+            enable: (doIRV)
+          - type: TextBox
+            name: irvHighZ
+            format: number
+            enable: (doIRV && doIRVHigh)
+      - type: CheckBox
+        name: doEvenOdd
+        children:
+          - type: TextBox
+            name: eoCut
+            format: number
+            enable: (doEvenOdd)
+      - type: CheckBox
+        name: doSyn
+        children:
+          - type: TextBox
+            name: synCrit
+            format: number
+            enable: (doSyn)
+          - type: TextBox
+            name: synCut
+            format: number
+            enable: (doSyn)
+      - type: CheckBox
+        name: doAnt
+        children:
+          - type: TextBox
+            name: antCrit
+            format: number
+            enable: (doAnt)
+          - type: TextBox
+            name: antCut
+            format: number
+            enable: (doAnt)
+      - type: CheckBox
+        name: doMahal
+        children:
+          - type: ComboBox
+            name: mahalAlpha
+            enable: (doMahal)
+      - type: TextBox
+        name: timeCut
+        format: number
+        enable: (timeVar)
+  - type: CollapseBox
+    label: Person Fit
+    collapsed: true
+    children:
+      - type: CheckBox
+        name: doPersonFit
+        children:
+          - type: Label
+            label: Statistics
+            children:
+              - type: CheckBox
+                name: pfStats_Gp
+                optionName: pfStats
+                optionPart: Gp
+                enable: (doPersonFit)
+              - type: CheckBox
+                name: pfStats_U3p
+                optionName: pfStats
+                optionPart: U3p
+                enable: (doPersonFit)
+              - type: CheckBox
+                name: pfStats_lzp
+                optionName: pfStats
+                optionPart: lzp
+                enable: (doPersonFit)
+          - type: ComboBox
+            name: pfIRTModel
+            enable: (doPersonFit)
+          - type: ComboBox
+            name: pfCutMethod
+            enable: (doPersonFit)
+          - type: TextBox
+            name: pfAlpha
+            format: number
+            enable: (doPersonFit)
+          - type: TextBox
+            name: pfReps
+            format: number
+            enable: (doPersonFit && pfCutMethod:bootstrap)
+          - type: TextBox
+            name: seed
+            format: number
+            enable: (doPersonFit)
+  - type: CollapseBox
+    label: Decision
+    collapsed: true
+    children:
+      - type: TextBox
+        name: prioMed
+        format: number
+      - type: TextBox
+        name: prioHigh
+        format: number
+      - type: ComboBox
+        name: showCaseTable
+  - type: CollapseBox
+    label: Plots
+    collapsed: true
+    children:
+      - type: CheckBox
+        name: plotIndex
+      - type: CheckBox
+        name: plotSignals
+      - type: CheckBox
+        name: plotMahalQQ
+        enable: (doMahal)
+      - type: CheckBox
+        name: plotOverlap
+  - type: CollapseBox
+    label: Plot Settings
+    collapsed: true
+    children:
+      - type: TextBox
+        name: plotWidth
+        format: number
+      - type: TextBox
+        name: plotHeight
+        format: number
+      - type: TextBox
+        name: plotPointSize
+        format: number
+      - type: TextBox
+        name: plotLineWidth
+        format: number
+      - type: TextBox
+        name: plotNcol
+        format: number
+      - type: ComboBox
+        name: plotLegend
+      - type: ComboBox
+        name: plotAxisAngle
+      - type: CheckBox
+        name: plotValueLabels

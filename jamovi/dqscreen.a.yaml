@@ -1,0 +1,579 @@
+# -----------------------------------------------------------------------------
+# DataQualityLab
+# A jamovi module for questionnaire data-quality screening and evidence-based
+# methodological decision support on careless responding and person fit.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of DataQualityLab.
+#
+# DataQualityLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# DataQualityLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with DataQualityLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+name: dqscreen
+title: Data Quality Screening
+menuGroup: DataQuality Lab
+menuSubgroup: Screening
+menuTitle: Data Quality Screening
+version: '0.1.0'
+jas: '1.2'
+
+description:
+    main: >
+      Screens questionnaire data within each declared dimension: integrity of the
+      data file, careless-responding indices, polytomous person fit and the
+      convergence of these signals into a review priority per respondent,
+      with saved columns and plain-language interpretation. No case is ever
+      deleted, imputed or recoded.
+
+options:
+  - name: data
+    type: Data
+
+  # ---------------------------------------------------------------------------
+  # Scales: the items of each construct, in questionnaire order (the same
+  # Array of Group pattern as jmv's confirmatory factor analysis). Even-odd
+  # consistency, person fit and Mahalanobis distance are computed within each
+  # scale, never on the whole mixed matrix (ARCHITECTURE.md §16).
+  # ES: Escalas: los ítems de cada constructo, en el orden del cuestionario
+  # (el mismo patrón Array de Group del análisis factorial confirmatorio de
+  # jmv). La consistencia par-impar, el ajuste persona y la distancia de
+  # Mahalanobis se calculan dentro de cada escala, nunca sobre la matriz
+  # completa mezclada.
+  # ---------------------------------------------------------------------------
+  - name: scales
+    title: Dimensions
+    type: Array
+    default:
+      - label: Dimension 1
+        vars: []
+        range: ''
+    template:
+      type: Group
+      elements:
+        - name: label
+          type: String
+          default: ''
+        # Own valid score range of the dimension, only when it differs from
+        # the general range of Data (Archie, 2026-12-14), written as two
+        # numbers: "1-8", "0 to 10", "-3, 3". Empty: the general range.
+        # ES: Rango válido propio de la dimensión, solo si difiere del rango
+        # general de Datos, escrito como dos números. Vacío: el rango general.
+        - name: range
+          type: String
+          default: ''
+        - name: vars
+          type: Variables
+          suggested:
+            - ordinal
+            - continuous
+          permitted:
+            - numeric
+
+  # Negatively worded items, which must belong to a scale (as in MokkenLab):
+  # the user lists them and the module reverses them (lowest + highest valid
+  # score of its dimension - score) for the consistency and person-fit indices; with none listed,
+  # every item is treated as positively worded. Longstring uses the raw
+  # responses, as the respondent saw them.
+  # ES: Ítems redactados en negativo, que deben pertenecer a una escala (como
+  # en MokkenLab): el usuario los indica y el módulo los invierte (mínimo + máximo
+  # válido de su dimensión - puntaje) para los índices de consistencia y de ajuste persona;
+  # si no indica ninguno, todos los ítems se tratan como positivos.
+  # Longstring usa las respuestas en bruto, tal como las vio la persona.
+  - name: negItems
+    title: Negatively worded items
+    type: Variables
+    suggested:
+      - ordinal
+      - continuous
+    permitted:
+      - numeric
+    default: []
+
+  # Optional respondent identifier: duplicated IDs and case labels.
+  # ES: Identificador opcional de la persona: ID duplicados y etiquetas de
+  # casos.
+  - name: idVar
+    title: Respondent ID
+    type: Variable
+    default: null
+    permitted:
+      - factor
+      - numeric
+      - id
+
+  # Attention-check items with their correct answer(s), written as numbers
+  # separated by commas ("5" or "4, 5").
+  # ES: Ítems de atención con su(s) respuesta(s) correcta(s), escritas como
+  # números separados por comas ("5" o "4, 5").
+  # The list starts with one empty row, as jmv's CFA starts with one factor;
+  # rows without an item are ignored. The answer has an empty default, so a
+  # new row is never created with a missing value.
+  # ES: La lista empieza con una fila vacía, como el CFA de jmv empieza con
+  # un factor; las filas sin ítem se ignoran. La respuesta tiene un valor por
+  # defecto vacío, para que una fila nueva nunca se cree con un valor
+  # ausente.
+  - name: attnItems
+    title: Attention checks
+    type: Array
+    default:
+      - vars: []
+        correct: ''
+    template:
+      type: Group
+      elements:
+        - name: vars
+          type: Variables
+          permitted:
+            - numeric
+        - name: correct
+          type: String
+          default: ''
+
+  # Optional total completion time in seconds (simple flag, Huang et al.,
+  # 2012).
+  # ES: Tiempo total opcional en segundos (marca simple, Huang et al., 2012).
+  - name: timeVar
+    title: Completion time (seconds)
+    type: Variable
+    default: null
+    suggested:
+      - continuous
+    permitted:
+      - numeric
+
+  # ---------------------------------------------------------------------------
+  # Report content shared by every Lab module.
+  # ES: Contenido del informe común a todos los módulos Lab.
+  # ---------------------------------------------------------------------------
+  - name: showKeySummary
+    title: Key findings
+    type: Bool
+    default: true
+
+  - name: showChoicesGuide
+    title: About your choices
+    type: Bool
+    default: true
+
+  # The fixed teaching text ("How to read" each table, the foundations of
+  # every index) lives in the help panel, jamovi/docs/dqscreen.md, not in the
+  # results, so there is no showGuides option (decision of 2026-12-13).
+  # ES: El texto didáctico fijo ("Cómo leer" cada tabla, los fundamentos de
+  # cada índice) vive en el panel de ayuda, jamovi/docs/dqscreen.md, no en
+  # los resultados, así que no hay opción showGuides (decisión del
+  # 2026-12-13).
+  - name: showMethodText
+    title: Method paragraph
+    type: Bool
+    default: true
+
+  # Versions, seeds and the equivalent R code of this run.
+  # ES: Versiones, semillas y el código R equivalente de esta ejecución.
+  - name: showRepro
+    title: Reproducibility record
+    type: Bool
+    default: true
+
+  # The equivalent R code either contains the module's own functions (it
+  # runs without DataQualityLab installed) or loads them from the package.
+  # ES: El código R equivalente contiene las funciones propias del módulo
+  # (corre sin DataQualityLab instalado) o las carga desde el paquete.
+  - name: rcodeSelfContained
+    title: Self-contained R code
+    type: Bool
+    default: true
+
+  # ---------------------------------------------------------------------------
+  # Data: the valid score range of every dimension, unless a dimension sets
+  # its own (Archie, 2026-12-14), and the codes that stand for missing
+  # values.
+  # ES: Datos: el rango válido de puntajes de todas las dimensiones, salvo
+  # que una fije el suyo, y los códigos que representan valores perdidos.
+  # ---------------------------------------------------------------------------
+  - name: scoreMin
+    title: Lowest valid score (general)
+    type: Integer
+    default: 1
+
+  - name: scoreMax
+    title: Highest valid score (general)
+    type: Integer
+    default: 5
+
+  - name: missCodes
+    title: Codes for missing values
+    type: String
+    default: '-99, -9, 99, 999'
+
+  # ---------------------------------------------------------------------------
+  # Integrity thresholds (operational criteria of the suite, Terwee et al.,
+  # 2007, for floor and ceiling).
+  # ES: Umbrales de integridad (criterios operativos de la suite; Terwee et
+  # al., 2007, para suelo y techo).
+  # ---------------------------------------------------------------------------
+  - name: personMissPct
+    title: Flag missing items above (%)
+    type: Number
+    min: 0
+    max: 100
+    default: 20
+
+  - name: rareCatPct
+    title: Rare category below (%)
+    type: Number
+    min: 0
+    max: 50
+    default: 5
+
+  - name: floorCeilPct
+    title: Floor or ceiling above (%)
+    type: Number
+    min: 0
+    max: 100
+    default: 15
+
+  # ---------------------------------------------------------------------------
+  # Response quality: careless-responding indices, each on its own switch,
+  # with the default thresholds of the technical specification.
+  # ES: Calidad de respuesta: índices de respuesta descuidada, cada uno con
+  # su propio interruptor y los umbrales por defecto de la especificación
+  # técnica.
+  # ---------------------------------------------------------------------------
+  - name: doLongstring
+    title: Longstring
+    type: Bool
+    default: true
+
+  # Auto: a run of at least half the items of the scale (Curran, 2016).
+  # ES: Automático: una racha de al menos la mitad de los ítems de la escala
+  # (Curran, 2016).
+  - name: lsCut
+    title: Longstring cut-off
+    type: List
+    options:
+      - title: Half of the dimension's items
+        name: auto
+      - title: Manual
+        name: manual
+    default: auto
+
+  - name: lsCutVal
+    title: Run length
+    type: Integer
+    min: 2
+    default: 10
+
+  - name: doIRV
+    title: Intra-individual response variability (IRV)
+    type: Bool
+    default: true
+
+  - name: irvLowCut
+    title: Flag IRV at or below
+    type: Number
+    min: 0
+    default: 0
+
+  # High IRV as a sign of random responding (Marjanovic et al., 2015); off
+  # by default.
+  # ES: IRV alto como señal de respuesta al azar (Marjanovic et al., 2015);
+  # apagado por defecto.
+  - name: doIRVHigh
+    title: Also flag high IRV
+    type: Bool
+    default: false
+
+  - name: irvHighZ
+    title: High IRV above z
+    type: Number
+    min: 0
+    default: 2.5
+
+  - name: doEvenOdd
+    title: Even-odd consistency
+    type: Bool
+    default: true
+
+  - name: eoCut
+    title: Flag even-odd below
+    type: Number
+    min: -1
+    max: 1
+    default: 0.3
+
+  - name: doSyn
+    title: Psychometric synonyms
+    type: Bool
+    default: true
+
+  - name: synCrit
+    title: Pairs with r at or above
+    type: Number
+    min: 0
+    max: 1
+    default: 0.6
+
+  - name: synCut
+    title: Flag synonyms below
+    type: Number
+    min: -1
+    max: 1
+    default: 0
+
+  - name: doAnt
+    title: Psychometric antonyms
+    type: Bool
+    default: true
+
+  - name: antCrit
+    title: Pairs with r at or below
+    type: Number
+    min: -1
+    max: 0
+    default: -0.6
+
+  - name: antCut
+    title: Flag antonyms above
+    type: Number
+    min: -1
+    max: 1
+    default: 0
+
+  - name: doMahal
+    title: Mahalanobis distance
+    type: Bool
+    default: true
+
+  # p of the chi-square test (Tabachnick & Fidell, 2019, use .001; careless
+  # uses .01 by default).
+  # ES: p de la prueba chi-cuadrado (Tabachnick y Fidell, 2019, usan .001;
+  # careless usa .01 por defecto).
+  - name: mahalAlpha
+    title: Flag D² with p below
+    type: List
+    options:
+      - title: '.001'
+        name: a001
+      - title: '.01'
+        name: a01
+      - title: '.05'
+        name: a05
+    default: a001
+
+  # Less than this many seconds per item (Huang et al., 2012).
+  # ES: Menos de estos segundos por ítem (Huang et al., 2012).
+  - name: timeCut
+    title: Flag below (seconds per item)
+    type: Number
+    min: 0
+    default: 2
+
+  # ---------------------------------------------------------------------------
+  # Person fit: off by default, because the simulated cut-offs are the slow
+  # part of the analysis (decision of 2026-12-13). Gp and U3p are computed
+  # with the module's own code and lzp with mirt (ARCHITECTURE.md §16).
+  # ES: Ajuste persona: apagado por defecto, porque los cortes por
+  # simulación son la parte lenta del análisis (decisión del 2026-12-13). Gp
+  # y U3p se calculan con código propio y lzp con mirt.
+  # ---------------------------------------------------------------------------
+  - name: doPersonFit
+    title: Person fit
+    type: Bool
+    default: false
+
+  - name: pfStats
+    title: Statistics
+    type: NMXList
+    options:
+      - title: Normed Guttman errors (Gp)
+        name: Gp
+      - title: U3p
+        name: U3p
+      - title: lzp
+        name: lzp
+    default:
+      - Gp
+      - U3p
+      - lzp
+
+  - name: pfIRTModel
+    title: IRT model for lzp
+    type: List
+    options:
+      - title: Graded response model
+        name: graded
+      - title: Partial credit model
+        name: Rasch
+      - title: Generalized partial credit model
+        name: gpcm
+    default: graded
+
+  - name: pfCutMethod
+    title: Cut-off
+    type: List
+    options:
+      - title: Simulated (bootstrap)
+        name: bootstrap
+      - title: Fixed
+        name: fixed
+    default: bootstrap
+
+  - name: pfAlpha
+    title: Tail level (α)
+    type: Number
+    min: 0.001
+    max: 0.5
+    default: 0.05
+
+  - name: pfReps
+    title: Replications
+    type: Integer
+    min: 100
+    max: 10000
+    default: 1000
+
+  - name: seed
+    title: Seed
+    type: Integer
+    default: 2026
+
+  # ---------------------------------------------------------------------------
+  # Decision: number of signal families for each review priority, and which
+  # respondents the case table lists.
+  # ES: Decisión: número de familias de señales para cada prioridad de
+  # revisión, y qué personas lista la tabla de casos.
+  # ---------------------------------------------------------------------------
+  - name: prioMed
+    title: Medium priority from (families)
+    type: Integer
+    min: 1
+    max: 7
+    default: 2
+
+  - name: prioHigh
+    title: High priority from (families)
+    type: Integer
+    min: 2
+    max: 7
+    default: 3
+
+  - name: showCaseTable
+    title: Cases listed
+    type: List
+    options:
+      - title: Flagged respondents
+        name: flagged
+      - title: All respondents
+        name: all
+    default: flagged
+
+  # ---------------------------------------------------------------------------
+  # Plots.
+  # ES: Gráficos.
+  # ---------------------------------------------------------------------------
+  - name: plotIndex
+    title: Distribution of each index
+    type: Bool
+    default: false
+
+  - name: plotSignals
+    title: Respondents by number of signals
+    type: Bool
+    default: false
+
+  - name: plotMahalQQ
+    title: Mahalanobis Q-Q plot
+    type: Bool
+    default: false
+
+  - name: plotOverlap
+    title: Overlap between rules
+    type: Bool
+    default: false
+
+  # ---------------------------------------------------------------------------
+  # Plot settings shared by every Lab plot (MokkenLab names). Colors follow
+  # jamovi's own theme and palette (CODE_STYLE §18).
+  # ES: Ajustes de gráficos comunes a todos los gráficos Lab (nombres de
+  # MokkenLab). Los colores siguen el tema y la paleta de jamovi.
+  # ---------------------------------------------------------------------------
+  - name: plotWidth
+    title: Width (0 = automatic)
+    type: Integer
+    min: 0
+    max: 3000
+    default: 0
+
+  - name: plotHeight
+    title: Height (0 = automatic)
+    type: Integer
+    min: 0
+    max: 3000
+    default: 0
+
+  - name: plotPointSize
+    title: Point size
+    type: Number
+    min: 0
+    max: 10
+    default: 2
+
+  - name: plotLineWidth
+    title: Line width
+    type: Number
+    min: 0.1
+    max: 5
+    default: 0.8
+
+  - name: plotNcol
+    title: Panels per row (0 = automatic)
+    type: Integer
+    min: 0
+    max: 10
+    default: 0
+
+  - name: plotLegend
+    title: Legend
+    type: List
+    options:
+      - title: Bottom
+        name: bottom
+      - title: Right
+        name: right
+      - title: Top
+        name: top
+      - title: Hidden
+        name: none
+    default: bottom
+
+  - name: plotAxisAngle
+    title: X-axis label angle
+    type: List
+    options:
+      - title: Horizontal
+        name: a0
+      - title: 45 degrees
+        name: a45
+      - title: Vertical
+        name: a90
+    default: a0
+
+  - name: plotValueLabels
+    title: Value labels
+    type: Bool
+    default: false
+
+...

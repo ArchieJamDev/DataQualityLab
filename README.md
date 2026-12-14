@@ -15,8 +15,8 @@
 </p>
 
 > **A jamovi module for screening questionnaire data before analysis: is the
-> data file sound, who answered without reading, whose answers do not fit the
-> scale, and which cases deserve a second look?**
+> data file sound, who answered without reading, whose answers do not fit their
+> dimension, and which cases deserve a second look?**
 
 DataQualityLab brings data-quality screening of questionnaire data, built on
 the [careless](https://CRAN.R-project.org/package=careless) and
@@ -28,9 +28,10 @@ sibling modules [AssumptionsLab](https://github.com/ArchieJamDev/AssumptionsLab)
 [MokkenLab](https://github.com/ArchieJamDev/MokkenLab),
 [PLSsemLab](https://github.com/ArchieJamDev/PLSsemLab) and
 [ItemSemanticLab](https://github.com/ArchieJamDev/ItemSemanticLab), it does
-not stop at the numbers: every option in the menu explains what it does and
-when to choose it, and every result comes with a plain-language
-interpretation, the evidence behind it and the next step to take.
+not stop at the numbers: jamovi's help panel explains every option and how
+to read every table, and every result comes with a plain-language
+interpretation of these data, the evidence behind it and the next step to
+take.
 
 **DataQualityLab flags cases; it never deletes, imputes or recodes them.**
 
@@ -78,16 +79,19 @@ DataQualityLab puts them together in jamovi's point-and-click interface:
   time). A respondent's review priority depends on how many families flag
   them: none, low, medium or high. One rule alone never yields high priority.
 - **Within the construct.** Consistency, person fit and Mahalanobis distance
-  are computed within each scale you declare, never on the whole mixed
-  questionnaire, with reversed items recoded first.
+  are computed within each dimension (subscale) you declare, never on the
+  whole mixed questionnaire, with reversed items recoded first.
 - **Flag, explain, save.** Each index, its flag, the number of signals and
   the priority are saved as new columns, including a ready-to-use
   *Proposed filter*. You decide whether to apply it, and the guide shows how
   to compare results with and without it.
-- **Guidance with every table.** A key-findings summary at the top, a short
-  guide before each result (shown with **Report Content › How to read each
-  table**), an interpretation after it and a method paragraph ready to adapt,
-  in English or Spanish, following jamovi's own language setting.
+- **Guidance where it belongs.** The report keeps only what depends on your
+  data: a one-line introduction, the key findings, the thresholds you chose
+  and why, the warnings that apply, an interpretation and a method paragraph
+  ready to adapt, in English or Spanish, following jamovi's own language
+  setting. How to read each table, the assumptions and every option are in
+  jamovi's help panel (jamovi 29), with a Spanish version in
+  [docs/ayuda](docs/ayuda/ayuda-es.md).
 - **Native citations and reproducible R code.** Every method-backed table
   cites its source in jamovi's numbered reference format, and the analysis
   ends with the equivalent R code.
@@ -104,23 +108,23 @@ Screenshots will be added in `docs/screenshots/` with the first release.
 
 Version 1 is a single analysis, **Data Quality Screening**, in the
 **DataQuality Lab** menu, because convergence needs every index computed on
-the same declaration of scales. It is organised in five blocks.
+the same declaration of dimensions. It is organised in five blocks.
 
 ### 1. Integrity
 
 | Block | Question it answers | Status |
 |---|---|---|
-| **Missing data** | How many values are missing per item and per respondent? | 🔜 v1 |
-| **Range and codes** | Are there out-of-range or non-integer scores, or suspicious codes (-99, 999…) that mean missing? | 🔜 v1 |
-| **Duplicates** | Are there duplicate IDs or identical rows? | 🔜 v1 |
-| **Item distributions** | Which items have no variance, rare categories, or floor and ceiling effects? | 🔜 v1 |
+| **Missing data** | How many values are missing per item and per respondent? | 🚧 Phase 2 ([PR 6](https://github.com/ArchieJamDev/DataQualityLab/pull/6)) |
+| **Range and codes** | Are there out-of-range or non-integer scores, or suspicious codes (-99, 999…) that mean missing? | 🚧 Phase 2 ([PR 6](https://github.com/ArchieJamDev/DataQualityLab/pull/6)) |
+| **Duplicates** | Are there duplicate IDs or identical rows? | 🚧 Phase 2 ([PR 6](https://github.com/ArchieJamDev/DataQualityLab/pull/6)) |
+| **Item distributions** | Which items have no variance, rare categories, or floor and ceiling effects? | 🚧 Phase 2 ([PR 6](https://github.com/ArchieJamDev/DataQualityLab/pull/6)) |
 
 ### 2. Response quality (careless responding)
 
 | Block | Question it answers | Status |
 |---|---|---|
 | **Invariance** | Who gave the same answer over long runs (longstring) or barely varied (IRV)? | 🔜 v1 |
-| **Inconsistency** | Whose answers disagree between halves of the same scale (even-odd), or between items that should agree (psychometric synonyms and antonyms)? | 🔜 v1 |
+| **Inconsistency** | Whose answers disagree between halves of the same dimension (even-odd), or between items that should agree (psychometric synonyms and antonyms)? | 🔜 v1 |
 | **Atypicality** | Whose response pattern lies far from the rest (Mahalanobis D²)? | 🔜 v1 |
 | **Attention and time** | Who failed an attention item, or answered faster than reading allows? | 🔜 v1 |
 
@@ -128,7 +132,7 @@ the same declaration of scales. It is organised in five blocks.
 
 | Block | Question it answers | Status |
 |---|---|---|
-| **Polytomous person fit** | Whose pattern of item scores is improbable given how the rest of the sample answered the scale (Gp normalized, U3p, lzp), with cut-offs simulated from fitting patterns? | 🔜 v1 |
+| **Polytomous person fit** | Whose pattern of item scores is improbable given how the rest of the sample answered the dimension (Gp normalized, U3p, lzp), with cut-offs simulated from fitting patterns? | 🔜 v1 |
 
 ### 4. Convergence
 
@@ -154,8 +158,8 @@ the same declaration of scales. It is organised in five blocks.
 | Integrity | Duplicate ID or row | Any duplicate | Module code | Logical criterion |
 | Integrity (item) | Floor or ceiling | > 15 % at the extreme | Module code | Terwee et al. (2007) |
 | Integrity (item) | Rare category | < 5 % of responses | Module code | Operational criterion |
-| Invariance | Longstring | ≥ half the items of the scale | `careless::longstring` | Curran (2016) |
-| Invariance | Low IRV | IRV = 0 in a scale of ≥ 6 items | `careless::irv` | Dunn et al. (2018) |
+| Invariance | Longstring | ≥ half the items of the dimension | `careless::longstring` | Curran (2016) |
+| Invariance | Low IRV | IRV = 0 in a dimension of ≥ 6 items | `careless::irv` | Dunn et al. (2018) |
 | Inconsistency | Even-odd consistency | < 0.30 | `careless::evenodd` | Johnson (2005); Curran (2016) |
 | Inconsistency | Psychometric synonyms | < 0 (pairs with r ≥ 0.60) | `careless::psychsyn` | Meade & Craig (2012) |
 | Inconsistency | Psychometric antonyms | > 0 (pairs with r ≤ −0.60) | `careless::psychant` | Meade & Craig (2012) |
@@ -192,18 +196,20 @@ settings, so every module's plots match.
 ## Supported Data
 
 DataQualityLab screens **questionnaire items answered by the same
-respondents**, grouped into one or more named scales:
+respondents**, grouped into one or more named dimensions (subscales; a
+unidimensional instrument declares just one):
 
 | Item type | Examples |
 |---|---|
-| **Polytomous ordinal** | Likert items, rating scales, with a common score range in version 1 |
+| **Polytomous ordinal** | Likert items, rating scales; one valid score range for every dimension, and an own range only for a dimension that uses another format (1-8, 0-10...) |
 | **Optional extras** | A respondent ID, attention-check items with their correct answer, total response time in seconds |
 
 Negatively worded items are declared once and recoded inside the analysis
-for the consistency and fit indices; longstring reads the raw responses, as
+for the consistency and fit indices (with none declared, every item is
+treated as positively worded); longstring reads the raw responses, as
 the respondent saw them. Missing values are counted and reported, never
-imputed. Short scales are handled explicitly: fewer than 4 items leave a
-scale out of even-odd consistency and fewer than 6 out of person fit, with a
+imputed. Short dimensions are handled explicitly: fewer than 4 items leave a
+dimension out of even-odd consistency and fewer than 6 out of person fit, with a
 warning.
 
 ---
@@ -216,9 +222,10 @@ warning.
    case earns high priority only when three or more independent families of
    evidence agree.
 3. **Within the construct.** Indices are computed within each declared
-   scale, with reversed items recoded first.
-4. **Explain, then report.** Guides before results, interpretations after,
-   in the language jamovi is set to, and a method paragraph that leaves the
+   dimension, with reversed items recoded first.
+4. **Explain, then report.** Fixed explanations in jamovi's help panel,
+   interpretations of your data in the report, in the language jamovi is
+   set to, and a method paragraph that leaves the
    final decision blank on purpose.
 5. **Transparent failure.** When something cannot be computed, the output
    says what and why, instead of silently dropping it.
@@ -242,6 +249,16 @@ jmvtools::install()   # from the repository root, with jamovi installed
 
 The **DataQuality Lab** menu then appears in jamovi's Analyses ribbon.
 
+### Development build (Windows)
+
+Every pull request that touches `build-jmo.yml`, and any run started by hand
+from the **Actions** tab (*Build the jamovi module (.jmo)* › *Run workflow*),
+attaches `DataQualityLab_<version>.jmo` to the run (built with jamovi 28.19
+and R 4.6). Install it in jamovi 28.14 or later from **⋮** › **Modules** ›
+**Install from file**. The workflow adds the ribbon icon and the help
+documents to the .jmo, because jmvtools does not copy `jamovi/icons/` or
+`jamovi/docs/`; the help panel itself appears from jamovi 29.
+
 ---
 
 ## Example Datasets
@@ -262,15 +279,16 @@ Planned for version 1, following the rest of the suite:
   normalized, U3p and their cut-offs agree with PerFit (tolerance 1e-8 for
   the statistics, ±5 % for the stochastic cut-offs). It will run in CI on
   every push.
-- `tests/testthat/` will exercise the analysis on pathological input
-  (constant, empty and non-integer items, short scales, accented names,
-  missing values, tiny samples), every option and every plot setting, on
-  Linux, Windows and macOS.
+- `tests/testthat/` exercises the analysis on pathological input
+  (constant, empty and non-integer items, short dimensions, accented names,
+  missing values, tiny samples) and runs in CI on every pull request; each
+  phase adds the tests of its block, and the plot settings arrive with
+  phase 6.
 - The analysis ends with a **reproducibility record**: software versions,
   seeds and the equivalent R code, checked to reproduce the results in a
   clean R session.
-- The simulated person-fit cut-offs are **cached** per data, scale and seed,
-  so cosmetic changes (plot size, labels, guides) do not recompute them.
+- The simulated person-fit cut-offs are **cached** per data, dimension and seed,
+  so cosmetic changes (plot size, labels, report text) do not recompute them.
 
 ---
 
@@ -290,18 +308,21 @@ reference list is in [docs/Bibliography.md](docs/Bibliography.md).
 
 ## Roadmap
 
+The phases follow the [development plan](https://claude.ai/artifact/8Kt5FgbgBPEK7fV6Q8rb4S),
+one pull request per phase.
+
 | Phase | Content | Status |
 |---|---|---|
-| 0 | Technical specification of version 1 | ✅ Done |
-| 1 | Logo, ribbon icon (`jamovi/icons/dataqualitylab.svg`) and governance documents adopted from MokkenLab | ✅ Done |
-| 2 | Skeleton with jmvtools, CI workflows, i18n catalog, empty .a/.r/.u.yaml | 🔜 Next |
-| 3 | Integrity block with tests | 🔜 Planned |
-| 4 | Careless-responding block (careless wrappers) | 🔜 Planned |
-| 5 | Person fit: Gp normalized, U3p, lzp and simulated cut-offs, validated against PerFit | 🔜 Planned |
-| 6 | Convergence and saved columns | 🔜 Planned |
-| 7 | Plots | 🔜 Planned |
-| 8 | R code, guides in English and Spanish, method paragraph | 🔜 Planned |
-| 9 | First release, archived in Zenodo, and submission to the jamovi Library | 🔜 Planned |
+| — | Technical specification, logo, ribbon icon and governance documents adopted from MokkenLab | ✅ Done |
+| 0 | Open decisions of the specification (general score range with an own range per dimension when it differs, since 2026-12-14, own Gp and U3p with mirt for lzp, person fit off by default, convergence by family, `keepOV` contract, one analysis) | ✅ Decided |
+| 1 | Skeleton: installable module with the whole interface, Category A checks of the declaration of dimensions, one-line introduction with the fixed text in the help panel, Spanish catalog, CI | 🚧 In review ([PR 5](https://github.com/ArchieJamDev/DataQualityLab/pull/5)) |
+| 2 | Integrity block: missing answers by item and respondent, out-of-range, non-integer and code values, duplicates, zero variance, rare categories, floor and ceiling, with tests | 🚧 In review ([PR 6](https://github.com/ArchieJamDev/DataQualityLab/pull/6), stacked on PR 5) |
+| 3 | Response-quality block (careless wrappers) | 🔜 Planned |
+| 4 | Person fit: Gp normalized, U3p, lzp and simulated cut-offs, validated against PerFit | 🔜 Planned |
+| 5 | Convergence and saved columns | 🔜 Planned |
+| 6 | Plots | 🔜 Planned |
+| 7 | Teaching and reproducibility: help-panel documents in English and Spanish, method paragraph, R code, `validation/` | 🔜 Planned |
+| 8 | Release 1.0.0: example data, screenshots, .jmo for three systems, Zenodo, jamovi Library | 🔜 Planned |
 
 Later versions: missing-data mechanisms, response time as a full family,
 dichotomous person fit (lz, lz*, Ht, U3, ZU3, G normalized), full
@@ -356,11 +377,12 @@ simulación); y combina todas esas señales por familia en una prioridad de
 revisión para cada respondiente: ninguna, baja, media o alta. Una sola regla
 nunca produce prioridad alta.
 
-Todo se calcula dentro de cada escala declarada, con los ítems inversos ya
+Todo se calcula dentro de cada dimensión (subescala) declarada, con los ítems inversos ya
 recodificados. El módulo marca, explica y guarda columnas (prioridad, número
 de señales, filtro propuesto e índices); nunca borra, imputa ni recodifica
-casos: la decisión es del investigador. Cada opción del menú incluye un
-párrafo que explica qué hace y cuándo conviene elegirla, y los resultados se
-acompañan de un resumen de hallazgos, guías, interpretaciones, un párrafo de
-método y el código R equivalente, en español o inglés según el idioma
+casos: la decisión es del investigador. El panel de ayuda de jamovi explica
+cada opción y cómo leer cada tabla (versión en español en
+[docs/ayuda](docs/ayuda/ayuda-es.md)); el informe conserva solo lo que
+depende de sus datos: un resumen de hallazgos, sus elecciones, avisos,
+interpretaciones, un párrafo de método y el código R equivalente, en español o inglés según el idioma
 configurado en jamovi. *(En desarrollo.)*

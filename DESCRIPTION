@@ -1,0 +1,33 @@
+Package: DataQualityLab
+Title: Data Quality Screening Lab for Questionnaire Data
+Version: 0.1.0
+Authors@R: person("Arquímedes De León", "Chacón Chacón", email = "arquimedeschacon@gmail.com", role = c("aut", "cre"), comment = c(affiliation = "Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela"))
+Description: A jamovi module that screens questionnaire data before analysis:
+    integrity of the data file (missing values, out-of-range and suspicious
+    codes, duplicates, zero variance, rare categories, floor and ceiling),
+    careless-responding indices from the careless package (longstring,
+    intra-individual response variability, even-odd consistency,
+    psychometric synonyms and antonyms, Mahalanobis distance, attention
+    checks), polytomous person fit (normed Guttman errors, U3p and lzp with
+    simulated cut-offs) and the convergence of these signals into a review
+    priority per respondent. It never deletes, imputes or recodes a case: it
+    flags, explains and saves columns the user can filter on, and pairs every
+    result with evidence-based methodological guidance, plain-language
+    interpretation and educational support.
+License: GPL (>= 3)
+Depends:
+    R (>= 4.3.0)
+Imports:
+    jmvcore,
+    R6,
+    rlang,
+    careless (>= 1.2.2),
+    mirt,
+    ggplot2,
+    grDevices,
+    stats,
+    utils
+Suggests:
+    testthat (>= 3.2.0),
+    withr
+Encoding: UTF-8

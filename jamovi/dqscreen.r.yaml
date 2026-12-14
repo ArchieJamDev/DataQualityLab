@@ -1,0 +1,916 @@
+# -----------------------------------------------------------------------------
+# DataQualityLab
+# A jamovi module for questionnaire data-quality screening and evidence-based
+# methodological decision support on careless responding and person fit.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of DataQualityLab.
+#
+# DataQualityLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# DataQualityLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with DataQualityLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+
+name: dqscreen
+title: Data Quality Screening
+jrs: '1.1'
+
+items:
+  # Hidden store of results already computed in this session (simulated
+  # person-fit cut-offs above all), so a cosmetic change does not recompute
+  # them (.dq_cached_capture() in R/shared-helpers.R). Keys hash the data and
+  # the arguments; clearWith lists only the data options, to bound its size.
+  # ES: Almacén oculto de resultados ya calculados en la sesión (sobre todo
+  # los cortes simulados de ajuste persona), para que un cambio cosmético no
+  # los recalcule. Las claves resumen los datos y los argumentos; clearWith
+  # lista solo las opciones de datos, para limitar su tamaño.
+  - name: cacheStore
+    type: Html
+    visible: false
+    clearWith:
+      - scales
+      - negItems
+      - idVar
+      - scoreMin
+      - scoreMax
+      - missCodes
+
+  # One line under the title of the analysis: what it does and where to read
+  # more. The full introduction and every fixed teaching text live in the
+  # help panel (jamovi/docs/dqscreen.md); the report keeps only text that
+  # depends on the data and the options (decision of 2026-12-13).
+  # ES: Una línea bajo el título del análisis: qué hace y dónde leer más. La
+  # introducción completa y todo texto didáctico fijo viven en el panel de
+  # ayuda (jamovi/docs/dqscreen.md); el informe conserva solo el texto que
+  # depende de los datos y de las opciones (decisión del 2026-12-13).
+  - name: intro
+    type: Text
+
+  # Methodological warnings that apply to these data and options, above every
+  # result; hidden when none applies.
+  # ES: Avisos metodológicos que aplican a estos datos y opciones, sobre todos
+  # los resultados; oculto cuando no aplica ninguno.
+  - name: warnings
+    title: Methodological warnings
+    type: Text
+
+  - name: keySummary
+    title: Key findings
+    type: Text
+    visible: (showKeySummary)
+
+  - name: choicesGuide
+    title: About your choices
+    type: Text
+    visible: (showChoicesGuide)
+
+  - name: summary
+    title: Analysis summary
+    type: Table
+    rows: 0
+    refs:
+      - careless_pkg
+      - mirt_pkg
+    clearWith:
+      - scales
+      - negItems
+      - idVar
+      - scoreMin
+      - scoreMax
+      - missCodes
+      - personMissPct
+      - rareCatPct
+      - floorCeilPct
+      - attnItems
+      - timeVar
+      - doLongstring
+      - lsCut
+      - lsCutVal
+      - doIRV
+      - irvLowCut
+      - doIRVHigh
+      - irvHighZ
+      - doEvenOdd
+      - eoCut
+      - doSyn
+      - synCrit
+      - synCut
+      - doAnt
+      - antCrit
+      - antCut
+      - doMahal
+      - mahalAlpha
+      - timeCut
+      - doPersonFit
+      - pfStats
+      - pfIRTModel
+      - pfCutMethod
+      - pfAlpha
+      - pfReps
+      - seed
+      - prioMed
+      - prioHigh
+    columns:
+      - name: element
+        title: "Element"
+        type: text
+      - name: value
+        title: "Value"
+        type: text
+
+  # ---------------------------------------------------------------------------
+  # Block 1. Integrity of the data file.
+  # ES: Bloque 1. Integridad del archivo de datos.
+  # ---------------------------------------------------------------------------
+  - name: intItems
+    title: Integrity by item
+    type: Table
+    rows: 0
+    refs:
+      - terwee_2007
+    clearWith:
+      - scales
+      - negItems
+      - idVar
+      - scoreMin
+      - scoreMax
+      - missCodes
+      - personMissPct
+      - rareCatPct
+      - floorCeilPct
+    columns:
+      - name: item
+        title: "Item"
+        type: text
+      - name: scale
+        title: "Dimension"
+        type: text
+      - name: missPct
+        title: "Missing (%)"
+        type: number
+      - name: outRange
+        title: "Out of range"
+        type: integer
+      - name: nonInt
+        title: "Non-integer"
+        type: integer
+      - name: suspicious
+        title: "Suspicious codes"
+        type: integer
+      - name: sd
+        title: "SD"
+        type: number
+      - name: modalPct
+        title: "Modal category (%)"
+        type: number
+      - name: rareCats
+        title: "Rare categories"
+        type: text
+      - name: floorPct
+        title: "Floor (%)"
+        type: number
+      - name: ceilPct
+        title: "Ceiling (%)"
+        type: number
+      - name: flag
+        title: "Flag"
+        type: text
+
+  - name: intPersons
+    title: Missing items per respondent
+    type: Table
+    rows: 0
+    clearWith:
+      - scales
+      - negItems
+      - idVar
+      - scoreMin
+      - scoreMax
+      - missCodes
+      - personMissPct
+      - rareCatPct
+      - floorCeilPct
+    columns:
+      - name: band
+        title: "Missing items"
+        type: text
+      - name: n
+        title: "N"
+        type: integer
+      - name: pct
+        title: "%"
+        type: number
+
+  - name: intDuplicates
+    title: Duplicated IDs and identical rows
+    type: Table
+    rows: 0
+    clearWith:
+      - scales
+      - negItems
+      - idVar
+      - scoreMin
+      - scoreMax
+      - missCodes
+      - personMissPct
+      - rareCatPct
+      - floorCeilPct
+    columns:
+      - name: type
+        title: "Type"
+        type: text
+      - name: group
+        title: "Group"
+        type: text
+      - name: rows
+        title: "Rows"
+        type: text
+
+  - name: intZeroVar
+    title: Items without variability
+    type: Table
+    rows: 0
+    clearWith:
+      - scales
+      - negItems
+      - idVar
+      - scoreMin
+      - scoreMax
+      - missCodes
+      - personMissPct
+      - rareCatPct
+      - floorCeilPct
+    columns:
+      - name: item
+        title: "Item"
+        type: text
+      - name: scale
+        title: "Dimension"
+        type: text
+      - name: value
+        title: "Only value"
+        type: number
+
+  # ---------------------------------------------------------------------------
+  # Block 2. Response quality (careless).
+  # ES: Bloque 2. Calidad de respuesta (careless).
+  # ---------------------------------------------------------------------------
+  - name: cqDescr
+    title: Response-quality indices
+    type: Table
+    rows: 0
+    refs:
+      - careless_pkg
+      - curran_2016
+      - meade_2012
+      - johnson_2005
+      - dunn_2018
+      - marjanovic_2015
+      - tabachnick_2019
+      - huang_2012
+    clearWith:
+      - scales
+      - negItems
+      - idVar
+      - scoreMin
+      - scoreMax
+      - missCodes
+      - attnItems
+      - timeVar
+      - doLongstring
+      - lsCut
+      - lsCutVal
+      - doIRV
+      - irvLowCut
+      - doIRVHigh
+      - irvHighZ
+      - doEvenOdd
+      - eoCut
+      - doSyn
+      - synCrit
+      - synCut
+      - doAnt
+      - antCrit
+      - antCut
+      - doMahal
+      - mahalAlpha
+      - timeCut
+    columns:
+      - name: index
+        title: "Index"
+        type: text
+      - name: scale
+        title: "Dimension"
+        type: text
+      - name: mean
+        title: "Mean"
+        type: number
+      - name: sd
+        title: "SD"
+        type: number
+      - name: min
+        title: "Min"
+        type: number
+      - name: p5
+        title: "P5"
+        type: number
+      - name: median
+        title: "Median"
+        type: number
+      - name: p95
+        title: "P95"
+        type: number
+      - name: max
+        title: "Max"
+        type: number
+      - name: cut
+        title: "Threshold"
+        type: text
+      - name: flagPct
+        title: "Flagged (%)"
+        type: number
+
+  - name: cqSynPairs
+    title: Psychometric synonym and antonym pairs
+    type: Table
+    rows: 0
+    refs:
+      - meade_2012
+    clearWith:
+      - scales
+      - negItems
+      - idVar
+      - scoreMin
+      - scoreMax
+      - missCodes
+      - attnItems
+      - timeVar
+      - doLongstring
+      - lsCut
+      - lsCutVal
+      - doIRV
+      - irvLowCut
+      - doIRVHigh
+      - irvHighZ
+      - doEvenOdd
+      - eoCut
+      - doSyn
+      - synCrit
+      - synCut
+      - doAnt
+      - antCrit
+      - antCut
+      - doMahal
+      - mahalAlpha
+      - timeCut
+    columns:
+      - name: type
+        title: "Type"
+        type: text
+      - name: scale
+        title: "Dimension"
+        type: text
+      - name: item1
+        title: "Item 1"
+        type: text
+      - name: item2
+        title: "Item 2"
+        type: text
+      - name: r
+        title: "r"
+        type: number
+
+  # ---------------------------------------------------------------------------
+  # Block 3. Person fit.
+  # ES: Bloque 3. Ajuste persona.
+  # ---------------------------------------------------------------------------
+  - name: pfDescr
+    title: Person fit
+    type: Table
+    rows: 0
+    visible: (doPersonFit)
+    refs:
+      - emons_2008
+      - drasgow_1985
+      - tendeiro_2016
+      - mirt_pkg
+    clearWith:
+      - scales
+      - negItems
+      - idVar
+      - scoreMin
+      - scoreMax
+      - missCodes
+      - doPersonFit
+      - pfStats
+      - pfIRTModel
+      - pfCutMethod
+      - pfAlpha
+      - pfReps
+      - seed
+    columns:
+      - name: scale
+        title: "Dimension"
+        type: text
+      - name: stat
+        title: "Statistic"
+        type: text
+      - name: n
+        title: "N evaluable"
+        type: integer
+      - name: mean
+        title: "Mean"
+        type: number
+      - name: sd
+        title: "SD"
+        type: number
+      - name: cut
+        title: "Cut-off"
+        type: number
+      - name: cutSource
+        title: "Cut-off origin"
+        type: text
+      - name: flagPct
+        title: "Flagged (%)"
+        type: number
+
+  # ---------------------------------------------------------------------------
+  # Block 4. Convergence of signals.
+  # ES: Bloque 4. Convergencia de señales.
+  # ---------------------------------------------------------------------------
+  # One row per respondent; the index columns are added in .init() from the
+  # indices switched on and the declared scales.
+  # ES: Una fila por persona; las columnas de los índices se agregan en .init()
+  # según los índices activados y las escalas declaradas.
+  - name: cases
+    title: Respondents to review
+    type: Table
+    rows: 0
+    clearWith:
+      - scales
+      - negItems
+      - idVar
+      - scoreMin
+      - scoreMax
+      - missCodes
+      - personMissPct
+      - rareCatPct
+      - floorCeilPct
+      - attnItems
+      - timeVar
+      - doLongstring
+      - lsCut
+      - lsCutVal
+      - doIRV
+      - irvLowCut
+      - doIRVHigh
+      - irvHighZ
+      - doEvenOdd
+      - eoCut
+      - doSyn
+      - synCrit
+      - synCut
+      - doAnt
+      - antCrit
+      - antCut
+      - doMahal
+      - mahalAlpha
+      - timeCut
+      - doPersonFit
+      - pfStats
+      - pfIRTModel
+      - pfCutMethod
+      - pfAlpha
+      - pfReps
+      - seed
+      - prioMed
+      - prioHigh
+      - showCaseTable
+    columns:
+      - name: row
+        title: "Row"
+        type: integer
+      - name: id
+        title: "ID"
+        type: text
+      - name: missPct
+        title: "Missing (%)"
+        type: number
+      - name: nSignals
+        title: "Signal families"
+        type: integer
+      - name: priority
+        title: "Review priority"
+        type: text
+      - name: flags
+        title: "Rules triggered"
+        type: text
+
+  - name: ruleRates
+    title: Respondents flagged by each rule
+    type: Table
+    rows: 0
+    clearWith:
+      - scales
+      - negItems
+      - idVar
+      - scoreMin
+      - scoreMax
+      - missCodes
+      - personMissPct
+      - rareCatPct
+      - floorCeilPct
+      - attnItems
+      - timeVar
+      - doLongstring
+      - lsCut
+      - lsCutVal
+      - doIRV
+      - irvLowCut
+      - doIRVHigh
+      - irvHighZ
+      - doEvenOdd
+      - eoCut
+      - doSyn
+      - synCrit
+      - synCut
+      - doAnt
+      - antCrit
+      - antCut
+      - doMahal
+      - mahalAlpha
+      - timeCut
+      - doPersonFit
+      - pfStats
+      - pfIRTModel
+      - pfCutMethod
+      - pfAlpha
+      - pfReps
+      - seed
+      - prioMed
+      - prioHigh
+    columns:
+      - name: family
+        title: "Family"
+        type: text
+      - name: rule
+        title: "Rule"
+        type: text
+      - name: n
+        title: "N"
+        type: integer
+      - name: pct
+        title: "%"
+        type: number
+
+  - name: overlap
+    title: Overlap between rules
+    type: Table
+    rows: 0
+    clearWith:
+      - scales
+      - negItems
+      - idVar
+      - scoreMin
+      - scoreMax
+      - missCodes
+      - personMissPct
+      - rareCatPct
+      - floorCeilPct
+      - attnItems
+      - timeVar
+      - doLongstring
+      - lsCut
+      - lsCutVal
+      - doIRV
+      - irvLowCut
+      - doIRVHigh
+      - irvHighZ
+      - doEvenOdd
+      - eoCut
+      - doSyn
+      - synCrit
+      - synCut
+      - doAnt
+      - antCrit
+      - antCut
+      - doMahal
+      - mahalAlpha
+      - timeCut
+      - doPersonFit
+      - pfStats
+      - pfIRTModel
+      - pfCutMethod
+      - pfAlpha
+      - pfReps
+      - seed
+      - prioMed
+      - prioHigh
+    columns:
+      - name: rule
+        title: "Rule"
+        type: text
+
+  - name: combos
+    title: Most frequent combinations of rules
+    type: Table
+    rows: 0
+    clearWith:
+      - scales
+      - negItems
+      - idVar
+      - scoreMin
+      - scoreMax
+      - missCodes
+      - personMissPct
+      - rareCatPct
+      - floorCeilPct
+      - attnItems
+      - timeVar
+      - doLongstring
+      - lsCut
+      - lsCutVal
+      - doIRV
+      - irvLowCut
+      - doIRVHigh
+      - irvHighZ
+      - doEvenOdd
+      - eoCut
+      - doSyn
+      - synCrit
+      - synCut
+      - doAnt
+      - antCrit
+      - antCut
+      - doMahal
+      - mahalAlpha
+      - timeCut
+      - doPersonFit
+      - pfStats
+      - pfIRTModel
+      - pfCutMethod
+      - pfAlpha
+      - pfReps
+      - seed
+      - prioMed
+      - prioHigh
+    columns:
+      - name: combo
+        title: "Rules"
+        type: text
+      - name: n
+        title: "N"
+        type: integer
+      - name: pct
+        title: "%"
+        type: number
+
+  # ---------------------------------------------------------------------------
+  # Plots.
+  # ES: Gráficos.
+  # ---------------------------------------------------------------------------
+  - name: plotIndexes
+    title: Distribution of each index
+    type: Array
+    items: 0
+    visible: (plotIndex)
+    template:
+      title: $key
+      type: Image
+      width: 550
+      height: 380
+      renderFun: .plotIndex
+      clearWith:
+        - scales
+        - negItems
+        - idVar
+        - scoreMin
+        - scoreMax
+        - missCodes
+        - attnItems
+        - timeVar
+        - doLongstring
+        - lsCut
+        - lsCutVal
+        - doIRV
+        - irvLowCut
+        - doIRVHigh
+        - irvHighZ
+        - doEvenOdd
+        - eoCut
+        - doSyn
+        - synCrit
+        - synCut
+        - doAnt
+        - antCrit
+        - antCut
+        - doMahal
+        - mahalAlpha
+        - timeCut
+        - scales
+        - negItems
+        - idVar
+        - scoreMin
+        - scoreMax
+        - missCodes
+        - doPersonFit
+        - pfStats
+        - pfIRTModel
+        - pfCutMethod
+        - pfAlpha
+        - pfReps
+        - seed
+        - plotWidth
+        - plotHeight
+        - plotPointSize
+        - plotLineWidth
+        - plotNcol
+        - plotLegend
+        - plotAxisAngle
+        - plotValueLabels
+
+  - name: plotSignalsImg
+    title: Respondents by number of signal families
+    type: Image
+    width: 550
+    height: 420
+    renderFun: .plotSignals
+    visible: (plotSignals)
+    clearWith:
+      - scales
+      - negItems
+      - idVar
+      - scoreMin
+      - scoreMax
+      - missCodes
+      - personMissPct
+      - rareCatPct
+      - floorCeilPct
+      - attnItems
+      - timeVar
+      - doLongstring
+      - lsCut
+      - lsCutVal
+      - doIRV
+      - irvLowCut
+      - doIRVHigh
+      - irvHighZ
+      - doEvenOdd
+      - eoCut
+      - doSyn
+      - synCrit
+      - synCut
+      - doAnt
+      - antCrit
+      - antCut
+      - doMahal
+      - mahalAlpha
+      - timeCut
+      - doPersonFit
+      - pfStats
+      - pfIRTModel
+      - pfCutMethod
+      - pfAlpha
+      - pfReps
+      - seed
+      - prioMed
+      - prioHigh
+      - plotWidth
+      - plotHeight
+      - plotPointSize
+      - plotLineWidth
+      - plotNcol
+      - plotLegend
+      - plotAxisAngle
+      - plotValueLabels
+
+  - name: plotMahalQQImg
+    title: Mahalanobis distance (Q-Q plot)
+    type: Image
+    width: 550
+    height: 420
+    renderFun: .plotMahalQQ
+    visible: (plotMahalQQ && doMahal)
+    clearWith:
+      - scales
+      - negItems
+      - idVar
+      - scoreMin
+      - scoreMax
+      - missCodes
+      - attnItems
+      - timeVar
+      - doLongstring
+      - lsCut
+      - lsCutVal
+      - doIRV
+      - irvLowCut
+      - doIRVHigh
+      - irvHighZ
+      - doEvenOdd
+      - eoCut
+      - doSyn
+      - synCrit
+      - synCut
+      - doAnt
+      - antCrit
+      - antCut
+      - doMahal
+      - mahalAlpha
+      - timeCut
+      - plotWidth
+      - plotHeight
+      - plotPointSize
+      - plotLineWidth
+      - plotNcol
+      - plotLegend
+      - plotAxisAngle
+      - plotValueLabels
+
+  - name: plotOverlapImg
+    title: Overlap between rules
+    type: Image
+    width: 550
+    height: 420
+    renderFun: .plotOverlap
+    visible: (plotOverlap)
+    clearWith:
+      - scales
+      - negItems
+      - idVar
+      - scoreMin
+      - scoreMax
+      - missCodes
+      - personMissPct
+      - rareCatPct
+      - floorCeilPct
+      - attnItems
+      - timeVar
+      - doLongstring
+      - lsCut
+      - lsCutVal
+      - doIRV
+      - irvLowCut
+      - doIRVHigh
+      - irvHighZ
+      - doEvenOdd
+      - eoCut
+      - doSyn
+      - synCrit
+      - synCut
+      - doAnt
+      - antCrit
+      - antCut
+      - doMahal
+      - mahalAlpha
+      - timeCut
+      - doPersonFit
+      - pfStats
+      - pfIRTModel
+      - pfCutMethod
+      - pfAlpha
+      - pfReps
+      - seed
+      - prioMed
+      - prioHigh
+      - plotWidth
+      - plotHeight
+      - plotPointSize
+      - plotLineWidth
+      - plotNcol
+      - plotLegend
+      - plotAxisAngle
+      - plotValueLabels
+
+  - name: interpretation
+    title: Applied interpretation
+    type: Text
+
+  - name: methodText
+    title: Method paragraph
+    type: Text
+    visible: (showMethodText)
+
+  - name: reproducibility
+    title: Reproducibility
+    type: Text
+    visible: (showRepro)
+
+  - name: reproducibilityCode
+    title: Equivalent R code
+    type: Preformatted
+    visible: (showRepro)
+
+...
