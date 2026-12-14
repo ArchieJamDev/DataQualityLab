@@ -169,14 +169,42 @@ Shown only when a caution applies to your data and options: a dimension too
 short for an index, too few dimensions for even-odd consistency, too few
 respondents for Mahalanobis distance, or too few synonym pairs.
 
-### Integrity *(coming in a later development version)*
+### Integrity
 
-One row per item with its missing values, out-of-range, non-integer and
-suspicious scores, standard deviation, modal category, rare categories, and
-floor and ceiling percentages; the distribution of missing items per
-respondent; duplicated IDs and identical rows; and items without variability.
-An item without variance cannot order respondents and is usually a coding
-error.
+**Integrity by item.** One row per item. *Missing (%)* counts every answer
+that cannot be used: empty cells, missing-value codes, out-of-range scores and
+text that is not a number. *Out of range* and *Suspicious codes* break that
+count down, so you can tell a data-entry error (a 7 on a 1-5 scale) from a
+declared code (-99). *Non-integer* counts scores such as 2.5, which a Likert
+item should not hold; they are kept as answers. *SD*, *Modal category*,
+*Floor* and *Ceiling* are computed over usable answers only. *Rare
+categories* lists the categories chosen by fewer than 5 % of respondents,
+unused ones included (only for ranges of up to 11 categories). *Flag* names
+what deserves a look.
+
+How to read it: a floor or ceiling above 15 % (Terwee et al., 2007) means the
+item separates respondents poorly at that end; it describes the item, not the
+people, and is never a signal against a respondent. Rare categories make the
+polytomous models of person fit unstable. Out-of-range scores and text are
+almost always data-entry problems: fix them in the data before reading the
+other blocks. A common misreading: a high modal percentage is not an error in
+itself; it can reflect a construct on which most people agree.
+
+**Missing items per respondent.** How many respondents miss no item, up to
+half the threshold, up to the threshold, and more than the threshold (20 % by
+default, flagged). The footnote lists the flagged rows. Their indices in the
+later blocks rest on fewer answers, so read them with care.
+
+**Duplicated IDs and identical rows.** Rows that share a respondent ID (when
+one is declared) and groups of rows with the same answer to every declared
+item. Rows with no answer at all are left out, because they are already
+counted as missing. A duplicate may be a double submission, a test row or a
+data-entry error; the table only points at the rows, and the decision is
+yours.
+
+**Items without variability.** Shown only when some item has a single value
+among its usable answers. Such an item cannot order respondents, adds nothing
+to any index of its dimension, and usually means a coding or export error.
 
 ### Response quality *(coming in a later development version)*
 

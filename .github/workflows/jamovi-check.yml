@@ -3,8 +3,10 @@ name: Validate jamovi module
 on:
   push:
     branches: [ main ]
+  # Every pull request, including those stacked on another phase's branch.
+  # ES: Todo PR, incluidos los apilados sobre la rama de otra fase.
   pull_request:
-    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   jamovi-check:
