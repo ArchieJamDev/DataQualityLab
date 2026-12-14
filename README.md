@@ -201,7 +201,7 @@ unidimensional instrument declares just one):
 
 | Item type | Examples |
 |---|---|
-| **Polytomous ordinal** | Likert items, rating scales; each dimension has its own valid score range (1-5, 1-8, 0-10...) |
+| **Polytomous ordinal** | Likert items, rating scales; one valid score range for every dimension, and an own range only for a dimension that uses another format (1-8, 0-10...) |
 | **Optional extras** | A respondent ID, attention-check items with their correct answer, total response time in seconds |
 
 Negatively worded items are declared once and recoded inside the analysis
@@ -314,7 +314,7 @@ one pull request per phase.
 | Phase | Content | Status |
 |---|---|---|
 | — | Technical specification, logo, ribbon icon and governance documents adopted from MokkenLab | ✅ Done |
-| 0 | Open decisions of the specification (score range, set per dimension since 2026-12-14, own Gp and U3p with mirt for lzp, person fit off by default, convergence by family, `keepOV` contract, one analysis) | ✅ Decided |
+| 0 | Open decisions of the specification (general score range with an own range per dimension when it differs, since 2026-12-14, own Gp and U3p with mirt for lzp, person fit off by default, convergence by family, `keepOV` contract, one analysis) | ✅ Decided |
 | 1 | Skeleton: installable module with the whole interface, Category A checks of the declaration of dimensions, one-line introduction with the fixed text in the help panel, Spanish catalog, CI | 🚧 In review ([PR 5](https://github.com/ArchieJamDev/DataQualityLab/pull/5)) |
 | 2 | Integrity block: missing answers by item and respondent, out-of-range, non-integer and code values, duplicates, zero variance, rare categories, floor and ceiling, with tests | 🚧 In review ([PR 6](https://github.com/ArchieJamDev/DataQualityLab/pull/6), stacked on PR 5) |
 | 3 | Response-quality block (careless wrappers) | 🔜 Planned |

@@ -167,8 +167,8 @@
             "Even-odd consistency": [
                 "Consistencia par-impar"
             ],
-            "Every item is checked against the range of its dimension: a score outside it is counted as out of range and treated as missing, and the reversal of negatively worded items uses it (lowest + highest - score). Set the range of the response format the respondents saw, for example 1 to 8 for an eight-point scale, so that no valid answer is counted as out of range.": [
-                "Cada ítem se compara con el rango de su dimensión: un puntaje fuera de él se cuenta como fuera de rango y se trata como perdido, y la inversión de los ítems redactados en negativo lo usa (mínimo + máximo - puntaje). Fije el rango del formato de respuesta que vieron las personas, por ejemplo de 1 a 8 en una escala de ocho puntos, para que ninguna respuesta válida se cuente como fuera de rango."
+            "Every item is checked against the range of its dimension: a score outside it is counted as out of range and treated as missing, and the reversal of negatively worded items uses it (lowest + highest - score). Set in Data the range of the response format the respondents saw; when a dimension uses another format, for example 1 to 8, write it under the name of that dimension, so that no valid answer is counted as out of range.": [
+                "Cada ítem se compara con el rango de su dimensión: un puntaje fuera de él se cuenta como fuera de rango y se trata como perdido, y la inversión de los ítems redactados en negativo lo usa (mínimo + máximo - puntaje). Fije en Datos el rango del formato de respuesta que vieron las personas; si una dimensión usa otro formato, por ejemplo de 1 a 8, escríbalo bajo el nombre de esa dimensión, para que ninguna respuesta válida se cuente como fuera de rango."
             ],
             "Family": [
                 "Familia"
@@ -185,26 +185,26 @@
             "Flag": [
                 "Marca"
             ],
-            "Flag a respondent above this % of missing items": [
-                "Marcar a la persona por encima de este % de ítems perdidos"
+            "Flag antonyms above": [
+                "Marcar antónimos por encima de"
             ],
-            "Flag antonym index above": [
-                "Marcar índice de antónimos por encima de"
+            "Flag below (seconds per item)": [
+                "Marcar menos de (s por ítem)"
             ],
-            "Flag even-odd consistency below": [
-                "Marcar consistencia par-impar por debajo de"
+            "Flag D² with p below": [
+                "Marcar D² con p menor que"
+            ],
+            "Flag even-odd below": [
+                "Marcar par-impar por debajo de"
             ],
             "Flag IRV at or below": [
                 "Marcar IRV igual o menor que"
             ],
-            "Flag less than this many seconds per item": [
-                "Marcar menos de estos segundos por ítem"
+            "Flag missing items above (%)": [
+                "Marcar ítems perdidos sobre (%)"
             ],
-            "Flag Mahalanobis D² with p below": [
-                "Marcar D² de Mahalanobis con p menor que"
-            ],
-            "Flag synonym index below": [
-                "Marcar índice de sinónimos por debajo de"
+            "Flag synonyms below": [
+                "Marcar sinónimos por debajo de"
             ],
             "Flagged (%)": [
                 "Marcados (%)"
@@ -257,8 +257,8 @@
             "High priority from (families)": [
                 "Prioridad alta desde (familias)"
             ],
-            "Highest valid score": [
-                "Puntaje válido más alto"
+            "Highest valid score (general)": [
+                "Puntaje válido máximo (general)"
             ],
             "Horizontal": [
                 "Horizontal"
@@ -272,8 +272,8 @@
             "Identical answers: rows with the same answer to every declared item (rows with no answer at all are left out). Declare a respondent ID to check repeated IDs as well.": [
                 "Respuestas idénticas: filas con la misma respuesta en todos los ítems declarados (se excluyen las filas sin ninguna respuesta). Declare un ID de persona para revisar también los ID repetidos."
             ],
-            "In these dimensions the lowest valid score is not below the highest: %s. Correct the range under the name of each dimension.": [
-                "En estas dimensiones el puntaje válido mínimo no es menor que el máximo: %s. Corrija el rango bajo el nombre de cada dimensión."
+            "In these dimensions the lowest valid score is not below the highest: %s. Correct the general range in Data, or the own range written under the name of the dimension.": [
+                "En estas dimensiones el puntaje válido mínimo no es menor que el máximo: %s. Corrija el rango general en Datos o el rango propio escrito bajo el nombre de la dimensión."
             ],
             "Index": [
                 "Índice"
@@ -326,8 +326,8 @@
             "Longstring cut-off": [
                 "Corte de longstring"
             ],
-            "Lowest valid score": [
-                "Puntaje válido más bajo"
+            "Lowest valid score (general)": [
+                "Puntaje válido mínimo (general)"
             ],
             "lzp": [
                 "lzp"
@@ -466,6 +466,12 @@
             ],
             "Overlap between rules": [
                 "Solape entre reglas"
+            ],
+            "Own range (if different)": [
+                "Rango propio (si difiere)"
+            ],
+            "Own valid range of %s": [
+                "Rango válido propio de %s"
             ],
             "P5": [
                 "P5"
@@ -650,6 +656,9 @@
             "The following negatively worded items do not belong to any declared dimension: %s. Reversal only makes sense within a dimension. Add them to their dimension, or remove them from Negatively worded items.": [
                 "Los siguientes ítems redactados en negativo no pertenecen a ninguna dimensión declarada: %s. La inversión solo tiene sentido dentro de una dimensión. Agréguelos a su dimensión o quítelos de Ítems redactados en negativo."
             ],
+            "The own valid range of these dimensions could not be read: %s. Write two whole numbers, such as 1-8 or 0 to 10, or leave the box empty to use the general range of Data.": [
+                "No se pudo leer el rango válido propio de estas dimensiones: %s. Escriba dos números enteros, como 1-8 o 0 a 10, o deje la casilla vacía para usar el rango general de Datos."
+            ],
             "These codes are counted as suspicious and treated as missing in every index. They are never changed in your data. Leave the field empty if your data use only empty cells for missing values.": [
                 "Estos códigos se cuentan como sospechosos y se tratan como perdidos en todos los índices. Nunca se modifican en sus datos. Deje el campo vacío si sus datos usan solo celdas vacías para los valores perdidos."
             ],
@@ -683,11 +692,14 @@
             "Up to %s%%": [
                 "Hasta el %s%%"
             ],
-            "Valid range of %s": [
-                "Rango válido de %s"
+            "Valid score range (all dimensions)": [
+                "Rango válido de puntajes (todas las dimensiones)"
             ],
-            "Valid score range of each dimension: %s.": [
-                "Rango válido de puntajes de cada dimensión: %s."
+            "Valid score range: %s to %s, except in the dimensions with their own range (%s).": [
+                "Rango válido de puntajes: de %s a %s, salvo en las dimensiones con rango propio (%s)."
+            ],
+            "Valid score range: %s to %s, in every dimension.": [
+                "Rango válido de puntajes: de %s a %s, en todas las dimensiones."
             ],
             "Value": [
                 "Valor"

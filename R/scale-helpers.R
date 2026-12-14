@@ -42,14 +42,17 @@
 # -----------------------------------------------------------------------------
 # .dq_scale_spec()
 #
-# Input: scales - the `scales` option (a list of list(label =, min =, max =,
-#   vars =));
+# Input: scales - the `scales` option (a list of list(label =, range =,
+#   vars =)); lo, hi - the general valid score range (Data);
 #   neg - the negatively worded items.
-# Output: list(labels =, items =, ranges =, bad_range =, item_min =,
+# Output: list(labels =, items =, ranges =, own =, bad_range =,
+#   bad_range_text =, item_min =,
 #   item_max =, all =, empty =, repeated =, neg =, neg_outside =). `ranges`
-#   holds the valid score range of each dimension (its `min` and `max`, 1 and
-#   5 when left empty), `bad_range` the dimensions whose minimum is not below
-#   their maximum (Category A), and `item_min`/`item_max` the range of every
+#   holds the valid score range of each dimension (`min`, `max`): its own
+#   range when it writes one (listed in `own`), else the general range `lo`
+#   to `hi` of Data. `bad_range` holds the dimensions whose minimum is not
+#   below their maximum and `bad_range_text` those whose own range cannot be
+#   read (both Category A), and `item_min`/`item_max` the range of every
 #   item, taken from its dimension. `items` is a named list of item vectors, one per scale
 #   that has at least one item; scales without items are listed in `empty`
 #   and left out; blank labels become "Dimension k". `repeated` holds items
@@ -64,17 +67,13 @@
 #   ítems negativos que no pertenecen a ninguna escala: ambos son errores de
 #   Categoría A, porque cada índice se calcula dentro de un constructo.
 # -----------------------------------------------------------------------------
-.dq_scale_spec <- function(scales, neg = character(0)) {
+.dq_scale_spec <- function(scales, neg = character(0), lo = 1, hi = 5) {
     labels <- character(0)
     items <- list()
     empty <- character(0)
     ranges <- list()
-    # A range left empty takes the defaults of the interface (1-5).
-    # ES: Un rango vacío toma los valores por defecto de la interfaz (1-5).
-    bound <- function(x, default) {
-        x <- suppressWarnings(as.numeric(unlist(x)))
-        if (length(x) != 1 || is.na(x)) default else x
-    }
+    own <- character(0)
+    bad_text <- character(0)
     for (k in seq_along(scales)) {
         label <- scales[[k]]$label
         if (is.null(label) || length(label) != 1 || is.na(label) || !nzchar(trimws(label)))
@@ -91,7 +90,20 @@
             label <- paste0(label, " (", k, ")")
         labels <- c(labels, label)
         items[[label]] <- as.character(vars)
-        ranges[[label]] <- c(min = bound(scales[[k]]$min, 1), max = bound(scales[[k]]$max, 5))
+        # An own range only when the dimension writes one; otherwise the
+        # general range of Data applies.
+        # ES: Rango propio solo si la dimensión lo escribe; si no, aplica el
+        # rango general de Datos.
+        parsed <- .dq_parse_range(scales[[k]]$range)
+        if (is.null(parsed)) {
+            ranges[[label]] <- c(min = lo, max = hi)
+        } else if (any(is.na(parsed))) {
+            bad_text <- c(bad_text, paste0(label, " ('", trimws(paste(unlist(scales[[k]]$range), collapse = "")), "')"))
+            ranges[[label]] <- c(min = lo, max = hi)
+        } else {
+            ranges[[label]] <- c(min = parsed[1], max = parsed[2])
+            own <- c(own, label)
+        }
     }
     all <- unlist(items, use.names = FALSE)
     neg <- as.character(unlist(neg))
@@ -103,7 +115,9 @@
     list(labels = labels,
          items = items,
          ranges = ranges,
+         own = own,
          bad_range = bad_range,
+         bad_range_text = bad_text,
          item_min = if (is.null(item_min)) numeric(0) else item_min[!duplicated(names(item_min))],
          item_max = if (is.null(item_max)) numeric(0) else item_max[!duplicated(names(item_max))],
          all = unique(all),
@@ -155,4 +169,26 @@
     list(even_odd = names(n)[n < 4],
          person_fit = names(n)[n < 6],
          too_few_scales = length(n) < 3)
+}
+
+# -----------------------------------------------------------------------------
+# .dq_parse_range()
+#
+# Input: text - the own range of a dimension: two whole numbers such as
+#   "1-8", "1 - 8", "0 to 10", "-3, 3" or "1 a 7".
+# Output: NULL when empty (the general range applies), c(min, max) when
+#   readable, c(NA, NA) when not (a Category A error).
+# ES: Rango propio de una dimensión, dos enteros como "1-8" o "0 a 10".
+#   Devuelve NULL si está vacío (aplica el rango general), c(min, max) si se
+#   puede leer y c(NA, NA) si no.
+# -----------------------------------------------------------------------------
+.dq_parse_range <- function(text) {
+    text <- trimws(paste(unlist(text), collapse = " "))
+    if (length(text) == 0 || is.na(text) || !nzchar(text))
+        return(NULL)
+    m <- regmatches(text, regexec(
+        "^(-?[0-9]+)\\s*(?:-|\u2013|to|a|,|;|\\s)\\s*(-?[0-9]+)$", text, perl = TRUE))[[1]]
+    if (length(m) != 3)
+        return(c(NA_real_, NA_real_))
+    as.numeric(m[2:3])
 }

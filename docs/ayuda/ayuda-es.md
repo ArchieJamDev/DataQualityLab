@@ -67,12 +67,13 @@ con y sin los casos marcados (un análisis de sensibilidad).
   todos se tratan como positivos. Longstring usa siempre las respuestas en
   bruto, tal como las vio la persona. Un ítem negativo sin invertir hace que
   personas atentas parezcan inconsistentes.
-- **Fije el rango válido de puntajes de cada dimensión**, bajo su nombre:
-  el puntaje más bajo y el más alto del formato de respuesta que vieron las
-  personas (1 a 5, 1 a 8, 0 a 10...). Cada dimensión puede usar su propio
-  formato. Un puntaje fuera del rango se cuenta como fuera de rango y se
-  trata como perdido, así que un rango demasiado estrecho convierte
-  respuestas válidas en errores.
+- **Revise el rango válido de puntajes** (Datos): el puntaje más bajo y el
+  más alto del formato de respuesta que vieron las personas (1 a 5 por
+  defecto). Se aplica a todas las dimensiones. Si una dimensión usa otro
+  formato, escriba su rango propio bajo su nombre (por ejemplo 1-8 o 0 a
+  10); si no, deje la casilla vacía. Un puntaje fuera del rango se cuenta
+  como fuera de rango y se trata como perdido, así que un rango demasiado
+  estrecho convierte respuestas válidas en errores.
 
 ## Supuestos y precauciones
 
@@ -95,9 +96,9 @@ con y sin los casos marcados (un análisis de sensibilidad).
 
 ### Dimensiones y variables
 
-- **Dimensiones**: un cuadro por dimensión, con su nombre, su puntaje
-  válido más bajo y más alto (1 y 5 por defecto) y sus ítems. **Agregar
-  dimensión** crea otra.
+- **Dimensiones**: un cuadro por dimensión, con su nombre, su rango válido
+  propio solo si difiere del general (por ejemplo 1-8) y sus ítems.
+  **Agregar dimensión** crea otra.
 - **Ítems redactados en negativo (invertidos)**: los ítems que se invierten
   antes de los índices de consistencia y de ajuste persona.
 - **ID de la persona** (opcional): para encontrar ID duplicados y etiquetar
@@ -115,8 +116,8 @@ propias del módulo para que el código corra sin DataQualityLab instalado).
 
 ### Datos
 
-Los códigos que representan valores perdidos (el rango válido de puntajes
-se fija en cada dimensión). Estos códigos se cuentan como sospechosos y se tratan como
+Los puntajes válidos más bajo y más alto, que se aplican a toda dimensión
+sin rango propio, y los códigos que representan valores perdidos. Estos códigos se cuentan como sospechosos y se tratan como
 perdidos; nunca se modifican en sus datos.
 
 ### Integridad

@@ -6,10 +6,16 @@ step.
 
 ## Changes visible to users
 
-* Each dimension has its own valid score range (lowest and highest valid
-  score, 1 and 5 by default), set under its name, so a 1-8 or 0-10 response
-  format is not counted as out of range. The common range of the Data box is
-  gone (Archie's test of the first build, 2026-12-14).
+* Interface fit: the name of a dimension no longer runs under its remove
+  button, the boxes of the attention checks and of the own range keep a
+  small fixed width so nothing is cut at the right edge, and the longest
+  option labels are shorter (Archie's test, 2026-12-14).
+* The valid score range is set once in Data (1-5 by default) and applies to
+  every dimension; a dimension with another response format writes its own
+  range under its name (for example 1-8 or 0 to 10), so its valid answers
+  are not counted as out of range (Archie, 2026-12-14). A range that cannot
+  be read, or whose minimum is not below its maximum, is rejected with a
+  message.
 * Integrity block (phase 2), computed on the raw answers of every declared
   item. *Integrity by item*: missing answers (empty cells, missing-value
   codes, out-of-range scores and text), out-of-range, non-integer and

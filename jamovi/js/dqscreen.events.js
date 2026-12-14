@@ -21,18 +21,12 @@ const events = {
             let value = item.controls[0].value();
             if ( ! value || value.trim() === '')
                 item.controls[0].setValue(_('Dimension {0}').replace('{0}', index + 1));
-            // A new dimension starts with the range 1-5 if jamovi left its
-            // boxes empty. ES: Una dimensión nueva empieza con el rango 1-5
-            // si jamovi dejó sus casillas vacías.
+            // The own range starts empty (the general range applies).
+            // ES: El rango propio empieza vacío (aplica el rango general).
             for (let control of item.controls) {
                 let name = control.getPropertyValue ? control.getPropertyValue('name') : null;
-                let current = control.value ? control.value() : 0;
-                if (current !== null && current !== undefined && current !== '')
-                    continue;
-                if (name === 'blockMin')
-                    control.setValue(1);
-                else if (name === 'blockMax')
-                    control.setValue(5);
+                if (name === 'blockRange' && (control.value() === null || control.value() === undefined))
+                    control.setValue('');
             }
         });
     },

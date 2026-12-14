@@ -52,22 +52,17 @@ children:
                     - label
                   borderless: true
                   name: blockName
-                  stretchFactor: 1
+                  width: large
                   margin: normal
                   events:
                     change: './dqscreen.events::onScalesChanged'
                 - type: TextBox
                   valueKey:
-                    - min
-                  label: Lowest valid score
-                  format: number
-                  name: blockMin
-                - type: TextBox
-                  valueKey:
-                    - max
-                  label: Highest valid score
-                  format: number
-                  name: blockMax
+                    - range
+                  label: Own range (if different)
+                  format: string
+                  width: small
+                  name: blockRange
                 - type: VariablesListBox
                   valueFilter: unique
                   valueKey:
@@ -119,7 +114,7 @@ children:
                   name: attnCorrect
                   label: Correct answer(s)
                   format: string
-                  stretchFactor: 1
+                  width: small
       - type: TargetLayoutBox
         label: Completion Time (Optional)
         children:
@@ -148,9 +143,14 @@ children:
     collapsed: true
     children:
       - type: TextBox
+        name: scoreMin
+        format: number
+      - type: TextBox
+        name: scoreMax
+        format: number
+      - type: TextBox
         name: missCodes
         format: string
-        width: large
   - type: CollapseBox
     label: Integrity
     collapsed: true
